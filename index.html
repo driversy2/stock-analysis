@@ -349,7 +349,7 @@ iframe{flex:1;width:100%;border:0;background:#f4efe3}
     $("homeView").classList.add("off");$("viewer").classList.add("on");
     $("vt").textContent=d.name;$("vc").textContent=d.code+" · "+d.date+" 기준";
     $("vopen").href=d.file;
-    var f=$("frame");if(f.getAttribute("src")!==d.file)f.setAttribute("src",d.file);
+    var f=$("frame"),src=d.file+"?embed=1";if(f.getAttribute("src")!==src)f.setAttribute("src",src);
     document.title=d.name+" · Stock Analysis";
     /* 선택한 종목이 속한 그룹은 펼쳐 둔다 */
     touched[""+d._y]=true;touched[d._y+"-"+d._h]=true;touched[d._y+"-"+d._h+"-"+d._q]=true;

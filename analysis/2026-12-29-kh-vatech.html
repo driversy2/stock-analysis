@@ -9,7 +9,7 @@
 /* 첫 페인트 전에 테마 적용 */
 (function(){var t=null;try{t=localStorage.getItem("sa-theme")}catch(e){}
 if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
-document.documentElement.setAttribute("data-theme",t)})();
+document.documentElement.setAttribute("data-theme",t);if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +57,17 @@ body,.fig,.card{transition:background-color .25s,color .25s}
 .peerlist li{padding:8px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
 .peerlist li:last-child{border-bottom:0}
 .peerlist b{font-family:var(--mono)}
+</style>
+<style>
+.ggs{list-style:none;margin:0;padding:0}
+.ggi{display:grid;grid-template-columns:104px 52px 1fr;gap:4px 10px;align-items:start;padding:7px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+.ggi:last-child{border-bottom:0}
+.gn{font-weight:700}
+.gr{font-family:var(--mono);font-size:12px;text-align:center;border:1.5px solid var(--ink);padding:0 4px}
+.gr.k3{background:var(--pink);color:#22204a}.gr.k2{background:var(--yellow);color:#22204a}.gr.k1{background:transparent}.gr.k0{background:transparent;color:var(--mute);border-style:dashed}
+.gt{color:var(--ink);font-size:13px}
+@media (max-width:560px){.ggi{grid-template-columns:96px 52px}.ggi .gt{grid-column:1/-1}}
+html.embed .themebtn{display:none}
 </style>
 </head>
 <body>
@@ -163,12 +174,12 @@ body,.fig,.card{transition:background-color .25s,color .25s}
   <div class="sec-h"><span class="no">01</span><h2>기술적 분석</h2></div>
 
   <figure class="fig">
-    <h3>종가와 거래대금, 최근 25거래일</h3>
-    <p class="sub">11/24 상한가부터 12/29까지. 막대는 거래대금(억원), 선은 종가(원).</p>
-    <div class="legend"><span><i style="background:var(--pink)"></i>거래대금</span><span><i style="background:var(--blue)"></i>종가</span><span><i style="background:var(--yellow)"></i>박스권 15,100~18,800</span></div>
-    <svg id="c1" class="chart" viewBox="0 0 900 390" role="img" aria-label="최근 25거래일 종가와 거래대금 차트"></svg>
-    <figcaption>12/23~24는 거래대금이 100억원 안팎까지 줄었다가, 12/28~29 이틀 연속 폭발했다. 출처: 키움 OpenAPI ka10081.</figcaption>
-  </figure>
+      <h3>일봉 캔들과 이평선, 최근 70거래일</h3>
+      <p class="sub">캔들은 분홍이 상승, 파랑이 하락(한국식). 선은 이평선, 아래 막대는 거래대금(억원).</p>
+      <div class="legend"><span><i style="background:var(--pink)"></i>양봉</span><span><i style="background:var(--blue)"></i>음봉</span><span><i style="background:var(--ink)"></i>5일</span><span><i style="background:#e8a400"></i>20일</span><span><i style="background:#9b5de5"></i>60일</span><span><i style="background:#12a38a"></i>120일</span><span><i style="background:var(--yellow)"></i>박스권 15,100~18,800</span></div>
+      <svg id="c1" class="chart" viewBox="0 0 900 470" role="img" aria-label="최근 70거래일 일봉 캔들, 5·20·60·120일 이평선, 거래대금 차트"></svg>
+      <figcaption>5·20·60·120일선이 정배열로 벌어진 가운데 12/28~29 장대양봉 두 개가 박스 상단과 250일 고점을 넘었습니다. 20일선과의 간격이 커 단기 과열 구간입니다. 출처: 키움 ka10081 일봉(수정주가, 23:21 재조회), 이평선은 종가로 직접 계산.</figcaption>
+    </figure>
 
   <div class="grid2">
     <div class="card">
@@ -213,13 +224,8 @@ body,.fig,.card{transition:background-color .25s,color .25s}
   <div class="grid2">
     <div class="card">
       <h3>끼·패턴</h3>
-      <ul>
-        <li><b>11/24</b> 상한가 +29.96%. 호재 공시 없이 수급이 먼저 움직였습니다.</li>
-        <li><b>11/30</b> +18.9%. 삼성 휴머노이드 기대로 장중 +23%.</li>
-        <li><b>12/1~12/24</b> 3주 넘는 박스권, 거래대금 급감.</li>
-        <li><b>12/28~29</b> 박스 상단 돌파, 이틀 합산 +29.5%.</li>
-      </ul>
-      <p style="margin-top:8px">상한가, 눌림 박스, 재돌파로 이어지는 전형적인 끼도주 흐름입니다. 올해 저점(8,250원, 7/30) 대비 +154%.</p>
+      <ul class="ggs"><li class="ggi"><span class="gn">상한가끼</span><span class="gr k1">약함</span><span class="gt">최근 3년 상한가 2회. 1/12 +30.0%, 11/24 +29.96%(11/24는 키움 일봉 기준 +28.6%로 집계돼 표기가 갈립니다).</span></li><li class="ggi"><span class="gn">장대양봉끼</span><span class="gr k2">보통</span><span class="gt">최근 1년 +15% 이상 마감 4회(1/12, 1/30, 11/24, 11/30). 5회 이상이면 좋음으로 봅니다.</span></li><li class="ggi"><span class="gn">양봉연속성끼</span><span class="gr k3">좋음</span><span class="gt">최근 1년 4연속 이상 양봉 4회(6/11, 7/30, 11/6, 11/23 시작). 오늘 기준 2연속 진행 중.</span></li><li class="ggi"><span class="gn">시초갭상승끼</span><span class="gr k3">좋음</span><span class="gt">최근 1년 시가 갭 +5% 이상 10회, 그중 6회 양봉 마감. 11/24 +7.0%, 11/30 +12.4%에 이어 12/29도 갭 상승으로 시작했습니다.</span></li></ul>
+      <p style="margin-top:8px">흐름: 11/24 상한가 → 11/30 +18.9%(삼성 휴머노이드 기대, 장중 +23%) → 12월 3주 박스 → 12/28~29 이틀 합산 +29.5%. 올해 저점(8,250원, 7/30) 대비 +154%.</p>
     </div>
     <div class="card">
       <h3>가격 지도</h3>
@@ -244,7 +250,7 @@ body,.fig,.card{transition:background-color .25s,color .25s}
         <tr><td>ATH 대비</td><td class="mono">−43.5%</td><td>조회 가능한 2012년 이후 일봉에서 최고가는 2015/1/9 장중 36,971원(수정주가)입니다. 그 가격이 아직 멀리 있어, 신고가 돌파가 아니라 1년 박스 상단 돌파입니다.</td></tr>
         <tr><td>이평선 배열</td><td class="mono">정배열</td><td>5일 17,746 &gt; 20일 16,878 &gt; 60일 13,017 &gt; 120일 11,745원으로 단기 정배열입니다. 240일선 12,774원이 120일선보다 높아 장기 정렬은 아직 덜 됐습니다. 종가 이격은 20일 +23.8%, 60일 +60.6%, 120일 +77.9%로 과열권입니다.</td></tr>
         <tr><td>라운드피겨</td><td class="mono">20,000</td><td>2만원 위에서 마감한 것은 2023/8/1 이후 약 3년 5개월 만입니다. 바로 위 21,000원에 걸려 있습니다(종가 대비 +0.5%). 장중에는 21,550원까지 올라 21,000원을 넘었다가 내려왔습니다.</td></tr>
-        <tr><td>박스권</td><td class="mono">12월 박스 + 1년 고점</td><td>12월 박스 15,100~18,800원 상단을 12/28에 돌파했고, 12/29에 1월 고점 19,960원까지 넘겼습니다. 2~10월에는 8,250~19,400원에서 크게 출렁였고, 이번 돌파는 11/24 급등(+28.6%)에서 시작된 상승의 연장입니다.</td></tr>
+        <tr><td>박스권</td><td class="mono">12월 박스 + 1년 고점</td><td>12월 박스 15,100~18,800원 상단을 12/28에 돌파했고, 12/29에 1월 고점 19,960원까지 넘겼습니다. 2~10월에는 8,250~19,400원에서 크게 출렁였고, 이번 돌파는 11/24 상한가에서 시작된 상승의 연장입니다.</td></tr>
       </table>
       <p class="note2">출처: 키움 ka10081 일봉(수정주가) 직접 계산, ka10001. 23:21 재조회 기준이라 종가는 20,900원(+11.59%)이고, 본문의 20,950원·거래대금 2,621억원·시총 4,960억원(19:24 조회)과 최대 0.3% 차이가 납니다.</p>
     </div>
@@ -476,28 +482,38 @@ body,.fig,.card{transition:background-color .25s,color .25s}
 var NS="http://www.w3.org/2000/svg";
 function S(tag,a,t){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
 var C={ink:"var(--ink)",pink:"var(--pink)",blue:"var(--blue)",yellow:"var(--yellow)",rule:"var(--rule)"};
+function fmt(n){return n.toLocaleString("en-US")}
 
-/* ---------- Chart 1: price + turnover ---------- */
-var d=[["11/24",12190,409],["11/25",12970,1185],["11/26",13750,306],["11/27",13900,419],["11/30",16450,1488],["12/01",17110,497],["12/02",16530,369],["12/03",17370,215],["12/04",16190,269],["12/07",15120,317],["12/08",15690,267],["12/09",16910,1103],["12/10",18000,862],["12/11",17470,265],["12/14",17430,228],["12/15",16730,252],["12/16",15430,170],["12/17",16210,139],["12/18",16050,177],["12/21",16600,174],["12/22",16870,267],["12/23",16440,119],["12/24",16180,97],["12/28",18340,1817],["12/29",20950,2621]];
-var s=document.getElementById("c1"),L=58,R=890,n=d.length,step=(R-L)/n,pmin=11000,pmax=22000,top=24,ph=216,vb=352,vmax=2800,vh=96;
+/* ---------- Chart 1: 캔들 + 이평선 ---------- */
+var K=[["09/16",10750,10960,10680,10890,9,10814,10659,10397,11663],["09/17",10860,11060,10830,11010,9,10830,10688,10408,11634],["09/18",11010,11100,10850,10980,8,10870,10736,10414,11610],["09/21",11030,11090,10820,10980,7,10938,10782,10424,11587],["09/22",11000,11490,10870,11020,27,10976,10812,10443,11571],["09/23",11090,11110,10920,11010,7,11000,10842,10448,11558],["09/28",11020,11140,10850,10930,5,10984,10857,10451,11536],["09/29",10890,11060,10800,11000,6,10988,10877,10451,11520],["09/30",11170,11250,10920,10960,6,10984,10894,10461,11502],["10/01",10970,11600,10890,11140,7,11008,10895,10473,11487],["10/02",11290,11790,11160,11580,23,11122,10947,10495,11476],["10/06",11560,11820,11460,11730,8,11282,11013,10524,11460],["10/07",11690,11730,11200,11490,7,11380,11043,10556,11444],["10/08",11610,11690,11260,11340,6,11456,11057,10587,11426],["10/12",11520,11520,10790,10860,10,11400,11050,10597,11405],["10/13",10620,10800,10210,10670,9,11218,11038,10619,11377],["10/14",10520,10980,10520,10760,8,11024,11030,10642,11349],["10/15",10310,10590,9650,9800,18,10686,10981,10640,11311],["10/16",10000,11090,10000,10870,20,10592,10992,10662,11283],["10/19",10400,11430,10360,11200,14,10660,11011,10698,11260],["10/20",11350,11560,10870,11170,9,10760,11025,10727,11235],["10/21",11270,11890,11220,11800,20,10968,11064,10757,11216],["10/22",11790,11870,11110,11400,9,11288,11086,10778,11192],["10/23",11100,11450,10790,11080,8,11330,11090,10800,11164],["10/26",10900,11180,10640,10710,8,11232,11075,10806,11134],["10/27",10830,11940,10830,11480,48,11294,11098,10840,11112],["10/28",11700,12490,11460,12030,42,11340,11154,10892,11094],["10/29",11940,11940,11060,11260,20,11312,11166,10935,11070],["10/30",11100,11600,10670,10710,32,11238,11154,10952,11042],["11/02",10540,10980,10540,10850,15,11266,11140,10962,11017],["11/03",10670,10800,10350,10490,9,11068,11085,10956,10989],["11/04",10540,10660,10000,10530,10,10768,11025,10952,10960],["11/05",10510,10600,10000,10100,9,10536,10956,10942,10929],["11/06",9430,10110,9360,9710,11,10336,10874,10928,10897],["11/09",9250,9850,9250,9590,7,10084,10810,10899,10865],["11/10",9760,10540,9760,10180,16,10022,10786,10876,10838],["11/11",10160,10700,10120,10650,8,10046,10780,10856,10823],["11/12",10630,10780,10250,10530,4,10132,10817,10835,10809],["11/13",10500,10790,10280,10440,8,10278,10796,10810,10796],["11/16",10450,10650,9910,9920,6,10344,10732,10793,10782],["11/17",9990,10390,9770,10030,8,10314,10674,10786,10762],["11/18",10130,10720,9720,10100,9,10204,10590,10780,10734],["11/19",10300,10300,9720,10080,4,10114,10524,10782,10706],["11/20",9870,10070,9480,9590,8,9944,10449,10774,10679],["11/23",9350,9730,9100,9480,7,9856,10388,10758,10656],["11/24",10140,12190,10140,12190,409,10288,10423,10788,10658],["11/25",12210,13890,11770,12970,1185,10862,10470,10827,10669],["11/26",13300,14140,13190,13750,306,11596,10594,10879,10688],["11/27",13980,14650,13380,13900,419,12458,10754,10934,10710],["11/30",15620,17600,14950,16450,1488,13852,11034,11023,10756],["12/01",16030,17460,16000,17110,497,14836,11365,11132,10814],["12/02",17100,17700,16320,16530,369,15548,11665,11234,10862],["12/03",16960,17430,16650,17370,215,16272,12028,11342,10920],["12/04",17200,17380,15940,16190,269,16730,12352,11428,10965],["12/07",17290,17450,14910,15120,317,16464,12629,11497,10997],["12/08",15160,15880,14800,15690,267,16180,12904,11576,11030],["12/09",16020,18050,15360,16910,1103,16256,13218,11676,11066],["12/10",17630,18790,16800,18000,862,16382,13591,11796,11112],["12/11",17470,18060,17040,17470,265,16638,13942,11910,11160],["12/14",17960,17960,16900,17430,228,17100,14318,12020,11210],["12/15",17260,17260,15730,16730,252,17308,14653,12118,11257],["12/16",16680,16920,15360,15430,170,17012,14920,12191,11300],["12/17",15600,16520,15300,16210,139,16654,15226,12278,11346],["12/18",16500,17290,15810,16050,177,16370,15549,12363,11394],["12/21",16120,16740,16000,16600,174,16204,15905,12456,11450],["12/22",16620,17560,16180,16870,267,16232,16139,12554,11501],["12/23",17000,17470,16350,16440,119,16434,16312,12645,11548],["12/24",16630,16980,16000,16180,97,16428,16434,12732,11592],["12/28",16440,19860,16150,18340,1817,16886,16656,12855,11658],["12/29",18500,21550,18260,20900,2646,17746,16878,13017,11745]];
+var s=document.getElementById("c1"),L=58,R=880,n=K.length,step=(R-L)/n,top=16,ph=292,vb=424,vh=70;
+var pmin=Infinity,pmax=-Infinity;K.forEach(function(r){pmin=Math.min(pmin,r[3],r[6],r[7],r[8],r[9]);pmax=Math.max(pmax,r[2],r[6],r[7],r[8],r[9])});
+var gs=Math.pow(10,Math.floor(Math.log10((pmax-pmin)/6))),gst=[1,2,2.5,5,10].map(function(m){return m*gs}).filter(function(x){return (pmax-pmin)/x<=8})[0];
+pmin=Math.floor(pmin/gst)*gst;pmax=Math.ceil(pmax/gst)*gst;
 function py(p){return top+(pmax-p)/(pmax-pmin)*ph}
 function px(i){return L+(i+.5)*step}
-for(var g=12000;g<=22000;g+=2000){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},g.toLocaleString("en-US")))}
-s.appendChild(S("rect",{x:L,y:py(18800),width:R-L,height:py(15100)-py(18800),fill:C.yellow,opacity:.55,style:"mix-blend-mode:var(--blend)"}));
-s.appendChild(S("text",{x:560,y:py(18800)+14,"font-size":12},"박스권 15,100~18,800"));
-s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
-d.forEach(function(r,i){var h=r[2]/vmax*vh,big=r[2]>1000;
- s.appendChild(S("rect",{x:px(i)-step*.32,y:vb-h,width:step*.64,height:h,fill:C.pink,opacity:big?1:.7,stroke:C.ink,"stroke-width":big?1.5:0,style:"mix-blend-mode:var(--blend)"}));
- if(i%4===0||i===n-1)s.appendChild(S("text",{x:px(i),y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
- if(r[2]>1400){s.appendChild(S("text",{x:px(i)+(i===n-1?6:0),y:vb-h-6,"text-anchor":i===n-1?"end":"middle","font-size":11,"font-weight":"500"},r[2].toLocaleString("en-US")+"억"))}
+var vmax=Math.max.apply(null,K.map(function(r){return r[5]}));
+for(var g=pmin;g<=pmax+1;g+=gst){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},fmt(g)))}
+var bi0=K.findIndex(function(r){return r[0]==="12/01"}),bi1=K.findIndex(function(r){return r[0]==="12/24"});
+if(bi0>-1&&bi1>-1){s.appendChild(S("rect",{x:px(bi0)-step/2,y:py(18800),width:(bi1-bi0+1)*step,height:py(15100)-py(18800),fill:C.yellow,opacity:.3,style:"mix-blend-mode:var(--blend)"}));
+ s.appendChild(S("text",{x:px(bi0)-step/2+4,y:py(18800)-6,"font-size":11},"박스권 15,100~18,800"))}
+var MC=[["5일",C.ink,1.6],["20일","#e8a400",1.8],["60일","#9b5de5",1.8],["120일","#12a38a",2.2]];
+K.forEach(function(r,i){var up=r[4]>=r[1],col=up?C.pink:C.blue,x=px(i),bw=Math.max(step*.62,3);
+ s.appendChild(S("line",{x1:x,x2:x,y1:py(r[2]),y2:py(r[3]),stroke:C.ink,"stroke-width":1.3}));
+ var y1=py(Math.max(r[1],r[4])),y2=py(Math.min(r[1],r[4]));
+ s.appendChild(S("rect",{x:x-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.6),fill:col,stroke:C.ink,"stroke-width":1.2}));
+ var h=r[5]/vmax*vh;
+ s.appendChild(S("rect",{x:x-bw/2,y:vb-h,width:bw,height:Math.max(h,1.2),fill:col,opacity:.75,stroke:C.ink,"stroke-width":.8}));
+ if(i%10===0||i===n-1)s.appendChild(S("text",{x:x,y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
 });
-var pts=d.map(function(r,i){return px(i)+","+py(r[1])}).join(" ");
-s.appendChild(S("polyline",{points:pts,fill:"none",stroke:C.blue,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
-d.forEach(function(r,i){if(i===0||i===4||i===n-2||i===n-1)s.appendChild(S("circle",{cx:px(i),cy:py(r[1]),r:i===n-1?6:4,fill:i===n-1?C.pink:C.blue,stroke:C.ink,"stroke-width":1.5}))});
-s.appendChild(S("text",{x:px(n-1)-12,y:py(20950)+4,"text-anchor":"end","font-size":13,"font-weight":"500"},"20,950"));
-s.appendChild(S("text",{x:px(0)+8,y:py(12190)+22,"font-size":11},"11/24 상한가"));
-s.appendChild(S("text",{x:px(4)-6,y:py(16450)-10,"text-anchor":"end","font-size":11},"11/30 +18.9%"));
-s.appendChild(S("text",{x:px(n-2)-8,y:py(18340)+18,"text-anchor":"end","font-size":11},"12/28 +12.7%"));
+for(var m=0;m<4;m++){var pts=K.map(function(r,i){return px(i)+","+py(r[6+m])}).join(" ");
+ s.appendChild(S("polyline",{points:pts,fill:"none",stroke:MC[m][1],"stroke-width":MC[m][2],"stroke-linejoin":"round","stroke-linecap":"round"}))}
+s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
+var last=K[n-1],hiI=K.reduce(function(a,r,i){return r[2]>K[a][2]?i:a},0);
+s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500"},fmt(last[4])+" ("+last[0]+")"));
+if(hiI!==n-1)s.appendChild(S("text",{x:px(hiI),y:py(K[hiI][2])-6,"text-anchor":"middle","font-size":11},"고가 "+fmt(K[hiI][2])));
+s.appendChild(S("text",{x:px(n-1)-8,y:vb-last[5]/vmax*vh-6,"text-anchor":"end","font-size":11,"font-weight":"500"},fmt(last[5])+"억"));
+s.appendChild(S("text",{x:L,y:vb+34,"font-size":11},"아래 막대는 거래대금(억원)"));
 
 /* ---------- Chart 2: investor flows (log-compressed) ---------- */
 var f=[["12/16",8.7,-3.1,-6.1],["12/17",-8.1,17.4,-9.7],["12/18",-3.7,5.3,-1.5],["12/21",8.1,-8.5,1.0],["12/22",-1.2,-5.2,5.5],["12/23",5.0,-3.7,-0.9],["12/24",-4.4,2.3,2.0],["12/28",57.2,-41.0,-4.9],["12/29",-0.5,7.8,-7.5]];
