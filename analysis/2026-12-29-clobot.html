@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로봇 종목분석</title>
+<meta name="claude:search" content="클로봇(466100) 종목분석 리포트 페이지. 2026년 12월 29일 종가 기준 기술적 분석(거래대금, 일봉 위치, 수급, 끼 패턴)과 밸류에이션, 증권가 리포트를 정리했다. 영업적자라 PER은 산출되지 않는다. 리소그래프 인쇄 느낌의 핑크·블루·옐로 잉크 디자인에 해와 달 테마 버튼이 있다.">
+<script>
+/* 첫 페인트 전에 테마 적용 */
+(function(){var t=null;try{t=localStorage.getItem("sa-theme")}catch(e){}
+if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t);if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a two-ink riso print on cream stock. Pink = up, blue = down, yellow = highlight, grain + halftone + misregistered headlines. */
+:root{--paper:#f4efe3;--ink:#22204a;--pink:#ff4f93;--blue:#2e5bd6;--yellow:#ffd51f;--mute:#6a6786;--rule:rgba(34,32,74,.28);
+--display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light;--panel:var(--panel);--blend:multiply;--on-yellow:#22204a}
+[data-theme="dark"]{--paper:#181630;--ink:#f4efe3;--pink:#ff6fa5;--blue:#7b9bff;--yellow:#ffd51f;--mute:#b6b2cf;--rule:rgba(244,239,227,.3);--panel:rgba(255,255,255,.06);--blend:normal;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:var(--blend);opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .35  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.misreg{position:relative;display:inline-block;color:var(--ink)}
+.misreg::after{content:attr(data-text);position:absolute;left:4px;top:3px;color:var(--pink);mix-blend-mode:var(--blend);z-index:-1;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* 해/달 테마: 해 = 크림 종이, 달 = 남색 밤 인쇄본. 인덱스 사이트(sa-theme)와 같은 키를 쓴다. */
+body,.fig,.card{transition:background-color .25s,color .25s}
+.themebtn{position:fixed;top:12px;right:12px;z-index:60;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--yellow);color:var(--on-yellow);box-shadow:3px 3px 0 var(--blue);cursor:pointer;padding:0}
+.themebtn:hover{box-shadow:4px 4px 0 var(--pink)}
+.themebtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.themebtn svg{width:21px;height:21px}
+.themebtn .sun{display:none}
+[data-theme="dark"] .themebtn .sun{display:block}
+[data-theme="dark"] .themebtn .moon{display:none}
+[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.22}
+[data-theme="dark"] .pricecard,[data-theme="dark"] .tile.hot,[data-theme="dark"] .ladder .now,[data-theme="dark"] .tag.r,[data-theme="dark"] .nowlab,[data-theme="dark"] .est{color:#22204a}
+[data-theme="dark"] .tile.hot .k{color:#22204a}
+[data-theme="dark"] .card h3{background:linear-gradient(transparent 58%,rgba(255,213,31,.38) 58%)}
+[data-theme="dark"] .card.ink h3{background:linear-gradient(transparent 58%,var(--pink) 58%)}
+[data-theme="dark"] .hl{background:linear-gradient(transparent 55%,rgba(255,213,31,.4) 55%)}
+[data-theme="dark"] .up{background:linear-gradient(transparent 55%,rgba(255,111,165,.5) 55%)}
+.pos td,.pos th{vertical-align:top;text-align:left!important}
+.pos td:nth-child(2){white-space:nowrap}
+.pos td:first-child{white-space:nowrap;font-weight:700}
+.note2{font-size:13px;color:var(--mute);margin:8px 0 0}
+.peerlist{list-style:none;margin:0;padding:0}
+.peerlist li{padding:8px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+.peerlist li:last-child{border-bottom:0}
+.peerlist b{font-family:var(--mono)}
+</style>
+<style>
+.ggs{list-style:none;margin:0;padding:0}
+.ggi{display:grid;grid-template-columns:104px 52px 1fr;gap:4px 10px;align-items:start;padding:7px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+.ggi:last-child{border-bottom:0}
+.gn{font-weight:700}
+.gr{font-family:var(--mono);font-size:12px;text-align:center;border:1.5px solid var(--ink);padding:0 4px}
+.gr.k3{background:var(--pink);color:#22204a}.gr.k2{background:var(--yellow);color:#22204a}.gr.k1{background:transparent}.gr.k0{background:transparent;color:var(--mute);border-style:dashed}
+.gt{color:var(--ink);font-size:13px}
+@media (max-width:560px){.ggi{grid-template-columns:96px 52px}.ggi .gt{grid-column:1/-1}}
+html.embed .themebtn{display:none}
+</style>
+<style>
+.whynow{margin:0 0 14px;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:18px;line-height:1.65;max-width:34ch}
+.whynow b{font-family:var(--mono);font-weight:500;font-size:13px;display:inline-block;margin:0 8px 0 0;padding:0 8px;border:1.5px solid var(--ink);background:var(--yellow);color:#22204a;vertical-align:1px}
+.whynow mark{background:linear-gradient(transparent 55%,rgba(255,79,147,.6) 55%);color:inherit;font-weight:700;padding:0 2px}
+[data-theme="dark"] .whynow mark{background:linear-gradient(transparent 55%,rgba(255,111,165,.5) 55%)}
+</style>
+</head>
+<body>
+<style>
+.mast{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:36px 0 28px;border-bottom:3px solid var(--ink);align-items:end}
+.mast .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
+.mast .eyebrow span{border:1.5px solid var(--ink);padding:1px 8px}
+.mast h1{font-size:clamp(68px,13vw,144px);letter-spacing:-.02em;margin-bottom:18px;isolation:isolate}
+.mast .lede{font-size:18px;max-width:34ch;margin:0}
+.pricecard{position:relative;padding:22px 22px 18px;background:var(--yellow);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue)}
+.pricecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--pink) 26%,transparent 28%);background-size:7px 7px;mix-blend-mode:var(--blend);opacity:.55;-webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 55%);mask-image:linear-gradient(115deg,#000 0%,transparent 55%);pointer-events:none}
+.pricecard>*{position:relative}
+.pricecard .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.pricecard .px{font-family:var(--display);font-size:clamp(54px,9vw,84px);line-height:1;margin:6px 0 4px}
+.pricecard .chg{font-family:var(--mono);font-weight:500;font-size:18px}
+.pricecard dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding-top:12px;border-top:1.5px dashed var(--ink)}
+.pricecard dt{font-size:11px;font-family:var(--mono);opacity:.8}
+.pricecard dd{margin:0;font-family:var(--mono);font-size:15px}
+@media (max-width:780px){.mast{grid-template-columns:1fr}}
+</style>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:26px 0 8px;border:2px solid var(--ink)}
+.tile{padding:14px 14px 12px;border-right:2px solid var(--ink)}
+.tile:last-child{border-right:0}
+.tile .k{font-size:12px;color:var(--mute);font-family:var(--mono)}
+.tile .v{font-family:var(--display);font-size:30px;line-height:1.15;margin:4px 0 2px}
+.tile .n{font-size:12px;line-height:1.4}
+.tile.hot{background:var(--pink);color:var(--ink)}
+.tile.hot .k{color:var(--ink)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:0}.tile:nth-child(n+4){border-bottom:0}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:2px solid var(--ink)}.tile:nth-child(2n){border-right:0}.tile:nth-child(n+4){border-bottom:2px solid var(--ink)}.tile:nth-child(n+5){border-bottom:0}}
+</style>
+<style>
+.sec{margin-top:54px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.sec-h .no{font-family:var(--mono);background:var(--blue);color:var(--paper);padding:2px 10px;font-size:14px;transform:translateY(-4px)}
+.sec-h h2{font-size:clamp(28px,5vw,40px)}
+.fig{margin:0 0 22px;padding:16px 14px 10px;border:2px solid var(--ink);background:var(--panel)}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.fig h3{font-size:20px;margin-bottom:2px}
+.fig .sub{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:2px solid var(--ink);padding:16px 18px 14px;background:var(--panel);position:relative}
+.card h3{font-size:21px;margin-bottom:8px;display:inline-block;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+.card p{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:4px}
+.matab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.matab th,.matab td{text-align:right;padding:5px 6px;border-bottom:1.5px solid var(--rule)}
+.matab th:first-child,.matab td:first-child{text-align:left}
+.matab th{font-weight:500;font-size:12px;color:var(--mute)}
+.up{color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,79,147,.6) 55%)}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+.btab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.btab th,.btab td{text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--rule);vertical-align:top}
+.btab th:first-child,.btab td:first-child{text-align:left}
+.btab th{font-weight:500;font-size:12px;color:var(--mute)}
+.btab tr:last-child td{border-bottom:0}
+.est{font-size:12px;border:1.5px solid var(--ink);padding:0 6px;font-family:var(--mono);margin-left:4px;background:var(--yellow)}
+</style>
+<style>
+  .flows{margin-top:22px}
+  .ladder{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .ladder li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+  .ladder li:last-child{border-bottom:0}
+  .ladder .p{font-family:var(--mono);font-weight:500;text-align:right}
+  .ladder .now{background:var(--yellow);margin:0 -8px;padding:7px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--pink)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;margin-right:6px;border:1.5px solid var(--ink)}
+  .tag.r{background:var(--pink)}.tag.s{background:var(--blue);color:var(--paper)}
+  </style>
+<style>
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.brow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;font-size:14px}
+.brow .nm{text-align:right}
+.brow .tr{position:relative;height:22px;border-left:2px solid var(--ink)}
+.brow .bar{position:absolute;left:0;top:2px;height:18px;background:var(--pink);mix-blend-mode:var(--blend);border:1.5px solid var(--ink)}
+.brow .bar.dn{background:var(--blue);left:auto;right:100%}
+.brow .val{font-family:var(--mono);text-align:right}
+.brow.me .nm{font-weight:700}
+.zero-wrap{position:relative}
+@media (max-width:520px){.brow{grid-template-columns:96px 1fr 62px;gap:8px}}
+</style>
+<style>
+.val-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv td{padding:7px 4px;border-bottom:1.5px solid var(--rule)}
+.kv td:last-child{text-align:right;font-family:var(--mono);font-weight:500}
+.kv tr:last-child td{border-bottom:0}
+.tp{display:grid;gap:10px;margin-top:8px;position:relative}
+.tprow{display:grid;grid-template-columns:62px 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.tprow .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+.tprow .bar{position:absolute;left:0;top:2px;height:18px;border:1.5px solid var(--ink);background:var(--yellow);mix-blend-mode:var(--blend)}
+.tprow .val{font-family:var(--mono);text-align:right}
+.nowline{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--pink)}
+.nowlab{position:absolute;top:-22px;transform:translateX(-100%);font-family:var(--mono);font-size:12px;background:var(--pink);padding:0 6px;border:1.5px solid var(--ink);white-space:nowrap}
+.note{font-size:14px;margin:12px 0 0}
+@media (max-width:780px){.val-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card.ink{background:var(--ink);color:var(--paper)}
+.card.ink h3{background:linear-gradient(transparent 58%,var(--pink) 58%);color:var(--ink);padding:0 4px;color:var(--paper)}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+</style>
+<style>
+.risk{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.risk .card{padding-left:22px}
+.risk .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--pink)}
+.risk .card.b::before{background:var(--blue)}
+.disc{margin-top:46px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:var(--mute);display:grid;gap:6px}
+.disc p{margin:0}
+@media (max-width:780px){.risk{grid-template-columns:1fr}}
+</style>
+<button class="themebtn" id="themeBtn" type="button" aria-label="해·달 테마 바꾸기" title="해 · 달 테마 바꾸기">
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<div class="wrap">
+
+<header class="mast">
+  <div>
+    <div class="eyebrow"><span>종목분석</span><span>KOSDAQ 466100</span><span>2026.12.29 종가 기준</span></div>
+    <h1 class="misreg" data-text="클로봇">클로봇</h1>
+    <p class="whynow"><b>왜 하필 지금?</b> <mark>삼성SDS가 CES 2027에서 로봇 통합관리 플랫폼 공개를 예고하자 같은 영역 종목으로 수급이 쏠려, 6주 박스 상단과 5·20·60·120일선을 하루에 넘었다.</mark></p>
+    <p class="lede">회사 개별 호재 없이 하루 17.4% 올랐고, 영업적자라 PER은 계산되지 않는다.</p>
+  </div>
+  <div class="pricecard">
+    <div class="lab">종가</div>
+    <div class="px mono">29,750</div>
+    <div class="chg">▲ 4,400원 · +17.4%</div>
+    <dl>
+      <div><dt>시가</dt><dd>25,100</dd></div>
+      <div><dt>고가</dt><dd>29,800</dd></div>
+      <div><dt>저가</dt><dd>25,000</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="tiles" aria-label="핵심 지표">
+  <div class="tile hot"><div class="k">거래대금</div><div class="v mono">610억</div><div class="n">20일 평균(177억)의 3.4배</div></div>
+  <div class="tile"><div class="k">회전율</div><div class="v mono">6.96%</div><div class="n">거래량 217만주</div></div>
+  <div class="tile"><div class="k">당일 등락</div><div class="v mono">+17.4%</div><div class="n">기준가 25,350 → 29,750</div></div>
+  <div class="tile"><div class="k">시가총액</div><div class="v mono">9,276억</div><div class="n">중형 수급주</div></div>
+  <div class="tile"><div class="k">PER</div><div class="v mono">산출 불가</div><div class="n">3년 연속 영업적자</div></div>
+  <div class="tile"><div class="k">PBR</div><div class="v mono">13.0배</div><div class="n">PSR 22.4배(2025년 매출)</div></div>
+</section>
+
+<section class="sec" id="tech">
+  <div class="sec-h"><span class="no">01</span><h2>기술적 분석</h2></div>
+
+  <figure class="fig">
+    <h3>일봉 캔들과 이평선, 최근 90거래일</h3>
+    <p class="sub">캔들은 분홍이 상승, 파랑이 하락(한국식). 선은 이평선, 아래 막대는 거래대금(억원).</p>
+    <div class="legend"><span><i style="background:var(--pink)"></i>양봉</span><span><i style="background:var(--blue)"></i>음봉</span><span><i style="background:var(--ink)"></i>5일</span><span><i style="background:#e8a400"></i>20일</span><span><i style="background:#9b5de5"></i>60일</span><span><i style="background:#12a38a"></i>120일</span><span><i style="background:var(--yellow)"></i>6주 박스 22,650~28,400</span></div>
+    <svg id="c1" class="chart" viewBox="0 0 900 470" role="img" aria-label="최근 90거래일 일봉 캔들, 5·20·60·120일 이평선, 거래대금 차트"></svg>
+    <figcaption>종가가 5·20·60·120일선을 모두 위로 넘었지만 60일선이 120일선 아래라 정배열은 아닙니다. 5·20일선 간격이 거의 없어 이번 장대양봉이 처음 추세를 만드는 자리입니다. 출처: 키움 ka10081(수정주가).</figcaption>
+  </figure>
+
+  <div class="card" style="margin:0 0 22px">
+    <h3>일봉 위치·추세 상세</h3>
+    <p>11/17 저점 이후 6주 박스(22,650~28,400원)를 위로 뚫었고, 장중 고가 29,800원 근처에서 마감했습니다. 윗꼬리가 거의 없고 30,000원 직전에서 멈췄습니다.</p>
+    <table class="btab pos">
+      <tr><th>항목</th><th>수치</th><th>읽는 법</th></tr>
+      <tr><td>52주 신고가 대비</td><td class="mono">−63.9%</td><td>52주 최고가는 2026/1/20의 82,300원입니다(키움 250일 최고가, 비수정 장중가). 수정주가 차트의 고점은 77,955원으로 조금 다릅니다.</td></tr>
+      <tr><td>ATH 대비</td><td class="mono">−63.9%</td><td>2024/10/28 상장 이후 최고가가 52주 고가와 같아 ATH 대비도 같습니다. 1월 정점 이후 10개월 하락한 뒤의 반등입니다.</td></tr>
+      <tr><td>52주 저점 대비</td><td class="mono">+94.7%</td><td>저점은 11/17의 15,280원입니다. 11/27 상한가와 오늘 급등으로 저점에서 두 배 가까이 올랐습니다.</td></tr>
+      <tr><td>이평선 배열</td><td class="mono">정배열 아님</td><td>5일 25,850 &gt; 20일 25,410 &gt; 120일 23,296 &gt; 60일 21,123원이고 240일선은 36,345원입니다. 5&gt;20은 정배열 초입이지만 60일선이 120일선 아래라 중기 배열은 아직 섞여 있습니다. 240일선(+22.2%)이 첫 큰 저항입니다.</td></tr>
+      <tr><td>라운드피겨</td><td class="mono">30,000</td><td>종가 대비 +0.8% 위에 있습니다. 장중 29,800원까지 올랐다가 닿지 못했습니다. 그 위는 35,000원입니다.</td></tr>
+      <tr><td>박스권</td><td class="mono">6주 박스 돌파</td><td>11/17~12/28의 22,650~28,400원 박스 상단(12/14 고점)을 넘었습니다. 6개월 박스로 보면 상단은 8월의 34,750원(+16.8%), 하단은 15,280원입니다.</td></tr>
+      <tr><td>매물대</td><td class="mono">30,000~35,000</td><td>7~8월에 거래가 몰린 구간입니다. 돌파 뒤 처음 만나는 매물 소화 구간입니다.</td></tr>
+    </table>
+    <p class="note2">출처: 키움 ka10081 일봉(수정주가)에서 직접 계산, ka10001. 키움 기준가(25,350원)와 일봉 전일 종가(25,400원)에 50원 차이가 있어 등락률은 키움 기준 +17.4%로 적었습니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>거래대금</h3>
+      <p>오늘 약 610억원, 거래량 217만주, 회전율 6.96%입니다. 거래량은 전일(57만주)의 약 3.8배입니다.</p>
+      <ul>
+        <li>11/27 상한가일(681억원) 이후 가장 큰 규모입니다.</li>
+        <li>12/9~12/10 이틀은 각 320~376억원 수준이었습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>시총으로 본 성격</h3>
+      <ul>
+        <li><b>중형 수급주.</b> 시총 9,276억원, 상장주식 3,118만주, 유통비율 85.9%, 외국인 보유율 5.24%.</li>
+        <li>소형 세력주로 보기엔 시총이 크고, 개인·테마 수급이 가격을 끌고 가는 쪽에 가깝습니다. 오늘도 개인이 48억원 팔고 외국인·기관이 받았습니다.</li>
+        <li>분류 기준은 제 참고 기준(3천억 미만 소형·세력, 그 이상 중형 수급)입니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig flows" style="margin-top:22px">
+    <h3>수급, 투자자별 순매수</h3>
+    <p class="sub">단위 억원. 눈금은 로그 압축이라 막대 길이는 크기 순서만 보여줍니다.</p>
+    <div class="legend"><span><i style="background:var(--yellow)"></i>개인</span><span><i style="background:var(--blue)"></i>외국인</span><span><i style="background:var(--pink)"></i>기관</span></div>
+    <svg id="c2" class="chart" viewBox="0 0 900 300" role="img" aria-label="최근 10거래일 투자자별 순매수 차트"></svg>
+    <figcaption>12/29는 외국인 +39.8억, 기관 +10.2억을 사고 개인이 48.4억 팔았습니다. 12/28~29 이틀 연속 양매수입니다. 출처: 키움 ka10059.</figcaption>
+  </figure>
+
+  <div class="card" style="margin-bottom:22px">
+    <h3>수급 누적과 연속성</h3>
+    <table class="btab">
+      <tr><th>구분(억원)</th><th>외국인</th><th>기관</th><th>개인</th></tr>
+      <tr><td>12/29</td><td class="mono"><span class="up">+39.8</span></td><td class="mono"><span class="up">+10.2</span></td><td class="mono">−48.4</td></tr>
+      <tr><td>5일 누적</td><td class="mono">+36.8</td><td class="mono">+11.1</td><td class="mono">−45.1</td></tr>
+      <tr><td>20일 누적</td><td class="mono">−79.1</td><td class="mono">−3.1</td><td class="mono">+89.1</td></tr>
+      <tr><td>60일 누적</td><td class="mono">−111.3</td><td class="mono">+82.4</td><td class="mono">+34.7</td></tr>
+      <tr><td>120일 누적</td><td class="mono">−336.1</td><td class="mono">−225.0</td><td class="mono">+561.4</td></tr>
+    </table>
+    <ul style="margin-top:10px">
+      <li><b>양매수.</b> 12/28~29 이틀 연속입니다. 상장 이후 530거래일 중 양매수는 124일이고, 직전 양매수일은 12/21입니다.</li>
+      <li><b>규모.</b> 오늘 외국인 순매수는 상장 이후 41위, 기관은 71위입니다. 역대 최대(외국인 2025/12/12 +831억, 기관 2025/12/11 +195억)와 최근 1년 최대(외국인 2026/1/19 +383억, 기관 2026/1/26 +157억)에는 못 미칩니다.</li>
+      <li><b>판단.</b> 20일·120일 누적은 개인이 사고 외국인·기관이 파는 구도였습니다. 이번에 처음 두 주체가 함께 샀지만 연속성은 이틀뿐입니다.</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>끼·패턴</h3>
+      <ul class="ggs">
+        <li class="ggi"><span class="gn">상한가끼</span><span class="gr k3">좋음</span><span class="gt">상한가 3회(2025/2, 2025/10, 2026/11/27).</span></li>
+        <li class="ggi"><span class="gn">장대양봉끼</span><span class="gr k2">보통</span><span class="gt">최근 1년 +15% 이상 양봉 3회(3/5, 11/27, 12/29).</span></li>
+        <li class="ggi"><span class="gn">양봉연속성끼</span><span class="gr k2">보통</span><span class="gt">4연속 양봉 8회(상장 이후).</span></li>
+        <li class="ggi"><span class="gn">시초갭상승끼</span><span class="gr k3">좋음</span><span class="gt">시가 갭 +5% 이상 최근 1년 23회.</span></li>
+      </ul>
+      <p class="note2">등급 기준은 제가 정한 값입니다. 상한가 3회 이상 좋음, 1~2회 보통 / +15% 양봉 5회 이상 좋음, 2~4회 보통 / 4연속 양봉 10회 이상 좋음, 4~9회 보통 / 갭 +5% 15회 이상 좋음, 5~14회 보통. 상장 14개월 데이터라 3년 기준보다 표본이 짧습니다.</p>
+    </div>
+    <div class="card">
+      <h3>가격 지도</h3>
+      <ul class="ladder">
+        <li><span class="p">36,345</span><span><span class="tag r">저항</span>240일선</span></li>
+        <li><span class="p">34,750</span><span><span class="tag r">저항</span>8월 고점, 6개월 박스 상단</span></li>
+        <li><span class="p">30,000</span><span><span class="tag r">저항</span>라운드피겨, 매물대 시작</span></li>
+        <li class="now"><span class="p">29,750</span><span><b>12/29 종가</b>(장중 고가 29,800)</span></li>
+        <li><span class="p">28,400</span><span><span class="tag s">지지</span>6주 박스 상단, 이탈 시 돌파 실패</span></li>
+        <li><span class="p">25,850</span><span><span class="tag s">지지</span>5일선</span></li>
+        <li><span class="p">25,410</span><span><span class="tag s">지지</span>20일선</span></li>
+        <li><span class="p">22,650</span><span><span class="tag s">지지</span>박스 하단</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="card">
+      <h3>재료</h3>
+      <ul>
+        <li><b>오늘.</b> 삼성SDS가 CES 2027에서 이종 로봇 통합관리 플랫폼(로봇 오케스트레이션) 브랜드를 첫 공개한다고 밝혔고, 삼성전자·LG전자도 CES(1/6~9, 라스베이거스)에서 휴머노이드 공개를 예고했습니다. 클로봇 개별 공시·보도는 확인하지 못했습니다.</li>
+        <li><b>사업.</b> 두산로지스틱스솔루션(DLS) 685억원 인수(9월 연결 편입), 휴머노이드·사족보행 로봇용 파운데이션 모델 국책과제 주관(73억원, 11/4), 보스턴다이내믹스 Spot 20억원대 반도체 공장 수주(5/28), 원자력환경공단 융합로봇 실증 주관(정부출연금 20억원, 7/9).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>기대감</h3>
+      <ul>
+        <li><b>일정.</b> CES 2027(1/6~9). 4분기는 DLS가 처음 한 분기 전체 반영되는 결과이고 사업보고서는 3월 전후입니다. IR 일정은 확인하지 못했습니다.</li>
+        <li><b>회사 설명.</b> 대표는 DLS와의 공동 영업·운영 효율화 성과가 2027년부터 보이기 시작한다고 밝혔고, 2030년 글로벌 로봇 솔루션 5위를 목표로 합니다. 수치 가이던스는 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="theme">
+  <div class="sec-h"><span class="no">02</span><h2>동종·미장 peer·국내 테마</h2></div>
+  <figure class="fig">
+    <h3>같은 날, 얼마나 달랐나</h3>
+    <p class="sub">12/29 등락률(%). 오른쪽이 상승, 왼쪽이 하락.</p>
+    <div class="bars" id="peers"></div>
+    <figcaption>키움 테마 '로봇_지능형' 8종목이 모두 올랐고(평균 +3.98%) 대표주도 올랐지만, 클로봇 상승폭이 가장 큽니다. 삼성SDS 본주는 내렸습니다. 같은 영역으로 수급이 옮겨 갔다는 해석은 제 추정이며 공식 확인된 원인은 아닙니다. 출처: 키움 ka10001, ka90001/ka90002.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>미장 peer 그룹</h3>
+      <ul class="peerlist">
+        <li><b>Symbotic (SYM)</b> 창고 자동화.</li>
+        <li><b>Serve Robotics (SERV)</b> 배달 로봇.</li>
+        <li><b>Richtech Robotics (RR)</b> 서비스 로봇.</li>
+        <li><b>Teradyne (TER)</b> 협동로봇·AMR.</li>
+        <li><b>Zebra (ZBRA)</b> 물류 AMR 자회사 보유.</li>
+      </ul>
+      <p class="note2">사업 유사성으로 고른 목록이며 오늘 주가는 확인하지 못했습니다.</p>
+    </div>
+    <div class="card">
+      <h3>국내 소속 테마</h3>
+      <ul class="peerlist">
+        <li><b>로봇</b> 서비스·AMR·휴머노이드 소프트웨어. 키움 테마 '로봇_지능형'에 속합니다.</li>
+        <li><b>물류자동화·스마트팩토리</b> DLS 편입으로 물류센터 자동화 SI가 더해졌습니다.</li>
+        <li><b>삼성 로봇 협력</b> 삼성SDS 오케스트레이션과 같은 영역입니다.</li>
+        <li><b>휴머노이드 ETF</b> HANARO K휴머노이드테마TOP10(+1.83%), KODEX 로봇액티브(+1.30%)가 같은 날 올랐습니다. 구성 종목에 클로봇이 포함됩니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fund">
+  <div class="sec-h"><span class="no">03</span><h2>펀더멘털과 밸류에이션</h2></div>
+
+  <div class="card" style="margin-bottom:22px">
+    <h3>지침 기준 밸류에이션 요약</h3>
+    <p>영업적자가 3년째라 PER을 어느 방식으로도 계산할 수 없습니다. 매출로 보면 PSR 22.4배(2025년 매출 414억원 기준)이고, 3분기 누적 매출(387억원) 연환산 516억원 기준으로도 18.0배입니다. 시총 9,276억원이 정당화되려면 3년 뒤 영업이익 약 460억원이 필요합니다(PER 25배 가정).</p>
+    <p class="note" style="margin-top:6px">분모는 0강 강의 방식대로 영업이익×0.8(세금 반영)입니다. 시총은 12/29 종가 기준 고정값입니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>실적 추이(연결)</h3>
+      <table class="btab">
+        <tr><th>구분</th><th>매출(억)</th><th>영업이익(억)</th></tr>
+        <tr><td>2023</td><td class="mono">242</td><td class="mono">−58</td></tr>
+        <tr><td>2024</td><td class="mono">334</td><td class="mono">−75</td></tr>
+        <tr><td>2025</td><td class="mono">414</td><td class="mono">−32</td></tr>
+        <tr><td>2026 1Q</td><td class="mono">81</td><td class="mono">−25</td></tr>
+        <tr><td>2026 2Q</td><td class="mono">미확인</td><td class="mono">−28</td></tr>
+        <tr><td>2026 3Q</td><td class="mono">미확인</td><td class="mono">−21</td></tr>
+        <tr><td>2026 3Q 누적</td><td class="mono">387</td><td class="mono">−74</td></tr>
+      </table>
+      <p class="note">2025년 3·4분기는 각 약 +8억, +13억 흑자였다는 언론·블로그 인용이 있습니다. 2026년 적자 폭이 2025년 후반보다 커진 이유는 확인하지 못했습니다. 3분기 손실은 직전 분기보다 7억원 줄었습니다. 3분기 누적 매출은 +64.7%이고, 자회사 로아스 누적 매출은 181억원(영업이익 13억원)입니다.</p>
+    </div>
+    <div class="card">
+      <h3>PER 두 관점</h3>
+      <table class="btab">
+        <tr><th>관점</th><th>계산</th><th>결과</th></tr>
+        <tr><td>① 3년 영업이익 성장률</td><td>2023 −58 → 2024 −75 → 2025 −32억. 적자라 성장률을 정의할 수 없음</td><td>산출 불가</td></tr>
+        <tr><td>② 올해 분기 연환산</td><td>1Q×4 = −100억, 2Q×2 = −56억, 3Q×4/3 = −28억</td><td>산출 불가</td></tr>
+        <tr><td>참고</td><td>PBR 13.0배, PSR 22.4배</td><td>매출·장부로만 평가</td></tr>
+      </table>
+      <p class="note">3년 평균 PER과 증권가 컨센서스 PER도 없습니다. 집계된 리포트가 대부분 Not Rated이고 목표주가가 없습니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h3>시총 고정, 3년 뒤(2029) 영업이익을 변수로</h3>
+    <table class="btab">
+      <tr><th>2029 영업이익 가정</th><th>순이익(×0.8)</th><th>선행 PER<br>(= 손익분기 PER)</th><th>PER 25배 가정 시총</th><th>현재 시총 대비</th></tr>
+      <tr><td>100억</td><td class="mono">80억</td><td class="mono">115.9배</td><td class="mono">2,000억</td><td class="mono">−78%</td></tr>
+      <tr><td>200억</td><td class="mono">160억</td><td class="mono">58.0배</td><td class="mono">4,000억</td><td class="mono">−57%</td></tr>
+      <tr><td>300억</td><td class="mono">240억</td><td class="mono">38.7배</td><td class="mono">6,000억</td><td class="mono">−35%</td></tr>
+      <tr><td>500억</td><td class="mono">400억</td><td class="mono">23.2배</td><td class="mono">1.0조</td><td class="mono">+8%</td></tr>
+      <tr><td>800억</td><td class="mono">640억</td><td class="mono">14.5배</td><td class="mono">1.6조</td><td class="mono">+72%</td></tr>
+      <tr><td>1,000억</td><td class="mono">800억</td><td class="mono">11.6배</td><td class="mono">2.0조</td><td class="mono">+116%</td></tr>
+    </table>
+    <p class="note">선행 PER은 현재 시총 9,276억원 ÷ (영업이익×0.8)입니다. 현재 PER이 없어 '현재 PER 유지 시 시총' 열은 계산되지 않아, 대신 25배 가정 시총을 넣었습니다. 25배는 제가 둔 예시 가정입니다.</p>
+  </div>
+
+  <div class="card" style="margin-top:22px;margin-bottom:22px">
+    <h3>읽는 법</h3>
+    <ul>
+      <li>현재 연환산 영업손실 수십억원에서 출발해 3년 안에 460억원을 벌어야 시총이 제자리입니다. DLS 편입 효과와 소프트웨어 구독 매출 확대를 상당 부분 미리 반영한 가격입니다.</li>
+      <li>4월에 2,000억원 유상증자(신주 549만주, 예정 발행가 36,400원)를 결정했습니다. 최종 발행가와 청약 결과는 확인하지 못했습니다. 상장주식수는 현재 3,118만주입니다.</li>
+      <li>3년 평균 밸류와 증권가 컨센서스 기준 밸류는 이익이 없어 비교 자체가 되지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="sec-h"><span class="no">04</span><h2>왜 주목받나, 왜 요즘인가</h2></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>왜 주목받나</h3>
+      <ul>
+        <li>로봇 소프트웨어(자율주행 CHAMELEON, 이종 로봇 관제 CROMS), 물류센터 자동화 SI(DLS), 하드웨어 자회사(로아스), 보스턴다이내믹스 Spot 공식 유통·SI 인증이 한 회사에 있습니다.</li>
+        <li>삼성·LG 휴머노이드와 삼성SDS 오케스트레이션처럼 대기업이 로봇을 묶어 운영하는 소프트웨어로 움직이면서, 이 영역의 상장 종목이 드뭅니다.</li>
+        <li>고점 대비 64% 하락과 저점 대비 두 배 반등이 겹쳐 단기 매매 관심이 큽니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>왜 하필 지금인가</h3>
+      <ul>
+        <li>CES 2027(1/6~9)이 8일 앞이고, 11/27 로봇주 동반 상한가도 같은 흐름이었습니다.</li>
+        <li>6주 박스 상단과 4개 이평선을 한 번에 넘으며 거래대금이 20일 평균의 3.4배로 불었고 외국인·기관이 함께 샀습니다.</li>
+        <li>4분기가 DLS 첫 완전 반영 분기라 3월 전후 실적이 다음 검증 지점입니다.</li>
+      </ul>
+    </div>
+    <div class="card ink">
+      <h3>최근 리포트 흐름</h3>
+      <ul>
+        <li>2026/6/11 IBK투자증권, Not Rated. DLS 인수로 물류자동화 밸류체인 확대, 2H26부터 연결 편입</li>
+        <li>2026/6/18경 미래에셋증권(언론 인용), DLS 인수로 물류센터 전 구간 자동화로 확장</li>
+        <li>2026/4/20 한국IR협의회 기업리서치센터(AI 보고서), 2025년 매출 414억원·영업손실 32억원</li>
+        <li>최근 90일 수치 목표주가를 낸 리포트와 12월 신규 리포트는 확인하지 못했습니다</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check">
+  <div class="sec-h"><span class="no">05</span><h2>체크 포인트</h2></div>
+  <div class="risk">
+    <div class="card">
+      <h3>부담 요인</h3>
+      <ul>
+        <li><b>공식 호재 없는 급등.</b> 다음 거래일 갭하락 위험이 있습니다.</li>
+        <li><b>영업적자 지속.</b> 3분기 누적 −74억원이고 PER 근거가 없습니다.</li>
+        <li><b>매물대.</b> 30,000~35,000원 구간과 240일선(36,345원)이 위에 있습니다.</li>
+        <li><b>희석.</b> 2,000억원 유상증자의 최종 조건이 확인되지 않았습니다.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <h3>시나리오</h3>
+      <ul>
+        <li><b>30,000원 안착</b>이면 34,750원(8월 고점)이 다음 관문입니다.</li>
+        <li><b>28,400원 이탈</b>이면 박스 상단 돌파 실패로 보고, 25,400~25,850원(20일·5일선)이 지지 후보입니다.</li>
+        <li>내일 외국인·기관 매수가 이어지는지 확인이 필요합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="disc">
+    <p>데이터: 키움 OpenAPI (ka10001 기본정보, ka10081 일봉, ka10059 투자자별 수급, ka90001/ka90002 테마, ka10100), 2026-12-29 종가 기준(12/30 00시경 조회). 이평선과 거래대금 비교는 일봉 데이터로 계산했습니다.</p>
+    <p>뉴스·리포트: 뉴스1 '삼성SDS, CES 2027서 로봇 통합관리 플랫폼 브랜드 첫 공개'(12/29), 뉴스핌 'CES 휴머노이드 경쟁 본격화'(12/29), 재경일보 '클로봇 13.21% 급등'(12/29), 이투데이 '로봇株 무더기 상한가'(11/27), MTN '클로봇, 3분기 누적 매출 387억'(11/16), 파이낸스스코프 '73억원 휴머노이드 로봇 AI 국책과제 수주'(11/4), 토큰포스트 'DLS 인수·1분기 매출 65% 증가'(6/18), IBK투자증권 리포트(6/11), 한국IR협의회 AI 기업보고서(4/20).</p>
+    <p>재경일보 기사는 장중 28,700원(+13.21%) 기준이고, 키움 종가는 29,750원(+17.4%)입니다. 미국 peer 주가, 2·3분기 매출, 12월 리포트, 유상증자 최종 조건은 확인하지 못했습니다.</p>
+    <p>이 페이지는 판단 재료를 정리한 것이며 매매 권유가 아닙니다.</p>
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+function S(tag,a,t){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+var C={ink:"var(--ink)",pink:"var(--pink)",blue:"var(--blue)",yellow:"var(--yellow)",rule:"var(--rule)"};
+function fmt(n){return n.toLocaleString("en-US")}
+
+/* ---------- Chart 1: 캔들 + 이평선 ---------- */
+var K=[["08/19",30200,31750,29800,30850,94.2,30470,27478,30491,39746],["08/20",30800,30850,28900,29450,151.4,30500,27698,30316,39446],["08/21",28400,28500,26550,27150,77.2,30180,27740,30077,39096],["08/24",27400,27500,26500,26800,41.8,29000,27898,29877,38747],["08/25",28500,28500,26600,27800,87.5,28410,28022,29681,38393],["08/26",27950,28300,26900,27100,52.2,27660,28208,29438,38103],["08/27",27050,27350,26400,26650,59.4,27100,28432,29173,37924],["08/28",26800,26850,25550,25600,55.3,26790,28692,28851,37662],["08/31",24900,25500,24100,25300,130.3,26490,28798,28539,37387],["09/01",26300,26350,25200,25350,57.5,26000,28788,28280,37144],["09/02",24200,24550,23550,23550,51.4,25290,28620,28080,36880],["09/03",23200,23550,22350,22650,90.8,24490,28332,27886,36610],["09/04",23350,25300,23350,24650,123.5,24300,27992,27765,36368],["09/07",24700,25150,24100,24250,79.1,24090,27615,27600,36131],["09/08",24200,24500,23550,23550,63.1,23730,27162,27417,35892],["09/09",23350,24050,23250,23450,76.9,23710,26782,27210,35635],["09/10",24600,24750,23650,24400,133.4,24060,26538,27036,35380],["09/11",23550,23800,23450,23700,43.2,23870,26285,26845,35134],["09/14",22900,22900,22200,22350,54.2,23490,25768,26657,34869],["09/15",22700,23950,22500,23400,86.5,23460,25400,26517,34660],["09/16",23200,23250,22500,22900,45.8,23350,25002,26377,34436],["09/17",22800,23250,22550,23250,31.0,23120,24692,26285,34213],["09/18",23500,23800,23100,23300,49.0,23040,24500,26148,34007],["09/21",23350,23650,22800,23550,45.4,23280,24338,26055,33802],["09/22",23600,23700,22850,22950,37.7,23190,24095,25985,33607],["09/23",23800,23850,22800,23050,55.9,23220,23892,25861,33417],["09/28",22900,23200,22500,22600,37.1,23090,23690,25743,33185],["09/29",22850,22850,22050,22450,39.6,22920,23532,25628,32968],["09/30",22300,22550,22200,22400,23.4,22690,23388,25545,32748],["10/01",22300,23300,22050,23200,61.3,22740,23280,25468,32617],["10/02",23100,23950,22950,23800,55.5,22890,23292,25415,32493],["10/06",23700,24450,23550,24350,72.2,23240,23378,25381,32346],["10/07",23950,24050,23000,23150,35.2,23380,23302,25358,32169],["10/08",23100,23400,22100,22550,58.5,23410,23218,25315,32006],["10/12",22100,22350,20450,20700,68.8,22910,23075,25211,31839],["10/13",19910,20500,19240,20350,54.0,22220,22920,25142,31663],["10/14",20050,20900,19910,20250,39.7,21400,22712,25084,31480],["10/15",19090,19360,18000,18010,56.7,20372,22428,24966,31266],["10/16",18570,19840,18530,19360,41.0,19734,22278,24899,31034],["10/19",18530,20250,18490,20200,28.6,19634,22118,24872,30819],["10/20",20050,20500,19210,19230,37.9,19410,21935,24805,30590],["10/21",19790,20050,19420,19930,23.5,19346,21769,24720,30374],["10/22",19890,20150,19050,19120,28.7,19568,21560,24600,30157],["10/23",18800,19050,18470,18890,26.1,19474,21327,24521,29933],["10/26",18910,19490,18640,18790,26.8,19192,21119,24412,29660],["10/27",19110,19490,18820,19040,30.1,19154,20918,24340,29401],["10/28",19140,20350,19130,20100,52.3,19188,20794,24305,29162],["10/29",20000,20050,18640,18870,34.0,19138,20614,24280,28925],["10/30",18120,18490,17800,17840,35.4,18928,20386,24190,28673],["11/02",17580,18680,17580,18620,16.0,18894,20158,24075,28435],["11/03",18210,18340,17470,17710,23.2,18628,19853,23922,28200],["11/04",18020,18340,17060,18190,37.0,18246,19545,23752,27957],["11/05",18060,18420,17010,17150,30.8,17902,19245,23513,27701],["11/06",15380,17340,15380,16980,42.4,17730,18966,23266,27467],["11/09",16560,16890,15890,16070,26.0,17220,18735,22991,27235],["11/10",16750,17100,16270,16560,23.1,16990,18546,22749,27013],["11/11",16770,17420,16770,17410,33.1,16834,18404,22551,26804],["11/12",17170,17450,16630,16750,22.5,16754,18340,22351,26596],["11/13",17200,18190,17020,17370,36.2,16832,18241,22096,26420],["11/16",17490,17830,16280,16300,19.1,16878,18046,21855,26247],["11/17",15880,16050,15280,15290,24.4,16624,17849,21596,26043],["11/18",15420,16710,15420,16710,36.7,16484,17688,21383,25850],["11/19",16700,17590,16120,17580,26.5,16650,17611,21224,25650],["11/20",17000,17140,16010,16060,19.7,16388,17470,21045,25461],["11/23",15670,16720,15580,16170,43.0,16362,17338,20851,25266],["11/24",16380,19630,16380,17900,154.6,16884,17282,20698,25068],["11/25",18100,18450,17330,17750,52.0,17092,17164,20549,24861],["11/26",18600,19180,18020,18860,59.2,17348,17164,20437,24644],["11/27",19860,23650,19830,23650,681.2,18866,17454,20409,24474],["11/30",27300,27450,25000,25550,344.5,20742,17800,20413,24346],["11/17",24800,25600,24500,25550,170.5,22272,18192,20446,24263],["12/02",26200,26600,24300,24350,176.1,23592,18500,20474,24180],["12/03",24900,25800,24750,25800,125.3,24980,18933,20494,24129],["12/04",25350,25350,22850,23300,173.8,24910,19249,20478,24039],["12/07",23550,24650,22650,23100,94.1,24420,19600,20470,23944],["12/08",23000,24650,22650,24400,116.7,24190,19992,20486,23848],["12/09",26300,26750,25550,26000,376.3,24520,20422,20513,23774],["12/10",26400,27500,24600,26050,320.0,24570,20887,20552,23698],["12/11",24850,26150,24500,25750,136.8,25060,21306,20608,23633],["12/14",26750,28400,25350,25900,261.7,25620,21786,20650,23584],["12/15",26700,27150,25200,26850,177.6,26110,22364,20716,23547],["12/16",26650,26750,24450,25300,155.1,25970,22794,20750,23517],["12/17",25000,25750,24800,25700,87.1,25900,23200,20790,23469],["12/18",26000,26150,24600,24950,102.0,25740,23644,20814,23434],["12/21",24900,25950,24900,25950,115.0,25750,24133,20864,23424],["12/22",25850,25950,25200,25350,74.8,25450,24506,20902,23382],["12/23",25250,25300,23900,24400,79.8,25270,24838,20932,23337],["12/28",24600,24950,24200,24350,46.7,25000,25112,20964,23296],["12/28",25350,26200,24900,25400,145.9,25090,25200,21014,23279],["12/29",25100,29800,25000,29750,609.5,25850,25410,21123,23296]];
+var s=document.getElementById("c1"),L=58,R=880,n=K.length,step=(R-L)/n,top=16,ph=292,vb=424,vh=70;
+var pmin=Infinity,pmax=-Infinity;K.forEach(function(r){pmin=Math.min(pmin,r[3],r[6],r[7],r[8],r[9]);pmax=Math.max(pmax,r[2],r[6],r[7],r[8],r[9])});
+var gs=Math.pow(10,Math.floor(Math.log10((pmax-pmin)/6))),gst=[1,2,2.5,5,10].map(function(m){return m*gs}).filter(function(x){return (pmax-pmin)/x<=8})[0];
+pmin=Math.floor(pmin/gst)*gst;pmax=Math.ceil(pmax/gst)*gst;
+function py(p){return top+(pmax-p)/(pmax-pmin)*ph}
+function px(i){return L+(i+.5)*step}
+var vmax=Math.max.apply(null,K.map(function(r){return r[5]}));
+for(var g=pmin;g<=pmax+1;g+=gst){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},fmt(g)))}
+var bi0=K.findIndex(function(r){return r[0]==="11/17"}),bi1=K.findIndex(function(r){return r[0]==="12/28"});
+if(bi0>-1&&bi1>-1){s.appendChild(S("rect",{x:px(bi0)-step/2,y:py(28400),width:(bi1-bi0+1)*step,height:py(22650)-py(28400),fill:C.yellow,opacity:.3,style:"mix-blend-mode:var(--blend)"}));
+ s.appendChild(S("text",{x:px(bi0)-step/2+4,y:py(28400)-6,"font-size":11},"6주 박스 22,650~28,400"))}
+var MC=[["5일",C.ink,1.6],["20일","#e8a400",1.8],["60일","#9b5de5",1.8],["120일","#12a38a",2.2]];
+K.forEach(function(r,i){var up=r[4]>=r[1],col=up?C.pink:C.blue,x=px(i),bw=Math.max(step*.62,3);
+ s.appendChild(S("line",{x1:x,x2:x,y1:py(r[2]),y2:py(r[3]),stroke:C.ink,"stroke-width":1.3}));
+ var y1=py(Math.max(r[1],r[4])),y2=py(Math.min(r[1],r[4]));
+ s.appendChild(S("rect",{x:x-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.6),fill:col,stroke:C.ink,"stroke-width":1.2}));
+ var h=r[5]/vmax*vh;
+ s.appendChild(S("rect",{x:x-bw/2,y:vb-h,width:bw,height:Math.max(h,1.2),fill:col,opacity:.75,stroke:C.ink,"stroke-width":.8}));
+ if(i%10===0||i===n-1)s.appendChild(S("text",{x:x,y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
+});
+for(var m=0;m<4;m++){var pts=K.map(function(r,i){return px(i)+","+py(r[6+m])}).join(" ");
+ s.appendChild(S("polyline",{points:pts,fill:"none",stroke:MC[m][1],"stroke-width":MC[m][2],"stroke-linejoin":"round","stroke-linecap":"round"}))}
+s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
+var last=K[n-1],hiI=K.reduce(function(a,r,i){return r[2]>K[a][2]?i:a},0);
+s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500"},fmt(last[4])+" ("+last[0]+")"));
+if(hiI!==n-1)s.appendChild(S("text",{x:px(hiI),y:py(K[hiI][2])-6,"text-anchor":"middle","font-size":11},"고가 "+fmt(K[hiI][2])));
+s.appendChild(S("text",{x:px(n-1)-8,y:vb-last[5]/vmax*vh-6,"text-anchor":"end","font-size":11,"font-weight":"500"},fmt(last[5])+"억"));
+s.appendChild(S("text",{x:L,y:vb+34,"font-size":11},"아래 막대는 거래대금(억원)"));
+
+/* ---------- Chart 2: investor flows (log-compressed) ---------- */
+var f=[["12/15",14.0,-18.2,3.5],["12/16",51.6,-49.2,0.6],["12/17",-14.9,17.1,-1.9],["12/18",7.4,-10.1,2.2],["12/21",-34.0,27.3,7.9],["12/22",5.9,-0.9,-4.8],["12/23",7.4,-7.5,0.6],["12/24",-1.3,2.1,-0.8],["12/28",-8.7,3.4,6.0],["12/29",-48.4,39.8,10.2]];
+var t=document.getElementById("c2"),x0=40,x1=890,gw=(x1-x0)/f.length,zy=152,sc=118/Math.log10(61);
+function ly(v){return (v<0?-1:1)*Math.log10(1+Math.abs(v))*sc}
+t.appendChild(S("line",{x1:x0,x2:x1,y1:zy,y2:zy,stroke:C.ink,"stroke-width":2}));
+t.appendChild(S("text",{x:x0-6,y:zy+4,"text-anchor":"end","font-size":11},"0"));
+var cols=[C.yellow,C.blue,C.pink],bw=Math.min(24,gw/4);
+f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=false;
+ for(var k=0;k<3;k++){var v=r[k+1],h=ly(v),x=gx+(k-1)*(bw+3)-bw/2,y=h>=0?zy-h:zy;
+  t.appendChild(S("rect",{x:x,y:y,width:bw,height:Math.max(Math.abs(h),1.5),fill:cols[k],stroke:C.ink,"stroke-width":1.5,"stroke-dasharray":prov?"3 2":"0",opacity:prov?.5:1,style:"mix-blend-mode:var(--blend)"}));
+  if(Math.abs(v)>=15)t.appendChild(S("text",{x:x+bw/2,y:h>=0?y-5:y+Math.abs(h)+14,"text-anchor":"middle","font-size":11,"font-weight":"500"},(v>0?"+":"")+v.toFixed(1)));
+ }
+ t.appendChild(S("text",{x:gx,y:290,"text-anchor":"middle","font-size":11},r[0]+(prov?" 잠정":"")));
+});
+
+/* ---------- Peers ---------- */
+var peers=[["클로봇",17.36,1],["퍼스텍",6.7],["휴림로봇",5.4],["두산로보틱스",4.7],["스맥",4.3],["로보스타",3.7],["유진로봇",3.0],["미래컴퍼니",1.9],["로보티즈",1.4],["레인보우로보틱스",0.6],["삼성에스디에스",-2.64]];
+var pe=document.getElementById("peers"),maxp=18;
+peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
+ var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;
+ row.innerHTML='<span class="nm">'+p[0]+'</span><span class="tr"><span class="bar'+(up?"":" dn")+'" style="width:'+Math.max(w,.8)+'%"></span></span><span class="val">'+(p[1]>0?"+":"")+p[1].toFixed(2)+"%</span>";
+ pe.appendChild(row)});
+pe.querySelectorAll(".tr").forEach(function(tr){tr.style.borderLeft="0";var b=tr.firstChild;var w=parseFloat(b.style.width)/2;tr.style.background="linear-gradient(var(--ink),var(--ink)) 50%/2px 100% no-repeat";b.style.width=w+"%";b.style.left=b.classList.contains("dn")?"auto":"50%";b.style.right=b.classList.contains("dn")?"50%":"auto"});
+})();
+</script>
+<script>
+(function(){var root=document.documentElement;
+function set(t,save){root.setAttribute("data-theme",t);if(save){try{localStorage.setItem("sa-theme",t)}catch(e){}}}
+document.getElementById("themeBtn").addEventListener("click",function(){
+ var t=root.getAttribute("data-theme")==="dark"?"light":"dark";set(t,true);
+ try{if(parent!==window)parent.postMessage({saTheme:t},"*")}catch(e){}});
+addEventListener("message",function(e){var d=e.data;if(d&&(d.saTheme==="light"||d.saTheme==="dark"))set(d.saTheme,false)});
+addEventListener("storage",function(e){if(e.key==="sa-theme"&&(e.newValue==="light"||e.newValue==="dark"))set(e.newValue,false)});
+})();
+</script>
+</body>
+</html>

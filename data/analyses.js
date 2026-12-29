@@ -11,6 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
+  { id:"466100", name:"클로봇", en:"Clobot", code:"466100", market:"KOSDAQ", date:"2026-12-29", close:29750, change:17.4, summary:"삼성SDS의 이종 로봇 통합관리 플랫폼 CES 공개 소식에 같은 영역 종목으로 수급이 쏠림. 영업적자라 PER은 산출 불가.", tags:["로봇","물류자동화","DLS","CES 2027"], file:"analysis/2026-12-29-clobot.html" },
   {
     id: "178320",
     name: "서진시스템",
