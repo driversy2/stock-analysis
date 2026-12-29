@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KH바텍 종목분석</title>
+<meta name="claude:search" content="KH바텍(060720) 종목분석 리포트 페이지. 2026년 12월 29일 종가 기준 기술적 분석(거래대금, 일봉 위치, 수급, 패턴)과 펀더멘털·밸류에이션, 증권사 목표가를 정리했다. 리소그래프(리소프린트) 인쇄 느낌의 핑크·블루·옐로 잉크 디자인. 주식 분석 보고서, 로봇주 분석.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a two-ink riso print on cream stock. Pink = up, blue = down, yellow = highlight, grain + halftone + misregistered headlines. */
+:root{--paper:#f4efe3;--ink:#22204a;--pink:#ff4f93;--blue:#2e5bd6;--yellow:#ffd51f;--mute:#6a6786;--rule:rgba(34,32,74,.28);
+--display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .35  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.misreg{position:relative;display:inline-block;color:var(--ink)}
+.misreg::after{content:attr(data-text);position:absolute;left:4px;top:3px;color:var(--pink);mix-blend-mode:multiply;z-index:-1;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= MASTHEAD ================= -->
+<style>
+.mast{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:36px 0 28px;border-bottom:3px solid var(--ink);align-items:end}
+.mast .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
+.mast .eyebrow span{border:1.5px solid var(--ink);padding:1px 8px}
+.mast h1{font-size:clamp(68px,13vw,144px);letter-spacing:-.02em;margin-bottom:18px;isolation:isolate}
+.mast .lede{font-size:18px;max-width:34ch;margin:0}
+.pricecard{position:relative;padding:22px 22px 18px;background:var(--yellow);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue)}
+.pricecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--pink) 26%,transparent 28%);background-size:7px 7px;mix-blend-mode:multiply;opacity:.55;-webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 55%);mask-image:linear-gradient(115deg,#000 0%,transparent 55%);pointer-events:none}
+.pricecard>*{position:relative}
+.pricecard .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.pricecard .px{font-family:var(--display);font-size:clamp(54px,9vw,84px);line-height:1;margin:6px 0 4px}
+.pricecard .chg{font-family:var(--mono);font-weight:500;font-size:18px}
+.pricecard dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding-top:12px;border-top:1.5px dashed var(--ink)}
+.pricecard dt{font-size:11px;font-family:var(--mono);opacity:.8}
+.pricecard dd{margin:0;font-family:var(--mono);font-size:15px}
+@media (max-width:780px){.mast{grid-template-columns:1fr}}
+</style>
+<header class="mast">
+  <div>
+    <div class="eyebrow"><span>종목분석</span><span>KOSDAQ 060720</span><span>2026.12.29 종가 기준</span></div>
+    <h1 class="misreg" data-text="KH바텍">KH바텍</h1>
+    <p class="lede">삼성 휴머노이드 기대로 이틀 동안 29.5% 올랐고, 종가는 집계된 증권사 목표가를 모두 웃돈다.</p>
+  </div>
+  <div class="pricecard">
+    <div class="lab">종가</div>
+    <div class="px mono">20,950</div>
+    <div class="chg">▲ 2,220원 · +11.85%</div>
+    <dl>
+      <div><dt>시가</dt><dd>18,500</dd></div>
+      <div><dt>고가 (250일 신고가)</dt><dd>21,550</dd></div>
+      <div><dt>저가</dt><dd>18,260</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ================= STAT TILES ================= -->
+<style>
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:26px 0 8px;border:2px solid var(--ink)}
+.tile{padding:14px 14px 12px;border-right:2px solid var(--ink)}
+.tile:last-child{border-right:0}
+.tile .k{font-size:12px;color:var(--mute);font-family:var(--mono)}
+.tile .v{font-family:var(--display);font-size:30px;line-height:1.15;margin:4px 0 2px}
+.tile .n{font-size:12px;line-height:1.4}
+.tile.hot{background:var(--pink);color:var(--ink)}
+.tile.hot .k{color:var(--ink)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:0}.tile:nth-child(n+4){border-bottom:0}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:2px solid var(--ink)}.tile:nth-child(2n){border-right:0}.tile:nth-child(n+4){border-bottom:2px solid var(--ink)}.tile:nth-child(n+5){border-bottom:0}}
+</style>
+<section class="tiles" aria-label="핵심 지표">
+  <div class="tile hot"><div class="k">거래대금</div><div class="v mono">2,621억</div><div class="n">조회 구간(8월~) 최대</div></div>
+  <div class="tile"><div class="k">회전율</div><div class="v mono">54.4%</div><div class="n">거래량 1,288만주</div></div>
+  <div class="tile"><div class="k">2일 상승률</div><div class="v mono">+29.5%</div><div class="n">16,180 → 20,950</div></div>
+  <div class="tile"><div class="k">시가총액</div><div class="v mono">4,960억</div><div class="n">끼도주 구간</div></div>
+  <div class="tile"><div class="k">PER</div><div class="v mono">24.3배</div><div class="n">EPS 861원 (직전 결산)</div></div>
+  <div class="tile"><div class="k">PBR</div><div class="v mono">1.67배</div><div class="n">BPS 12,563원</div></div>
+</section>
+
+<!-- ================= 01 TECHNICAL ================= -->
+<style>
+.sec{margin-top:54px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.sec-h .no{font-family:var(--mono);background:var(--blue);color:var(--paper);padding:2px 10px;font-size:14px;transform:translateY(-4px)}
+.sec-h h2{font-size:clamp(28px,5vw,40px)}
+.fig{margin:0 0 22px;padding:16px 14px 10px;border:2px solid var(--ink);background:rgba(255,255,255,.35)}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.fig h3{font-size:20px;margin-bottom:2px}
+.fig .sub{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:2px solid var(--ink);padding:16px 18px 14px;background:rgba(255,255,255,.35);position:relative}
+.card h3{font-size:21px;margin-bottom:8px;display:inline-block;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+.card p{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:4px}
+.matab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.matab th,.matab td{text-align:right;padding:5px 6px;border-bottom:1.5px solid var(--rule)}
+.matab th:first-child,.matab td:first-child{text-align:left}
+.matab th{font-weight:500;font-size:12px;color:var(--mute)}
+.up{color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,79,147,.6) 55%)}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+.btab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.btab th,.btab td{text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--rule);vertical-align:top}
+.btab th:first-child,.btab td:first-child{text-align:left}
+.btab th{font-weight:500;font-size:12px;color:var(--mute)}
+.btab tr:last-child td{border-bottom:0}
+.est{font-size:12px;border:1.5px solid var(--ink);padding:0 6px;font-family:var(--mono);margin-left:4px;background:var(--yellow)}
+</style>
+<section class="sec" id="tech">
+  <div class="sec-h"><span class="no">01</span><h2>기술적 분석</h2></div>
+
+  <figure class="fig">
+    <h3>종가와 거래대금, 최근 25거래일</h3>
+    <p class="sub">11/24 상한가부터 12/29까지. 막대는 거래대금(억원), 선은 종가(원).</p>
+    <div class="legend"><span><i style="background:var(--pink)"></i>거래대금</span><span><i style="background:var(--blue)"></i>종가</span><span><i style="background:var(--yellow)"></i>박스권 15,100~18,800</span></div>
+    <svg id="c1" class="chart" viewBox="0 0 900 390" role="img" aria-label="최근 25거래일 종가와 거래대금 차트"></svg>
+    <figcaption>12/23~24는 거래대금이 100억원 안팎까지 줄었다가, 12/28~29 이틀 연속 폭발했다. 출처: 키움 OpenAPI ka10081.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>거래대금</h3>
+      <p>오늘 2,621억원, 어제 1,817억원입니다. 8월 이후 일 거래대금이 수십억원대에 머물던 종목입니다.</p>
+      <ul>
+        <li>회전율 54.4%로 유통주식의 절반이 하루에 손바뀜했습니다.</li>
+        <li>거래량은 20일 평균(약 264만주)의 4.9배입니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>일봉 위치·추세</h3>
+      <p>박스 상단(18,000~18,790원)을 12/28에 뚫고, 12/29에 갭 상승 후 장대양봉으로 마감했습니다. 윗꼬리는 짧고 종가는 고가보다 2.8% 아래입니다.</p>
+      <table class="matab">
+        <tr><th>이평선</th><th>가격</th><th>종가 괴리</th></tr>
+        <tr><td>5일</td><td class="mono">17,756</td><td class="mono">+18.0%</td></tr>
+        <tr><td>20일</td><td class="mono">16,881</td><td class="mono">+24.1%</td></tr>
+        <tr><td>60일</td><td class="mono">13,018</td><td class="mono">+60.9%</td></tr>
+        <tr><td>120일</td><td class="mono">11,746</td><td class="mono">+78.4%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <style>
+  .flows{margin-top:22px}
+  .ladder{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .ladder li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+  .ladder li:last-child{border-bottom:0}
+  .ladder .p{font-family:var(--mono);font-weight:500;text-align:right}
+  .ladder .now{background:var(--yellow);margin:0 -8px;padding:7px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--pink)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;margin-right:6px;border:1.5px solid var(--ink)}
+  .tag.r{background:var(--pink)}.tag.s{background:var(--blue);color:var(--paper)}
+  </style>
+  <figure class="fig flows">
+    <h3>수급, 투자자별 순매수</h3>
+    <p class="sub">단위 억원. 눈금은 로그 압축이라 막대 길이는 크기 순서만 보여줍니다. 12/29는 거래대금에 비해 집계가 너무 작아 잠정치로 보입니다.</p>
+    <div class="legend"><span><i style="background:var(--yellow)"></i>개인</span><span><i style="background:var(--blue)"></i>외국인</span><span><i style="background:var(--pink)"></i>기관</span></div>
+    <svg id="c2" class="chart" viewBox="0 0 900 300" role="img" aria-label="최근 9거래일 투자자별 순매수 차트"></svg>
+    <figcaption>12/28 급등은 개인(+57.2억)이 이끌었고 외국인은 41.0억을 팔았습니다. 반등 시작일이던 12/1(+55.7억), 12/10(+53.7억)과 달리 외국인 매수가 확인되지 않습니다. 출처: 키움 ka10059.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>끼·패턴</h3>
+      <ul>
+        <li><b>11/24</b> 상한가 +29.96%. 호재 공시 없이 수급이 먼저 움직였습니다.</li>
+        <li><b>11/30</b> +18.9%. 삼성 휴머노이드 기대로 장중 +23%.</li>
+        <li><b>12/1~12/24</b> 3주 넘는 박스권, 거래대금 급감.</li>
+        <li><b>12/28~29</b> 박스 상단 돌파, 이틀 합산 +29.5%.</li>
+      </ul>
+      <p style="margin-top:8px">상한가, 눌림 박스, 재돌파로 이어지는 전형적인 끼도주 흐름입니다. 올해 저점(8,250원, 7/30) 대비 +154%.</p>
+    </div>
+    <div class="card">
+      <h3>가격 지도</h3>
+      <ul class="ladder">
+        <li><span class="p">22,300</span><span><span class="tag r">저항</span>2023년 연고점 부근 과거 매물대</span></li>
+        <li><span class="p">21,550</span><span><span class="tag r">저항</span>오늘 고가, 250일 신고가</span></li>
+        <li class="now"><span class="p">20,950</span><span><b>12/29 종가</b></span></li>
+        <li><span class="p">18,340</span><span><span class="tag s">지지</span>12/28 종가</span></li>
+        <li><span class="p">18,000</span><span><span class="tag s">지지</span>박스 상단, 이탈 시 돌파 실패</span></li>
+        <li><span class="p">16,881</span><span><span class="tag s">지지</span>20일선</span></li>
+        <li><span class="p">15,100</span><span><span class="tag s">지지</span>박스 하단</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 THEME ================= -->
+<style>
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.brow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;font-size:14px}
+.brow .nm{text-align:right}
+.brow .tr{position:relative;height:22px;border-left:2px solid var(--ink)}
+.brow .bar{position:absolute;left:0;top:2px;height:18px;background:var(--pink);mix-blend-mode:multiply;border:1.5px solid var(--ink)}
+.brow .bar.dn{background:var(--blue);left:auto;right:100%}
+.brow .val{font-family:var(--mono);text-align:right}
+.brow.me .nm{font-weight:700}
+.zero-wrap{position:relative}
+@media (max-width:520px){.brow{grid-template-columns:96px 1fr 62px;gap:8px}}
+</style>
+<section class="sec" id="theme">
+  <div class="sec-h"><span class="no">02</span><h2>로봇 동종주 비교</h2></div>
+  <figure class="fig">
+    <h3>같은 날, 다른 움직임</h3>
+    <p class="sub">12/29 등락률(%). 오른쪽이 상승, 왼쪽이 하락.</p>
+    <div class="bars" id="peers"></div>
+    <figcaption>로봇 대표주 대부분이 보합권이었습니다. 오늘의 급등은 테마 전체 흐름이 아니라 KH바텍에 쏠린 개별 수급입니다. 출처: 키움 ka10001.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 03 FUNDAMENTAL ================= -->
+<style>
+.val-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv td{padding:7px 4px;border-bottom:1.5px solid var(--rule)}
+.kv td:last-child{text-align:right;font-family:var(--mono);font-weight:500}
+.kv tr:last-child td{border-bottom:0}
+.tp{display:grid;gap:10px;margin-top:8px;position:relative}
+.tprow{display:grid;grid-template-columns:62px 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.tprow .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+.tprow .bar{position:absolute;left:0;top:2px;height:18px;border:1.5px solid var(--ink);background:var(--yellow);mix-blend-mode:multiply}
+.tprow .val{font-family:var(--mono);text-align:right}
+.nowline{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--pink)}
+.nowlab{position:absolute;top:-22px;transform:translateX(-100%);font-family:var(--mono);font-size:12px;background:var(--pink);padding:0 6px;border:1.5px solid var(--ink);white-space:nowrap}
+.note{font-size:14px;margin:12px 0 0}
+@media (max-width:780px){.val-grid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="fund">
+  <div class="sec-h"><span class="no">03</span><h2>펀더멘털과 밸류에이션</h2></div>
+
+  <div class="card" style="margin-bottom:22px">
+    <h3>지침 기준 밸류에이션 요약</h3>
+    <p>시총 4,960억원을 영업이익×0.8로 나눈 PER은 보는 방식에 따라 15~39배로 갈립니다. 순이익 기준 3년 평균(약 11배)보다 높아서, 지금 가격은 2027년 영업이익이 320~410억원대로 올라온다는 기대를 선반영한 수준입니다.</p>
+    <p class="note" style="margin-top:6px">분모는 0강 강의 방식대로 영업이익×0.8(세금 반영)입니다. 시총은 12/29 종가 기준 고정값입니다.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>PER, 이익이 확정되지 않은 해</h3>
+      <table class="btab"><tr><th>관점</th><th>2026 영업이익</th><th>PER</th></tr><tr><td>① 3년 성장률 적용<br><span style='font-size:12px;color:var(--mute)'>2022→2025 연평균 −3.4%</span></td><td class="mono">307억</td><td class="mono">20.2배</td></tr><tr><td>② 올해 분기 연환산<br><span style='font-size:12px;color:var(--mute)'>3분기 누적 약 138억 ×4/3</span></td><td class="mono">184억</td><td class="mono">33.7배</td></tr><tr><td>③ 증권가, 2026E<span class='est'>역산</span></td><td class="mono">약 160억</td><td class="mono">38.8배</td></tr><tr><td>③ 증권가, 2027E 메리츠</td><td class="mono">323억</td><td class="mono">19.2배</td></tr><tr><td>③ 증권가, 2027E 요약기사</td><td class="mono">411억</td><td class="mono">15.1배</td></tr></table>
+      <p class="note">② 3분기 누적은 전년 누적 294억(37+116+141)에 이전 조사에서 확인한 −53%를 적용해 역산한 값이라 확정치가 아닙니다. 2026E 약 160억은 메리츠의 2027E 323억과 증가율 +102%에서 거꾸로 계산했습니다.</p>
+    </div>
+    <div class="card">
+      <h3>3년 평균과 비교</h3>
+      <table class="btab"><tr><th>연말 종가 ÷ 순이익 환산 EPS</th><th>EPS</th><th>PER</th></tr><tr><td>2023</td><td class="mono">1,305원</td><td class="mono">11.3배</td></tr><tr><td>2024</td><td class="mono">899원</td><td class="mono">9.0배</td></tr><tr><td>2025</td><td class="mono">861원</td><td class="mono">13.0배</td></tr><tr><td><b>3년 평균</b></td><td class="mono"></td><td class="mono"><b>11.1배</b></td></tr><tr><td>현재 (EPS 861원)</td><td class="mono">861원</td><td class="mono">24.3배</td></tr></table>
+      <p class="note">EPS는 순이익(309·213·204억원)을 현재 주식수 2,368만주로 나눈 근사값입니다. 현재 PER은 3년 평균의 2.2배입니다. PBR은 현재 1.67배이고, 과거 BPS를 확인하지 못해 3년 평균은 계산하지 않았습니다.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>시총 고정, 3년 뒤(2029) 영업이익을 변수로</h3>
+    <table class="btab"><tr><th>2029 영업이익 가정</th><th>선행 PER<br>(= 손익분기 PER)</th><th>현재 PER 33.7배 유지 시 시총</th><th>PER 16배 시 시총</th></tr><tr><td>300억 (2025년 수준)</td><td class="mono">20.7배</td><td class="mono">8,076억 (1.63배)</td><td class="mono">3,840억 (0.77배)</td></tr><tr><td>411억 (2027E 상단)</td><td class="mono">15.1배</td><td class="mono">11,065억 (2.23배)</td><td class="mono">5,261억 (1.06배)</td></tr><tr><td>600억</td><td class="mono">10.3배</td><td class="mono">16,153억 (3.26배)</td><td class="mono">7,680억 (1.55배)</td></tr><tr><td>900억</td><td class="mono">6.9배</td><td class="mono">24,229억 (4.88배)</td><td class="mono">11,520억 (2.33배)</td></tr></table>
+    <p class="note">선행 PER은 현재 시총 4,960억원 ÷ (영업이익×0.8)입니다. 시총이 제자리이려면 3년 뒤에도 그 PER이 유지돼야 합니다. 현재 PER 33.7배는 ② 연환산 기준이고, 16배는 대신증권이 실적 회복기 상단으로 쓴 목표 PER(16.3배)에 맞춘 가정입니다. 괄호는 현재 시총 대비 배수입니다.</p>
+  </div>
+  <div class="card" style="margin-top:22px;margin-bottom:22px">
+    <h3>읽는 법</h3>
+    <ul>
+      <li>2025년 영업이익 318억원 중 257억원이 2~3분기에 몰려 있고, 2026년은 1분기 17억, 2분기 50억으로 전년 동기의 절반 이하입니다. ①은 과거 성장률이 사실상 0이어서 의미가 약합니다.</li>
+      <li>이익을 사람이 직접 추정해야 한다는 0강 사례처럼 증권가 숫자는 빗나갑니다. 한화 EPS Live는 8월에 KH바텍을 3분기와 2026 연간 영업이익 예상치 하단 돌파 종목으로 분류했습니다.</li>
+      <li>시총 4,960억원이 정당화되려면 대략 2029년 영업이익 400억원 이상에 PER 15배 안팎이 필요합니다. 전장·로봇 매출이 이를 채울지가 관건입니다.</li>
+    </ul>
+  </div>
+
+  <div class="val-grid">
+    <div class="card">
+      <h3>직전 결산 기준 지표</h3>
+      <table class="kv">
+        <tr><td>매출액</td><td>4,249억원</td></tr>
+        <tr><td>영업이익</td><td>318억원</td></tr>
+        <tr><td>순이익</td><td>204억원</td></tr>
+        <tr><td>ROE</td><td>7.6%</td></tr>
+        <tr><td>PER / PBR</td><td>24.3배 / 1.67배</td></tr>
+        <tr><td>신용잔고율</td><td>4.49%</td></tr>
+        <tr><td>외국인 소진율</td><td>9.97%</td></tr>
+      </table>
+      <p class="note">IBK는 11/20에 PBR 0.8배 수준이라며 저평가로 봤습니다. 5주 만에 PBR이 약 2배가 됐습니다.</p>
+    </div>
+    <div class="card">
+      <h3>증권사 목표주가</h3>
+      <p style="font-size:13px;color:var(--mute);margin-bottom:26px">막대는 10,000원 기준 상대 길이입니다. 분홍 선이 12/29 종가 20,950원입니다.</p>
+      <div class="tp" id="tp"></div>
+      <p class="note">종가가 집계된 목표가 네 곳을 모두 웃돕니다. 대신증권은 11/17에 1.4만원으로 낮춘 상태입니다.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>실적은 약하고, 기대는 2027년에 있다</h3>
+    <ul>
+      <li>3분기 누적 영업이익은 53% 줄었고, 3분기 영업이익은 컨센서스 하단을 밑돌았습니다.</li>
+      <li>주요 고객사 매출 비중이 75.57%에서 66.95%로 내려왔습니다. 다른 고객사 매출 증가가 감소분을 메우지 못했습니다.</li>
+      <li>메리츠는 2027년 매출 4,704억원, 영업이익 323억원을 전망합니다. 올해 대비 영업이익 +102% 가정이며, 현재 시총을 여기에 나누면 약 15배입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 04 WHY ================= -->
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card.ink{background:var(--ink);color:var(--paper)}
+.card.ink h3{background:linear-gradient(transparent 58%,var(--pink) 58%);color:var(--ink);padding:0 4px;color:var(--paper)}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="why">
+  <div class="sec-h"><span class="no">04</span><h2>왜 주목받나, 왜 요즘인가</h2></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>왜 주목받나</h3>
+      <ul>
+        <li>삼성전자가 CES 2027에서 자체 휴머노이드 공개를 추진한다는 소식에, 폴더블 힌지 공급사인 KH바텍이 구동부 후보로 부각됐습니다.</li>
+        <li>자체 감속기 개발을 마쳤고, 레인보우로보틱스에 협동로봇 외장케이스 53종을 공급합니다.</li>
+        <li>AI 데이터센터 액체냉각용 매니폴드와 콜드플레이트가 신사업입니다. IBK는 2027년 매출을 1,000억원에서 3,000억원 이상으로 봅니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>왜 하필 요즘인가</h3>
+      <ul>
+        <li>CES 2027이 1월로 다가오며 기대가 선반영되고 있습니다.</li>
+        <li>연휴 뒤 첫 거래일인 12/28에 거래량이 전일의 약 14배로 터지며 급등했습니다.</li>
+        <li>12/29의 추가 +11.85%를 직접 설명하는 기사는 찾지 못했습니다. 동종주가 보합이었던 만큼 수급 주도일 가능성이 큽니다.</li>
+      </ul>
+    </div>
+    <div class="card ink">
+      <h3>최근 리포트 흐름</h3>
+      <ul>
+        <li>11/17 대신증권, 목표가 14,000원</li>
+        <li>11/20 IBK투자증권, 20,000원 유지, 매수</li>
+        <li>12/1 메리츠증권, 19,000원으로 상향</li>
+        <li>신한투자증권, 17,000원 매수 유지. 스마트폰에서 로봇 밸류체인으로의 확장 가능성을 언급</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 CHECK ================= -->
+<style>
+.risk{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.risk .card{padding-left:22px}
+.risk .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--pink)}
+.risk .card.b::before{background:var(--blue)}
+.disc{margin-top:46px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:var(--mute);display:grid;gap:6px}
+.disc p{margin:0}
+@media (max-width:780px){.risk{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="check">
+  <div class="sec-h"><span class="no">05</span><h2>체크 포인트</h2></div>
+  <div class="risk">
+    <div class="card">
+      <h3>부담 요인</h3>
+      <ul>
+        <li><b>가격이 재료를 앞섬.</b> 목표가 초과, 로봇 매출은 구체적 숫자가 아직 없습니다.</li>
+        <li><b>교환사채 139만주.</b> 발행주식의 5.89%로, 주가가 오르면 교환 청구가 늘 수 있는 잠재 매도 물량입니다.</li>
+        <li><b>개인 주도 과열.</b> 12/28 외국인 순매도, 회전율 54%.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <h3>시나리오</h3>
+      <ul>
+        <li><b>21,550 안착</b>이면 2.2만원대 과거 매물대가 다음 관문입니다.</li>
+        <li><b>18,000~18,340 이탈</b>이면 돌파 실패로 보고, 박스 재진입 시 16,900 부근이 지지 후보입니다.</li>
+        <li>내일 확정 수급에서 외국인·기관 매수가 붙는지 확인이 필요합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="disc">
+    <p>데이터: 키움 OpenAPI (ka10001 기본정보, ka10081 일봉, ka10059 투자자별 수급), 2026-12-29 19:24 조회. 이평선과 거래대금 비교는 일봉 데이터로 계산했습니다.</p>
+    <p>뉴스·리포트: <a href="https://www.widedaily.com/news/articleView.html?idxno=306954">와이드경제</a>, <a href="https://www.topstarnews.net/news/articleView.html?idxno=16311813">톱스타뉴스</a>, <a href="https://www.newspim.com/news/view/20261130000523">뉴스핌</a>, <a href="https://www.mydailybyte.com/littlebit/news/bb79810f-8c29-4b8d-941b-a9f5704714fe">리틀빗(IBK 리포트 요약)</a>.</p>
+    <p>이 페이지는 판단 재료를 정리한 것이며 매매 권유가 아닙니다.</p>
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+function S(tag,a,t){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+var C={ink:"#22204a",pink:"#ff4f93",blue:"#2e5bd6",yellow:"#ffd51f",rule:"rgba(34,32,74,.22)"};
+
+/* ---------- Chart 1: price + turnover ---------- */
+var d=[["11/24",12190,409],["11/25",12970,1185],["11/26",13750,306],["11/27",13900,419],["11/30",16450,1488],["12/01",17110,497],["12/02",16530,369],["12/03",17370,215],["12/04",16190,269],["12/07",15120,317],["12/08",15690,267],["12/09",16910,1103],["12/10",18000,862],["12/11",17470,265],["12/14",17430,228],["12/15",16730,252],["12/16",15430,170],["12/17",16210,139],["12/18",16050,177],["12/21",16600,174],["12/22",16870,267],["12/23",16440,119],["12/24",16180,97],["12/28",18340,1817],["12/29",20950,2621]];
+var s=document.getElementById("c1"),L=58,R=890,n=d.length,step=(R-L)/n,pmin=11000,pmax=22000,top=24,ph=216,vb=352,vmax=2800,vh=96;
+function py(p){return top+(pmax-p)/(pmax-pmin)*ph}
+function px(i){return L+(i+.5)*step}
+for(var g=12000;g<=22000;g+=2000){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},g.toLocaleString("en-US")))}
+s.appendChild(S("rect",{x:L,y:py(18800),width:R-L,height:py(15100)-py(18800),fill:C.yellow,opacity:.55,style:"mix-blend-mode:multiply"}));
+s.appendChild(S("text",{x:560,y:py(18800)+14,"font-size":12},"박스권 15,100~18,800"));
+s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
+d.forEach(function(r,i){var h=r[2]/vmax*vh,big=r[2]>1000;
+ s.appendChild(S("rect",{x:px(i)-step*.32,y:vb-h,width:step*.64,height:h,fill:C.pink,opacity:big?1:.7,stroke:C.ink,"stroke-width":big?1.5:0,style:"mix-blend-mode:multiply"}));
+ if(i%4===0||i===n-1)s.appendChild(S("text",{x:px(i),y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
+ if(r[2]>1400){s.appendChild(S("text",{x:px(i)+(i===n-1?6:0),y:vb-h-6,"text-anchor":i===n-1?"end":"middle","font-size":11,"font-weight":"500"},r[2].toLocaleString("en-US")+"억"))}
+});
+var pts=d.map(function(r,i){return px(i)+","+py(r[1])}).join(" ");
+s.appendChild(S("polyline",{points:pts,fill:"none",stroke:C.blue,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+d.forEach(function(r,i){if(i===0||i===4||i===n-2||i===n-1)s.appendChild(S("circle",{cx:px(i),cy:py(r[1]),r:i===n-1?6:4,fill:i===n-1?C.pink:C.blue,stroke:C.ink,"stroke-width":1.5}))});
+s.appendChild(S("text",{x:px(n-1)-12,y:py(20950)+4,"text-anchor":"end","font-size":13,"font-weight":"500"},"20,950"));
+s.appendChild(S("text",{x:px(0)+8,y:py(12190)+22,"font-size":11},"11/24 상한가"));
+s.appendChild(S("text",{x:px(4)-6,y:py(16450)-10,"text-anchor":"end","font-size":11},"11/30 +18.9%"));
+s.appendChild(S("text",{x:px(n-2)-8,y:py(18340)+18,"text-anchor":"end","font-size":11},"12/28 +12.7%"));
+
+/* ---------- Chart 2: investor flows (log-compressed) ---------- */
+var f=[["12/16",8.7,-3.1,-6.1],["12/17",-8.1,17.4,-9.7],["12/18",-3.7,5.3,-1.5],["12/21",8.1,-8.5,1.0],["12/22",-1.2,-5.2,5.5],["12/23",5.0,-3.7,-0.9],["12/24",-4.4,2.3,2.0],["12/28",57.2,-41.0,-4.9],["12/29",-0.5,7.8,-7.5]];
+var t=document.getElementById("c2"),x0=40,x1=890,gw=(x1-x0)/f.length,zy=152,sc=118/Math.log10(61);
+function ly(v){return (v<0?-1:1)*Math.log10(1+Math.abs(v))*sc}
+t.appendChild(S("line",{x1:x0,x2:x1,y1:zy,y2:zy,stroke:C.ink,"stroke-width":2}));
+t.appendChild(S("text",{x:x0-6,y:zy+4,"text-anchor":"end","font-size":11},"0"));
+var cols=[C.yellow,C.blue,C.pink],bw=Math.min(24,gw/4);
+f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=i===f.length-1;
+ for(var k=0;k<3;k++){var v=r[k+1],h=ly(v),x=gx+(k-1)*(bw+3)-bw/2,y=h>=0?zy-h:zy;
+  t.appendChild(S("rect",{x:x,y:y,width:bw,height:Math.max(Math.abs(h),1.5),fill:cols[k],stroke:C.ink,"stroke-width":1.5,"stroke-dasharray":prov?"3 2":"0",opacity:prov?.5:1,style:"mix-blend-mode:multiply"}));
+  if(Math.abs(v)>=15)t.appendChild(S("text",{x:x+bw/2,y:h>=0?y-5:y+Math.abs(h)+14,"text-anchor":"middle","font-size":11,"font-weight":"500"},(v>0?"+":"")+v.toFixed(1)));
+ }
+ t.appendChild(S("text",{x:gx,y:290,"text-anchor":"middle","font-size":11},r[0]+(prov?" 잠정":"")));
+});
+
+/* ---------- Peers ---------- */
+var peers=[["KH바텍",11.85,1],["파인엠텍",5.93],["로보티즈",0.87],["비에이치",0.00],["레인보우로보틱스",-0.19],["와이솔",-0.88]];
+var pe=document.getElementById("peers"),maxp=12;
+peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
+ var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;
+ row.innerHTML='<span class="nm">'+p[0]+'</span><span class="tr"><span class="bar'+(up?"":" dn")+'" style="width:'+Math.max(w,.8)+'%"></span></span><span class="val">'+(p[1]>0?"+":"")+p[1].toFixed(2)+"%</span>";
+ pe.appendChild(row)});
+/* negative bars need a zero axis in the middle: place track origin at 50% */
+pe.querySelectorAll(".tr").forEach(function(tr){tr.style.borderLeft="0";var b=tr.firstChild;var w=parseFloat(b.style.width)/2;tr.style.background="linear-gradient(var(--ink),var(--ink)) 50%/2px 100% no-repeat";b.style.width=w+"%";b.style.left=b.classList.contains("dn")?"auto":"50%";b.style.right=b.classList.contains("dn")?"50%":"auto"});
+
+/* ---------- Target prices ---------- */
+var tp=[["대신",14000],["신한",17000],["메리츠",19000],["IBK",20000]],te=document.getElementById("tp"),lo=10000,span=12000;
+tp.forEach(function(r){var row=document.createElement("div");row.className="tprow";
+ row.innerHTML='<span>'+r[0]+'</span><span class="tr"><span class="bar" style="width:'+((r[1]-lo)/span*100)+'%"></span></span><span class="val">'+r[1].toLocaleString("en-US")+"</span>";te.appendChild(row)});
+var nl=document.createElement("div");nl.className="nowline";
+function place(){var tr=te.querySelector(".tr");if(!tr)return;var a=tr.getBoundingClientRect(),b=te.getBoundingClientRect();nl.style.left=(a.left-b.left+(20950-lo)/span*a.width)+"px"}
+nl.innerHTML='<span class="nowlab">종가 20,950</span>';te.appendChild(nl);place();addEventListener("resize",place);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+</script>
+</body>
+</html>

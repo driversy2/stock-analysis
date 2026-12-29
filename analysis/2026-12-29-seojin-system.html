@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서진시스템 종목분석</title>
+<meta name="claude:search" content="서진시스템(178320) 종목분석 리포트 페이지. 2026년 12월 29일 상한가 마감일 기준 기술적 분석(거래대금, 일봉 위치, 수급, 패턴), 펀더멘털, PBR 밴드와 PER 밴드를 포함한 밸류에이션, 증권사 목표가를 정리했다. 리소그래프 인쇄 느낌의 핑크·블루·옐로 잉크 디자인. ESS·반도체 장비 부품주 분석.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a two-ink riso print on cream stock. Pink = up, blue = down, yellow = highlight, grain + halftone + misregistered headlines. */
+:root{--paper:#f4efe3;--ink:#22204a;--pink:#ff4f93;--blue:#2e5bd6;--yellow:#ffd51f;--mute:#6a6786;--rule:rgba(34,32,74,.28);
+--display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .35  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.misreg{position:relative;display:inline-block;color:var(--ink)}
+.misreg::after{content:attr(data-text);position:absolute;left:4px;top:3px;color:var(--pink);mix-blend-mode:multiply;z-index:-1;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.mast{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:36px 0 28px;border-bottom:3px solid var(--ink);align-items:end}
+.mast .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
+.mast .eyebrow span{border:1.5px solid var(--ink);padding:1px 8px}
+.mast h1{font-size:clamp(68px,13vw,144px);letter-spacing:-.02em;margin-bottom:18px;isolation:isolate}
+.mast .lede{font-size:18px;max-width:34ch;margin:0}
+.pricecard{position:relative;padding:22px 22px 18px;background:var(--yellow);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue)}
+.pricecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--pink) 26%,transparent 28%);background-size:7px 7px;mix-blend-mode:multiply;opacity:.55;-webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 55%);mask-image:linear-gradient(115deg,#000 0%,transparent 55%);pointer-events:none}
+.pricecard>*{position:relative}
+.pricecard .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.pricecard .px{font-family:var(--display);font-size:clamp(54px,9vw,84px);line-height:1;margin:6px 0 4px}
+.pricecard .chg{font-family:var(--mono);font-weight:500;font-size:18px}
+.pricecard dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding-top:12px;border-top:1.5px dashed var(--ink)}
+.pricecard dt{font-size:11px;font-family:var(--mono);opacity:.8}
+.pricecard dd{margin:0;font-family:var(--mono);font-size:15px}
+@media (max-width:780px){.mast{grid-template-columns:1fr}}
+</style><style>
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:26px 0 8px;border:2px solid var(--ink)}
+.tile{padding:14px 14px 12px;border-right:2px solid var(--ink)}
+.tile:last-child{border-right:0}
+.tile .k{font-size:12px;color:var(--mute);font-family:var(--mono)}
+.tile .v{font-family:var(--display);font-size:30px;line-height:1.15;margin:4px 0 2px}
+.tile .n{font-size:12px;line-height:1.4}
+.tile.hot{background:var(--pink);color:var(--ink)}
+.tile.hot .k{color:var(--ink)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:0}.tile:nth-child(n+4){border-bottom:0}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}.tile:nth-child(3n){border-right:2px solid var(--ink)}.tile:nth-child(2n){border-right:0}.tile:nth-child(n+4){border-bottom:2px solid var(--ink)}.tile:nth-child(n+5){border-bottom:0}}
+</style><style>
+.sec{margin-top:54px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.sec-h .no{font-family:var(--mono);background:var(--blue);color:var(--paper);padding:2px 10px;font-size:14px;transform:translateY(-4px)}
+.sec-h h2{font-size:clamp(28px,5vw,40px)}
+.fig{margin:0 0 22px;padding:16px 14px 10px;border:2px solid var(--ink);background:rgba(255,255,255,.35)}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.fig h3{font-size:20px;margin-bottom:2px}
+.fig .sub{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:2px solid var(--ink);padding:16px 18px 14px;background:rgba(255,255,255,.35);position:relative}
+.card h3{font-size:21px;margin-bottom:8px;display:inline-block;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+.card p{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:4px}
+.matab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.matab th,.matab td{text-align:right;padding:5px 6px;border-bottom:1.5px solid var(--rule)}
+.matab th:first-child,.matab td:first-child{text-align:left}
+.matab th{font-weight:500;font-size:12px;color:var(--mute)}
+.up{color:var(--ink);background:linear-gradient(transparent 55%,rgba(255,79,147,.6) 55%)}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+</style><style>
+  .flows{margin-top:22px}
+  .ladder{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .ladder li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1.5px dashed var(--rule);font-size:14px}
+  .ladder li:last-child{border-bottom:0}
+  .ladder .p{font-family:var(--mono);font-weight:500;text-align:right}
+  .ladder .now{background:var(--yellow);margin:0 -8px;padding:7px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--pink)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;margin-right:6px;border:1.5px solid var(--ink)}
+  .tag.r{background:var(--pink)}.tag.s{background:var(--blue);color:var(--paper)}
+  </style><style>
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.brow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;font-size:14px}
+.brow .nm{text-align:right}
+.brow .tr{position:relative;height:22px;border-left:2px solid var(--ink)}
+.brow .bar{position:absolute;left:0;top:2px;height:18px;background:var(--pink);mix-blend-mode:multiply;border:1.5px solid var(--ink)}
+.brow .bar.dn{background:var(--blue);left:auto;right:100%}
+.brow .val{font-family:var(--mono);text-align:right}
+.brow.me .nm{font-weight:700}
+.zero-wrap{position:relative}
+@media (max-width:520px){.brow{grid-template-columns:96px 1fr 62px;gap:8px}}
+</style><style>
+.val-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv td{padding:7px 4px;border-bottom:1.5px solid var(--rule)}
+.kv td:last-child{text-align:right;font-family:var(--mono);font-weight:500}
+.kv tr:last-child td{border-bottom:0}
+.tp{display:grid;gap:10px;margin-top:8px;position:relative}
+.tprow{display:grid;grid-template-columns:62px 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.tprow .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+.tprow .bar{position:absolute;left:0;top:2px;height:18px;border:1.5px solid var(--ink);background:var(--yellow);mix-blend-mode:multiply}
+.tprow .val{font-family:var(--mono);text-align:right}
+.nowline{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--pink)}
+.nowlab{position:absolute;top:-22px;transform:translateX(-100%);font-family:var(--mono);font-size:12px;background:var(--pink);padding:0 6px;border:1.5px solid var(--ink);white-space:nowrap}
+.note{font-size:14px;margin:12px 0 0}
+@media (max-width:780px){.val-grid{grid-template-columns:1fr}}
+</style><style>
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card.ink{background:var(--ink);color:var(--paper)}
+.card.ink h3{background:linear-gradient(transparent 58%,var(--pink) 58%);color:var(--ink);padding:0 4px;color:var(--paper)}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+</style><style>
+.risk{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.risk .card{padding-left:22px}
+.risk .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--pink)}
+.risk .card.b::before{background:var(--blue)}
+.disc{margin-top:46px;padding-top:14px;border-top:3px solid var(--ink);font-size:13px;color:var(--mute);display:grid;gap:6px}
+.disc p{margin:0}
+@media (max-width:780px){.risk{grid-template-columns:1fr}}
+</style>
+<style>
+.btab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.btab th,.btab td{text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--rule);vertical-align:top}
+.btab th:first-child,.btab td:first-child{text-align:left}
+.btab th{font-weight:500;font-size:12px;color:var(--mute)}
+.btab tr:last-child td{border-bottom:0}
+.hl{background:linear-gradient(transparent 55%,rgba(255,213,31,.85) 55%)}
+.est{font-size:12px;border:1.5px solid var(--ink);padding:0 6px;font-family:var(--mono);margin-left:4px;background:var(--yellow)}
+.mast h1{font-size:clamp(44px,9vw,100px);white-space:nowrap}
+</style>
+<div class="wrap">
+
+<header class="mast">
+  <div>
+    <div class="eyebrow"><span>종목분석</span><span>KOSDAQ 178320</span><span>2026.12.29 종가 기준</span></div>
+    <h1 class="misreg" data-text="서진시스템">서진시스템</h1>
+    <p class="lede">증권사가 2027년 영업이익 전망을 올린 날, 시가부터 상한가까지 곧장 올랐다. 종가는 목표가 7만원의 절반이다.</p>
+  </div>
+  <div class="pricecard">
+    <div class="lab">종가 · 상한가</div>
+    <div class="px mono">35,150</div>
+    <div class="chg">▲ 8,100원 · +29.94%</div>
+    <dl>
+      <div><dt>시가</dt><dd>28,500</dd></div>
+      <div><dt>고가 (= 종가)</dt><dd>35,150</dd></div>
+      <div><dt>저가 (= 시가)</dt><dd>28,500</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="tiles" aria-label="핵심 지표">
+  <div class="tile hot"><div class="k">거래대금</div><div class="v mono">2,358억</div><div class="n">전일 212억의 약 11배</div></div>
+  <div class="tile"><div class="k">거래량</div><div class="v mono">6.96배</div><div class="n">714만주, 20일 평균 대비</div></div>
+  <div class="tile"><div class="k">상승률</div><div class="v mono">+29.94%</div><div class="n">기준가 27,050원</div></div>
+  <div class="tile"><div class="k">시가총액</div><div class="v mono">2.24조</div><div class="n">유통비율 73.8%</div></div>
+  <div class="tile"><div class="k">PBR</div><div class="v mono">2.68배</div><div class="n">BPS 13,127원</div></div>
+  <div class="tile"><div class="k">PER</div><div class="v mono">적자</div><div class="n">2025 EPS −1,800원</div></div>
+</section>
+
+<!-- ================= 01 TECHNICAL ================= -->
+<section class="sec" id="tech">
+  <div class="sec-h"><span class="no">01</span><h2>기술적 분석</h2></div>
+
+  <figure class="fig">
+    <h3>종가와 거래대금, 최근 25거래일</h3>
+    <p class="sub">11/24부터 12/29까지. 막대는 거래대금(억원), 선은 종가(원).</p>
+    <div class="legend"><span><i style="background:var(--pink)"></i>거래대금</span><span><i style="background:var(--blue)"></i>종가</span><span><i style="background:var(--yellow)"></i>12/7~12/28 일중 범위 25,700~31,250</span></div>
+    <svg id="c1" class="chart" viewBox="0 0 900 390" role="img" aria-label="최근 25거래일 종가와 거래대금 차트"></svg>
+    <figcaption>직전 24거래일은 하루 800억원을 넘긴 날이 없었고, 12/29에 2,358억원이 터졌습니다. 출처: 키움 OpenAPI ka10081.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>거래대금</h3>
+      <p>오늘 2,358억원, 어제 212억원입니다. 직전 24거래일 중 가장 컸던 날은 12/2의 765억원입니다.</p>
+      <ul>
+        <li>거래량 714만주는 20일 평균(약 103만주)의 6.96배입니다.</li>
+        <li>회전율 11.2%로 유통주식의 약 9분의 1이 하루에 손바뀜했습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>일봉 위치·추세</h3>
+      <p>시가 28,500원으로 기준가(27,050원)보다 5.4% 높게 출발해, 저가 없이 상한가에 닿았습니다. 3주간의 박스권을 넘어 120일선(34,678원) 위에서 마감했습니다.</p>
+      <table class="matab">
+        <tr><th>이평선</th><th>가격</th><th>종가 괴리</th></tr>
+        <tr><td>5일</td><td class="mono">28,990</td><td class="mono">+21.2%</td></tr>
+        <tr><td>20일</td><td class="mono">30,282</td><td class="mono">+16.1%</td></tr>
+        <tr><td>60일</td><td class="mono">32,235</td><td class="mono">+9.0%</td></tr>
+        <tr><td>120일</td><td class="mono">34,678</td><td class="mono">+1.4%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <figure class="fig flows">
+    <h3>수급, 투자자별 순매수</h3>
+    <p class="sub">단위 억원. 눈금은 로그 압축이라 막대 길이는 크기 순서만 보여줍니다.</p>
+    <div class="legend"><span><i style="background:var(--yellow)"></i>개인</span><span><i style="background:var(--blue)"></i>외국인</span><span><i style="background:var(--pink)"></i>기관</span></div>
+    <svg id="c2" class="chart" viewBox="0 0 900 312" role="img" aria-label="최근 9거래일 투자자별 순매수 차트"></svg>
+    <figcaption>12/29는 개인이 312.2억원 순매도, 외국인이 286.7억원 순매수했고 기관은 22.6억원 순매수였습니다. 그 전 8거래일은 세 주체 모두 하루 80억원 미만이었습니다. 기관 중에서는 금융투자 +15.0억, 사모 +5.1억이고 연기금 등은 −1.2억입니다. 출처: 키움 ka10059.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>끼·패턴</h3>
+      <ul>
+        <li><b>1~5월</b> 월말 종가 38,150원에서 77,600원까지 상승. 5/28에 장중 83,300원.</li>
+        <li><b>6~10월</b> 하락해 10월 말 28,000원. 월말 종가 기준 고점 대비 약 −64%.</li>
+        <li><b>11/27~12/3</b> 33,000~35,000원대 반등, 12/1 장중 39,200원.</li>
+        <li><b>12/7~12/28</b> 25,700~31,250원 박스권, 거래대금 140~350억원대.</li>
+        <li><b>12/29</b> 박스 상단과 120일선을 한 번에 넘으며 상한가.</li>
+      </ul>
+      <p style="margin-top:8px">250일 고점(83,300원) 대비 −57.8%, 250일 저점(23,350원, 1/9) 대비 +50.5%에 있습니다.</p>
+    </div>
+    <div class="card">
+      <h3>가격 지도</h3>
+      <ul class="ladder">
+        <li><span class="p">39,200</span><span><span class="tag r">저항</span>12/1 장중 고점</span></li>
+        <li class="now"><span class="p">35,150</span><span><b>12/29 종가</b> 상한가</span></li>
+        <li><span class="p">34,678</span><span><span class="tag s">지지</span>120일선</span></li>
+        <li><span class="p">32,235</span><span><span class="tag s">지지</span>60일선</span></li>
+        <li><span class="p">31,250</span><span><span class="tag s">지지</span>박스 상단</span></li>
+        <li><span class="p">28,500</span><span><span class="tag s">지지</span>오늘 시가, 갭 시작점</span></li>
+        <li><span class="p">27,050</span><span><span class="tag s">지지</span>전일 기준가, 이탈하면 갭 소멸</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 PEERS ================= -->
+<section class="sec" id="theme">
+  <div class="sec-h"><span class="no">02</span><h2>제휴·동종 종목 비교</h2></div>
+  <figure class="fig">
+    <h3>같은 날, 다른 움직임</h3>
+    <p class="sub">12/29 등락률(%). 오른쪽이 상승, 왼쪽이 하락.</p>
+    <div class="bars" id="peers"></div>
+    <figcaption>서진시스템이 제휴한 로봇 파운드리 관련 종목들은 보합권이었습니다. 오늘의 재료는 로봇이 아니라 ESS·반도체 실적 전망이어서 이들과 같이 움직이지 않았습니다. 참고로 PBR은 코윈로보틱스 0.70배, 케이엔알시스템 9.42배, 삼현 19.46배입니다. 출처: 키움 ka10001.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 03 FUNDAMENTAL + VALUATION ================= -->
+<section class="sec" id="fund">
+  <div class="sec-h"><span class="no">03</span><h2>펀더멘털과 밸류에이션</h2></div>
+
+  <div class="card" style="margin-bottom:22px">
+    <h3>지침 기준 밸류에이션 요약</h3>
+    <p>시총 2.24조원은 올해 이익으로는 설명되지 않고 2027년 이익에 기대고 있습니다. 올해 1~3분기 영업이익 누적은 약 −137억원이라 지침의 두 가지 PER(성장률 적용, 분기 연환산)은 모두 의미 있는 값이 나오지 않습니다. 증권가 2027E(SK증권 영업이익 2,238억원) 기준으로만 12.5배입니다.</p>
+    <p class="note" style="margin-top:6px">분모는 0강 강의 방식대로 영업이익×0.8입니다. 시총은 12/29 종가 기준 고정값 22,399억원입니다.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>PER, 이익이 확정되지 않은 해</h3>
+      <table class="btab"><tr><th>관점</th><th>영업이익</th><th>PER</th></tr><tr><td>① 3년 성장률 적용<br><span style='font-size:12px;color:var(--mute)'>2022 597억 → 2025 11억, 연평균 −73.6%</span></td><td class="mono">약 3억</td><td class="mono">의미 없음</td></tr><tr><td>② 올해 분기 연환산<br><span style='font-size:12px;color:var(--mute)'>−330 −194 +387 = 누적 −137억, ×4/3</span></td><td class="mono">−183억</td><td class="mono">산출 불가</td></tr><tr><td>참고: 3분기 단독 ×4</td><td class="mono">1,548억</td><td class="mono">18.1배</td></tr><tr><td>③ 증권가 2026E (SK)</td><td class="mono">531억</td><td class="mono">52.7배</td></tr><tr><td>③ 증권가 2027E (SK)</td><td class="mono">2,238억</td><td class="mono">12.5배</td></tr><tr><td>③ 증권가 2028E (SK)</td><td class="mono">3,515억</td><td class="mono">8.0배</td></tr><tr><td>참고: 유진 7월 수정 2027E (구)</td><td class="mono">4,374억</td><td class="mono">6.4배</td></tr></table>
+      <p class="note">① 단순 YoY 평균(+1.6%)을 써도 2026E가 약 11억이라 PER이 약 2,500배입니다. 2025년이 바닥이라 성장률 방식이 맞지 않습니다. 3분기 단독 연환산은 지침 밖 참고치이고, 2분기에서 이연된 ESS 물량이 3분기에 몰렸을 가능성이 있어 과대일 수 있습니다. SK의 2026E 531억원은 1~3분기 누적에 4분기 추정 495억원을 더한 값(약 358억원)과 달라서 확인이 필요합니다.</p>
+    </div>
+    <div class="card">
+      <h3>3년 평균과 비교</h3>
+      <table class="btab"><tr><th>구분</th><th>3년 평균</th><th>현재</th></tr><tr><td>PBR (일별 종가, 연 BPS)</td><td class="mono">2.20배</td><td class="mono">2.68배</td></tr><tr><td>PER 2023 / 2024 / 2025</td><td class="mono">적자 / 17.9 / 적자</td><td class="mono">산출 불가</td></tr><tr><td>연말 PBR 2024 / 2025</td><td class="mono">1.7배 / 1.9배</td><td class="mono">2.68배</td></tr></table>
+      <p class="note">PER은 3년 중 2년이 적자라 평균을 낼 수 없습니다. PBR 기준으로는 3년 평균보다 약 22% 높고, 올해 평균 3.22배보다는 낮습니다. 밴드는 강의 3강처럼 보조 지표로만 봅니다.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>시총 고정, 3년 뒤(2029) 영업이익을 변수로</h3>
+    <table class="btab"><tr><th>2029 영업이익 가정</th><th>선행 PER<br>(= 손익분기 PER)</th><th>PER 25배 시 시총</th><th>PER 30배 시 시총</th></tr><tr><td>1,000억</td><td class="mono">28.0배</td><td class="mono">20,000억 (0.89배)</td><td class="mono">24,000억 (1.07배)</td></tr><tr><td>2,238억 (2027E)</td><td class="mono">12.5배</td><td class="mono">44,760억 (2.00배)</td><td class="mono">53,712억 (2.40배)</td></tr><tr><td>3,515억 (2028E)</td><td class="mono">8.0배</td><td class="mono">70,300억 (3.14배)</td><td class="mono">84,360억 (3.77배)</td></tr><tr><td>5,000억</td><td class="mono">5.6배</td><td class="mono">100,000억 (4.46배)</td><td class="mono">120,000억 (5.36배)</td></tr></table>
+    <p class="note">현재 PER이 없어서 유진증권이 글로벌 EMS 업체 평균으로 제시한 25배와 SK증권의 목표 PER 30배를 대입했습니다. 시총이 제자리이려면 영업이익 1,000억원이면 PER 28배, 2,238억원이면 12.5배가 유지돼야 합니다. 괄호는 현재 시총 대비 배수입니다.</p>
+  </div>
+  <div class="card" style="margin-top:22px;margin-bottom:22px">
+    <h3>읽는 법</h3>
+    <ul>
+      <li>증권가 숫자는 빗나갈 수 있습니다. 유진증권의 7월 수정 추정은 2026E 영업이익 1,023억원이었는데, 1~3분기 누적은 −137억원입니다. 1분기에는 영업이익 −330억원으로 어닝쇼크가 있었습니다.</li>
+      <li>12.5배(2027E 기준)는 2027년에 영업이익이 올해의 4배 이상으로 뛴다는 전제입니다. 3분기 387억원의 흑자전환이 4분기에도 이어지는지가 첫 확인 지점입니다.</li>
+      <li>같은 이익이 나와도 PER 25배와 30배에서 시총이 20% 갈립니다. 적정 PER 선택이 결과를 가장 크게 좌우합니다.</li>
+    </ul>
+  </div>
+
+
+  <div class="val-grid">
+    <div class="card">
+      <h3>2025 결산 지표</h3>
+      <table class="kv">
+        <tr><td>매출액</td><td>10,663억원</td></tr>
+        <tr><td>영업이익</td><td>11억원</td></tr>
+        <tr><td>순이익</td><td>−1,024억원</td></tr>
+        <tr><td>EPS / BPS</td><td>−1,800원 / 13,127원</td></tr>
+        <tr><td>ROE</td><td>−12.6%</td></tr>
+        <tr><td>신용잔고율</td><td>2.27%</td></tr>
+        <tr><td>외국인 소진율</td><td>11.51%</td></tr>
+      </table>
+      <p class="note">2025년은 영업이익이 거의 없는 해였고 순손실이 컸습니다. 그래서 현재 PER은 계산되지 않고, 가격은 BPS와 2027년 이익으로 봐야 합니다.</p>
+    </div>
+    <div class="card">
+      <h3>SK증권 추정 (12/29)</h3>
+      <table class="btab">
+        <tr><th>단위 억원</th><th>매출</th><th>영업이익</th><th>OPM</th></tr>
+        <tr><td>2025A</td><td class="mono">10,663</td><td class="mono">11</td><td class="mono">0.1%</td></tr>
+        <tr><td>2026E</td><td class="mono">19,187</td><td class="mono">531</td><td class="mono">2.8%</td></tr>
+        <tr><td><b>2027E</b></td><td class="mono">28,730</td><td class="mono">2,238</td><td class="mono">7.8%</td></tr>
+        <tr><td>2028E</td><td class="mono">42,276</td><td class="mono">3,515</td><td class="mono">8.3%</td></tr>
+      </table>
+      <p class="note">2027E 영업이익은 2026E의 약 4.2배입니다. 이번 리포트에서 매출 추정은 26.8%, 영업이익 추정은 13.7% 올랐습니다.</p>
+    </div>
+  </div>
+
+  <figure class="fig" style="margin-top:22px">
+    <h3>PBR 밴드, 2024~2026</h3>
+    <p class="sub">종가(파랑)와 BPS의 1~5배 가격선. 선은 연 단위로 계단식으로 바뀝니다. 현재 PBR 2.68배.</p>
+    <div class="legend"><span><i style="background:var(--blue)"></i>종가</span><span><i style="background:var(--yellow)"></i>BPS 배수 구간</span><span><i style="background:var(--pink)"></i>12/29 종가 35,150</span></div>
+    <svg id="c3" class="chart" viewBox="0 0 940 400" role="img" aria-label="2024년부터 2026년까지 종가와 PBR 1배에서 5배 밴드 차트"></svg>
+    <figcaption>적용 BPS: 2024년 13,257원(2023 결산, 대신증권 자료), 2025년 약 15,794원<span class="est">역산</span>(2024 결산, 2024년 말 종가 26,850원 ÷ PBR 1.7배), 2026년 13,127원(2025 결산, 키움). 분기 BPS 변동은 반영하지 않았습니다.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>PBR 위치</h3>
+      <table class="btab">
+        <tr><th>종가 기준</th><th>평균</th><th>최저</th><th>최고</th></tr>
+        <tr><td>2024</td><td class="mono">1.95배</td><td class="mono">1.37배</td><td class="mono">2.60배</td></tr>
+        <tr><td>2025</td><td class="mono">1.44배</td><td class="mono">1.06배</td><td class="mono">1.92배</td></tr>
+        <tr><td>2026</td><td class="mono">3.22배</td><td class="mono">1.82배</td><td class="mono">6.16배</td></tr>
+        <tr><td><b>3년 전체</b></td><td class="mono">2.20배</td><td class="mono">1.06배</td><td class="mono">6.16배</td></tr>
+      </table>
+      <p class="note">현재 2.68배는 3년 평균(2.20배)과 중앙값(1.99배)보다 높고, 올해 평균(3.22배)보다는 낮습니다. 올해 5월 고점에서는 6배를 넘었습니다.</p>
+    </div>
+    <div class="card">
+      <h3>현재 PER, EPS 추정별</h3>
+      <table class="btab">
+        <tr><th>2027E EPS</th><th>값</th><th>현재 PER</th></tr>
+        <tr><td>SK증권 목표 PER 역산<span class="est">추정</span></td><td class="mono">2,333원</td><td class="mono">15.1배</td></tr>
+        <tr><td>유진 7월 수정치 (구)</td><td class="mono">5,229원</td><td class="mono">6.7배</td></tr>
+      </table>
+      <p class="note">SK증권은 목표 PER 30배로 목표가 70,000원을 냈고, 거기서 거꾸로 나눈 값이 2,333원입니다. 리포트가 EPS를 직접 공개한 것이 아니라 제가 계산한 값입니다. 유진 수치는 3분기 대규모 손실 반영 전이라 낡았습니다. 추정이 증권사마다 2배 이상 갈립니다.</p>
+    </div>
+  </div>
+
+  <figure class="fig" style="margin-top:22px">
+    <h3>PER 밴드, 2026년 (2027E EPS 2,333원 고정)</h3>
+    <p class="sub">종가와 EPS의 10~30배 가격선. 과거 실제 PER이 아니라 2027E를 기준으로 올해 주가가 몇 배에 거래됐는지 본 것입니다.</p>
+    <div class="legend"><span><i style="background:var(--blue)"></i>종가</span><span><i style="background:var(--yellow)"></i>PER 배수 구간</span><span><i style="background:var(--pink)"></i>12/29 종가 35,150</span></div>
+    <svg id="c4" class="chart" viewBox="0 0 940 400" role="img" aria-label="2026년 종가와 2027년 EPS 기준 PER 10배에서 30배 밴드 차트"></svg>
+    <figcaption>가격선은 10배 23,330원, 15배 34,995원, 20배 46,660원, 25배 58,325원, 30배 69,990원입니다. 올해 5월 고점(종가 80,800원)은 약 34.6배, 올해 최저 종가(23,950원)는 약 10.3배였습니다. 2025년이 적자라 실적 기준 PER 밴드는 만들 수 없습니다.</figcaption>
+  </figure>
+
+  <div class="card" style="margin-top:22px">
+    <h3>증권사 목표주가</h3>
+    <p style="font-size:13px;color:var(--mute);margin-bottom:26px">막대는 0원 기준, 분홍 선이 12/29 종가 35,150원입니다.</p>
+    <div class="tp" id="tp"></div>
+    <p class="note">종가는 SK증권 목표가의 약 50%입니다. 목표가는 모두 2027년 이익 전망에 기대고 있습니다. SK증권은 9/28에 55,000원에서 70,000원으로 올렸고, iM증권은 10/26에 미국 ESS 공장 초기 비용을 이유로 68,000원에서 65,000원으로 내렸습니다. 유진 수치와 12건 평균은 알파증류소 요약에서 가져온 2차 자료이며 8월 시점입니다.</p>
+  </div>
+</section>
+
+<!-- ================= 04 WHY ================= -->
+<section class="sec" id="why">
+  <div class="sec-h"><span class="no">04</span><h2>왜 주목받나, 왜 요즘인가</h2></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>왜 주목받나</h3>
+      <ul>
+        <li>미국 ESS 고객사 플루언스가 3분기에 35억달러 수주를 올려 직전 분기 기록의 2.5배였습니다. 서진시스템은 이 고객의 공급사로 알려져 있습니다.</li>
+        <li>12/2에 SK온과 ESS 공급계약 1,303억원을 공시했습니다.</li>
+        <li>3분기 매출 5,621억원(전년 대비 +196%), 영업이익 387억원으로 흑자전환했습니다.</li>
+        <li>2027E 부문 매출은 ESS 1조817억원, 반도체 9,634억원으로 SK증권이 봅니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>왜 하필 요즘인가</h3>
+      <ul>
+        <li>12/29 SK증권이 "투자 매력 높아진 지금이 비중 확대 시점"이라며 매수·70,000원을 유지하고 2027년 추정을 올렸습니다.</li>
+        <li>수소연료전지 수주 약 3,500억원이 4분기부터 실적에 잡히고, 데이터센터 네트워크 장비를 다크호스로 꼽았습니다.</li>
+        <li>애널리스트는 대주주 양도세 기준일과 배당 기준일이 지나 수급 부담이 걷혔다고 봅니다.</li>
+        <li>리포트 날 상한가라는 시점은 겹치지만, 상한가 원인을 이 리포트 하나로 단정할 근거는 확인하지 못했습니다.</li>
+      </ul>
+    </div>
+    <div class="card ink">
+      <h3>최근 리포트 흐름</h3>
+      <ul>
+        <li>9/28 SK증권, 목표가 55,000원 → 70,000원 상향</li>
+        <li>10/26 iM증권, 68,000원 → 65,000원 하향. 3분기 대규모 손실 반영 후에도 매수 유지</li>
+        <li>12/29 SK증권, 70,000원 유지, 2027E 영업이익 2,238억원</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 CHECK ================= -->
+<section class="sec" id="check">
+  <div class="sec-h"><span class="no">05</span><h2>체크 포인트</h2></div>
+  <div class="risk">
+    <div class="card">
+      <h3>부담 요인</h3>
+      <ul>
+        <li><b>하루 +29.94%.</b> 상한가 다음 날 시가 갭과 차익 매물이 첫 관문입니다. 단기과열·투자경고 지정 가능성은 따로 확인하지 않았습니다.</li>
+        <li><b>최대주주 주식담보대출 693억원.</b> 11월 말~12월 초 만기 연장을 공시했고, 주가 변동에 민감한 항목입니다.</li>
+        <li><b>현금흐름.</b> ESS 선급금 704억원과 재고자산이 개선 과제로 꼽힙니다.</li>
+        <li><b>추정의 폭.</b> 2027E EPS가 증권사별로 2배 이상 차이 납니다.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <h3>시나리오</h3>
+      <ul>
+        <li><b>34,678 안착</b>(120일선)이면 12/1 고점 39,200원이 다음 관문입니다.</li>
+        <li><b>28,500~27,050 이탈</b>이면 오늘 갭이 사라진 것이라 돌파 실패로 봅니다.</li>
+        <li>내일 거래대금이 오늘(2,358억원)의 몇 분의 1로 줄어드는지, 외국인 매수가 이어지는지 확인이 필요합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="disc">
+    <p>데이터: 키움 OpenAPI (ka10001 기본정보, ka10081 일봉, ka10059 투자자별 수급), 2026-12-29 19:24 조회. 이평선·밴드·PBR 통계는 일봉 종가로 직접 계산했습니다. 일봉 12/24·12/28 종가는 기준가 흐름과 약간 달라 이평선에 소폭 오차가 있을 수 있고, 12/29 상승률은 기준가 27,050원 기준입니다.</p>
+    <p>뉴스·리포트: SK증권 12/29 리포트 기사, iM증권·유진투자증권·대신증권 리포트 요약, <a href="https://alphadistill.com/report/2888">알파증류소 서진시스템 요약</a>. 밴드 입력값(BPS·EPS)은 위 본문에 출처와 역산 여부를 표시했습니다.</p>
+    <p>이 페이지는 판단 재료를 정리한 것이며 매매 권유가 아닙니다.</p>
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+function S(tag,a,t){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+var C={ink:"#22204a",pink:"#ff4f93",blue:"#2e5bd6",yellow:"#ffd51f",rule:"rgba(34,32,74,.22)"};
+function fmt(n){return n.toLocaleString("en-US")}
+
+/* ---------- Chart 1 ---------- */
+var d=[["11/24", 30350, 235], ["11/25", 28450, 228], ["11/26", 28200, 276], ["11/27", 33450, 522], ["11/30", 35300, 417], ["12/01", 35750, 747], ["12/02", 33700, 765], ["12/03", 34500, 585], ["12/04", 30700, 621], ["12/07", 28800, 354], ["12/08", 30550, 282], ["12/09", 29900, 144], ["12/10", 30050, 330], ["12/11", 29500, 221], ["12/14", 29250, 190], ["12/15", 29500, 181], ["12/16", 29150, 252], ["12/17", 29850, 266], ["12/18", 29700, 165], ["12/21", 29800, 184], ["12/22", 28050, 199], ["12/23", 28100, 182], ["12/24", 26850, 174], ["12/28", 26800, 212], ["12/29", 35150, 2358]];
+var s=document.getElementById("c1"),L=58,R=890,n=d.length,step=(R-L)/n,pmin=24000,pmax=38000,top=24,ph=216,vb=352,vmax=2500,vh=96;
+function py(p){return top+(pmax-p)/(pmax-pmin)*ph}
+function px(i){return L+(i+.5)*step}
+for(var g=24000;g<=38000;g+=2000){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},fmt(g)))}
+s.appendChild(S("rect",{x:L,y:py(31250),width:R-L,height:py(25700)-py(31250),fill:C.yellow,opacity:.55,style:"mix-blend-mode:multiply"}));
+s.appendChild(S("text",{x:560,y:py(31250)+14,"font-size":12},"박스권 25,700~31,250"));
+s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
+d.forEach(function(r,i){var h=r[2]/vmax*vh,big=r[2]>1000;
+ s.appendChild(S("rect",{x:px(i)-step*.32,y:vb-h,width:step*.64,height:Math.max(h,1.5),fill:C.pink,opacity:big?1:.7,stroke:C.ink,"stroke-width":big?1.5:0,style:"mix-blend-mode:multiply"}));
+ if(i%4===0||i===n-1)s.appendChild(S("text",{x:px(i),y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
+ if(big)s.appendChild(S("text",{x:px(i)+6,y:vb-h-6,"text-anchor":"end","font-size":11,"font-weight":"500"},fmt(r[2])+"억"));
+});
+s.appendChild(S("polyline",{points:d.map(function(r,i){return px(i)+","+py(r[1])}).join(" "),fill:"none",stroke:C.blue,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+d.forEach(function(r,i){if(i===0||i===5||i===n-2||i===n-1)s.appendChild(S("circle",{cx:px(i),cy:py(r[1]),r:i===n-1?6:4,fill:i===n-1?C.pink:C.blue,stroke:C.ink,"stroke-width":1.5}))});
+s.appendChild(S("text",{x:px(n-1)-12,y:py(35150)+4,"text-anchor":"end","font-size":13,"font-weight":"500"},"35,150"));
+s.appendChild(S("text",{x:px(5)+4,y:py(35750)-10,"font-size":11},"12/1 35,750"));
+s.appendChild(S("text",{x:px(n-2)-8,y:py(26800)+18,"text-anchor":"end","font-size":11},"12/28 26,800"));
+
+/* ---------- Chart 2 ---------- */
+var f=[["12/16",39.4,26.4,-70.6],["12/17",-11.3,25.7,-12.5],["12/18",-19.3,12.6,5.0],["12/21",31.5,-37.9,9.8],["12/22",54.2,-49.3,-7.1],["12/23",18.3,-29.5,12.8],["12/24",7.7,7.2,-17.8],["12/28",-29.8,21.5,3.5],["12/29",-312.2,286.7,22.6]];
+var t=document.getElementById("c2"),x0=40,x1=890,gw=(x1-x0)/f.length,zy=152,sc=118/Math.log10(313);
+function ly(v){return (v<0?-1:1)*Math.log10(1+Math.abs(v))*sc}
+t.appendChild(S("line",{x1:x0,x2:x1,y1:zy,y2:zy,stroke:C.ink,"stroke-width":2}));
+t.appendChild(S("text",{x:x0-6,y:zy+4,"text-anchor":"end","font-size":11},"0"));
+var cols=[C.yellow,C.blue,C.pink],bw=Math.min(24,gw/4);
+f.forEach(function(r,i){var gx=x0+i*gw+gw/2;
+ for(var k=0;k<3;k++){var v=r[k+1],h=ly(v),x=gx+(k-1)*(bw+3)-bw/2,y=h>=0?zy-h:zy;
+  t.appendChild(S("rect",{x:x,y:y,width:bw,height:Math.max(Math.abs(h),1.5),fill:cols[k],stroke:C.ink,"stroke-width":1.5,style:"mix-blend-mode:multiply"}));
+  if(Math.abs(v)>=25)t.appendChild(S("text",{x:x+bw/2,y:h>=0?y-5:y+Math.abs(h)+14,"text-anchor":"middle","font-size":11,"font-weight":"500"},(v>0?"+":"")+v.toFixed(1)));
+ }
+ t.appendChild(S("text",{x:gx,y:298,"text-anchor":"middle","font-size":11},r[0]));
+});
+
+/* ---------- Band charts ---------- */
+var D=["20240102", "20240103", "20240104", "20240105", "20240108", "20240109", "20240110", "20240111", "20240112", "20240115", "20240116", "20240117", "20240118", "20240119", "20240122", "20240123", "20240124", "20240125", "20240126", "20240129", "20240130", "20240131", "20240201", "20240202", "20240205", "20240206", "20240207", "20240208", "20240213", "20240214", "20240215", "20240216", "20240219", "20240220", "20240221", "20240222", "20240223", "20240226", "20240227", "20240228", "20240229", "20240304", "20240305", "20240306", "20240307", "20240308", "20240311", "20240312", "20240313", "20240314", "20240315", "20240318", "20240319", "20240320", "20240321", "20240322", "20240325", "20240326", "20240327", "20240328", "20240329", "20240401", "20240402", "20240403", "20240404", "20240405", "20240408", "20240409", "20240411", "20240412", "20240415", "20240416", "20240417", "20240418", "20240419", "20240422", "20240423", "20240424", "20240425", "20240426", "20240429", "20240430", "20240502", "20240503", "20240507", "20240508", "20240509", "20240510", "20240513", "20240514", "20240516", "20240517", "20240520", "20240521", "20240522", "20240523", "20240524", "20240527", "20240528", "20240529", "20240530", "20240531", "20240603", "20240604", "20240605", "20240607", "20240610", "20240611", "20240612", "20240613", "20240614", "20240617", "20240618", "20240619", "20240620", "20240621", "20240624", "20240625", "20240626", "20240627", "20240628", "20240701", "20240702", "20240703", "20240704", "20240705", "20240708", "20240709", "20240710", "20240711", "20240712", "20240715", "20240716", "20240717", "20240718", "20240719", "20240722", "20240723", "20240724", "20240725", "20240726", "20240729", "20240730", "20240731", "20240801", "20240802", "20240805", "20240806", "20240807", "20240808", "20240809", "20240812", "20240813", "20240814", "20240816", "20240819", "20240820", "20240821", "20240822", "20240823", "20240826", "20240827", "20240828", "20240829", "20240830", "20240902", "20240903", "20240904", "20240905", "20240906", "20240909", "20240910", "20240911", "20240912", "20240913", "20240919", "20240920", "20240923", "20240924", "20240925", "20240926", "20240927", "20240930", "20241002", "20241004", "20241007", "20241008", "20241010", "20241011", "20241014", "20241015", "20241016", "20241017", "20241018", "20241021", "20241022", "20241023", "20241024", "20241025", "20241028", "20241029", "20241030", "20241031", "20241101", "20241104", "20241105", "20241106", "20241107", "20241108", "20241111", "20241112", "20241113", "20241114", "20241115", "20241118", "20241119", "20241120", "20241121", "20241122", "20241125", "20241126", "20241127", "20241128", "20241129", "20241202", "20241203", "20241204", "20241205", "20241206", "20241209", "20241210", "20241211", "20241212", "20241213", "20241216", "20241217", "20241218", "20241219", "20241220", "20241223", "20241224", "20241226", "20241227", "20241230", "20250102", "20250103", "20250106", "20250107", "20250108", "20250109", "20250110", "20250113", "20250114", "20250115", "20250116", "20250117", "20250120", "20250121", "20250122", "20250123", "20250124", "20250131", "20250203", "20250204", "20250205", "20250206", "20250207", "20250210", "20250211", "20250212", "20250213", "20250214", "20250217", "20250218", "20250219", "20250220", "20250221", "20250224", "20250225", "20250226", "20250227", "20250228", "20250304", "20250305", "20250306", "20250307", "20250310", "20250311", "20250312", "20250313", "20250314", "20250317", "20250318", "20250319", "20250320", "20250321", "20250324", "20250325", "20250326", "20250327", "20250328", "20250331", "20250401", "20250402", "20250403", "20250404", "20250407", "20250408", "20250409", "20250410", "20250411", "20250414", "20250415", "20250416", "20250417", "20250418", "20250421", "20250422", "20250423", "20250424", "20250425", "20250428", "20250429", "20250430", "20250502", "20250507", "20250508", "20250509", "20250512", "20250513", "20250514", "20250515", "20250516", "20250519", "20250520", "20250521", "20250522", "20250523", "20250526", "20250527", "20250528", "20250529", "20250530", "20250602", "20250604", "20250605", "20250609", "20250610", "20250611", "20250612", "20250613", "20250616", "20250617", "20250618", "20250619", "20250620", "20250623", "20250624", "20250625", "20250626", "20250627", "20250630", "20250701", "20250702", "20250703", "20250704", "20250707", "20250708", "20250709", "20250710", "20250711", "20250714", "20250715", "20250716", "20250717", "20250718", "20250721", "20250722", "20250723", "20250724", "20250725", "20250728", "20250729", "20250730", "20250731", "20250801", "20250804", "20250805", "20250806", "20250807", "20250808", "20250811", "20250812", "20250813", "20250814", "20250818", "20250819", "20250820", "20250821", "20250822", "20250825", "20250826", "20250827", "20250828", "20250829", "20250901", "20250902", "20250903", "20250904", "20250905", "20250908", "20250909", "20250910", "20250911", "20250912", "20250915", "20250916", "20250917", "20250918", "20250919", "20250922", "20250923", "20250924", "20250925", "20250926", "20250929", "20250930", "20251001", "20251002", "20251010", "20251013", "20251014", "20251015", "20251016", "20251017", "20251020", "20251021", "20251022", "20251023", "20251024", "20251027", "20251028", "20251029", "20251030", "20251031", "20251103", "20251104", "20251105", "20251106", "20251107", "20251110", "20251111", "20251112", "20251113", "20251114", "20251117", "20251118", "20251119", "20251120", "20251121", "20251124", "20251125", "20251126", "20251127", "20251128", "20251201", "20251202", "20251203", "20251204", "20251205", "20251208", "20251209", "20251210", "20251211", "20251212", "20251215", "20251216", "20251217", "20251218", "20251219", "20251222", "20251223", "20251224", "20251226", "20251229", "20251230", "20260102", "20260105", "20260106", "20260107", "20260108", "20260109", "20260112", "20260113", "20260114", "20260115", "20260116", "20260119", "20260120", "20260121", "20260122", "20260123", "20260126", "20260127", "20260128", "20260129", "20260130", "20260202", "20260203", "20260204", "20260205", "20260206", "20260209", "20260210", "20260211", "20260212", "20260213", "20260219", "20260220", "20260223", "20260224", "20260225", "20260226", "20260227", "20260303", "20260304", "20260305", "20260306", "20260309", "20260310", "20260311", "20260312", "20260313", "20260316", "20260317", "20260318", "20260319", "20260320", "20260323", "20260324", "20260325", "20260326", "20260327", "20260330", "20260331", "20260401", "20260402", "20260403", "20260406", "20260407", "20260408", "20260409", "20260410", "20260413", "20260414", "20260415", "20260416", "20260417", "20260420", "20260421", "20260422", "20260423", "20260424", "20260427", "20260428", "20260429", "20260430", "20260504", "20260506", "20260507", "20260508", "20260511", "20260512", "20260513", "20260514", "20260515", "20260518", "20260519", "20260520", "20260521", "20260522", "20260526", "20260527", "20260528", "20260529", "20260601", "20260602", "20260604", "20260605", "20260608", "20260609", "20260610", "20260611", "20260612", "20260615", "20260616", "20260617", "20260618", "20260619", "20260622", "20260623", "20260624", "20260625", "20260626", "20260629", "20260630", "20260701", "20260702", "20260703", "20260706", "20260707", "20260708", "20260709", "20260710", "20260713", "20260714", "20260715", "20260716", "20260720", "20260721", "20260722", "20260723", "20260724", "20260727", "20260728", "20260729", "20260730", "20260731", "20260803", "20260804", "20260805", "20260806", "20260807", "20260810", "20260811", "20260812", "20260813", "20260814", "20260818", "20260819", "20260820", "20260821", "20260824", "20260825", "20260826", "20260827", "20260828", "20260831", "20260901", "20260902", "20260903", "20260904", "20260907", "20260908", "20260909", "20260910", "20260911", "20260914", "20260915", "20260916", "20260917", "20260918", "20260921", "20260922", "20260923", "20260928", "20260929", "20260930", "20261001", "20261002", "20261006", "20261007", "20261008", "20261012", "20261013", "20261014", "20261015", "20261016", "20261019", "20261020", "20261021", "20261022", "20261023", "20261026", "20261027", "20261028", "20261029", "20261030", "20261102", "20261103", "20261104", "20261105", "20261106", "20261109", "20261110", "20261111", "20261112", "20261113", "20261116", "20261117", "20261118", "20261119", "20261120", "20261123", "20261124", "20261125", "20261126", "20261127", "20261130", "20261201", "20261202", "20261203", "20261204", "20261207", "20261208", "20261209", "20261210", "20261211", "20261214", "20261215", "20261216", "20261217", "20261218", "20261221", "20261222", "20261223", "20261224", "20261228", "20261229"],P=[18310, 18210, 18790, 19330, 19550, 19510, 19300, 19740, 19290, 20050, 19840, 19950, 20000, 20050, 19760, 19810, 20100, 19300, 19570, 19730, 19160, 18700, 18330, 18740, 18830, 18840, 19040, 19190, 21450, 22500, 22400, 21750, 21900, 21750, 21650, 21650, 21250, 20700, 20550, 19970, 20450, 20650, 21250, 21400, 22000, 21950, 22350, 22150, 22600, 21600, 22750, 23400, 23100, 23250, 24850, 24800, 25000, 24450, 25350, 25300, 25500, 25500, 24900, 24300, 24300, 23750, 23300, 23750, 24500, 24800, 24450, 23250, 23450, 23700, 23200, 23250, 23500, 25300, 26050, 23500, 25900, 24700, 25550, 26950, 27050, 26300, 26300, 26300, 26300, 26300, 25500, 25200, 24850, 25800, 27850, 30900, 31300, 32750, 31950, 32400, 32150, 32600, 31350, 30100, 29050, 29300, 30000, 30300, 29350, 29500, 29000, 29000, 28500, 28350, 28700, 28300, 27100, 26700, 27750, 28100, 30700, 28900, 29100, 34050, 32800, 31850, 32550, 32700, 32750, 34450, 31500, 32700, 31250, 29200, 29250, 29900, 27300, 28500, 27350, 26450, 26450, 26850, 26550, 27100, 27200, 25350, 22750, 23700, 24000, 26000, 26950, 27050, 26750, 27450, 27000, 27550, 28800, 28450, 27350, 26500, 25850, 26000, 25650, 24900, 24800, 24650, 24500, 24200, 24250, 23800, 24250, 22800, 24600, 25400, 25600, 26250, 26800, 27200, 27150, 26350, 27400, 27500, 26800, 28700, 28600, 29350, 30000, 29750, 29550, 29950, 29700, 29200, 29000, 27150, 27250, 26000, 26600, 28150, 27250, 27950, 28350, 27900, 28650, 28700, 28950, 28400, 27150, 27300, 29450, 29800, 30050, 28450, 28800, 28750, 27450, 29100, 28350, 26350, 26700, 27900, 27450, 27150, 26450, 25450, 25800, 27950, 27550, 27400, 28350, 27000, 27900, 28550, 30000, 30200, 30000, 28800, 28700, 27600, 26850, 26750, 26600, 26500, 25950, 26850, 27350, 27950, 25450, 23550, 23850, 24050, 24650, 24500, 25300, 24700, 24800, 24350, 24300, 24250, 24800, 24200, 24900, 24800, 23300, 23300, 23500, 24000, 24250, 24250, 23250, 23000, 23300, 24250, 24200, 24500, 24650, 24100, 24100, 24050, 24100, 23700, 24000, 22850, 22300, 21600, 21600, 21350, 21100, 20750, 22600, 22350, 22450, 22450, 22550, 22550, 22750, 22900, 22850, 22050, 22350, 22450, 22100, 20550, 21800, 21200, 19450, 19280, 18180, 17240, 16730, 18150, 18260, 18990, 19340, 18760, 19760, 19910, 19550, 19230, 20350, 20550, 20850, 20400, 20650, 20350, 20600, 21400, 21700, 21500, 21850, 22150, 22400, 22500, 23100, 23350, 24200, 24100, 23650, 23400, 21850, 22050, 22450, 22900, 22950, 21500, 22550, 22600, 21700, 21800, 21800, 20800, 20550, 20350, 20500, 20400, 20350, 21150, 21350, 21800, 21650, 22100, 21150, 21150, 21500, 21400, 22800, 22000, 21800, 22600, 23050, 22900, 22350, 21800, 22100, 21850, 21000, 21000, 21050, 21200, 21550, 22600, 22350, 22350, 22250, 22050, 22000, 20500, 20800, 21500, 21950, 21850, 22350, 22350, 21250, 21000, 20850, 19120, 18960, 18700, 18730, 18650, 18860, 19150, 19740, 19500, 19310, 18780, 18970, 19330, 19610, 19900, 20200, 20600, 20400, 20750, 21600, 22350, 22450, 22250, 22400, 22500, 22250, 22250, 22450, 22100, 21550, 21850, 21350, 20950, 21450, 22200, 21900, 22350, 24450, 25450, 24950, 26900, 26900, 27200, 26300, 26950, 28650, 29900, 30350, 28850, 27150, 27050, 26750, 25950, 25500, 24800, 25000, 25050, 24650, 24600, 23350, 22900, 22600, 22500, 22750, 21800, 24800, 24250, 24600, 24450, 24400, 25700, 25400, 24950, 24900, 25500, 26450, 26950, 26800, 26800, 27000, 26500, 25700, 26550, 26050, 25850, 26500, 25550, 25800, 25300, 25700, 25300, 25750, 26700, 26650, 25700, 23950, 25300, 27000, 26550, 27300, 27450, 27700, 29100, 28550, 29600, 32050, 32000, 33250, 35200, 34600, 38200, 38150, 36000, 36450, 36600, 34400, 33750, 35650, 34400, 37350, 36850, 36600, 39950, 37750, 35550, 36750, 36800, 39100, 47550, 42800, 37400, 46450, 46650, 45550, 45000, 44900, 45350, 45900, 46300, 45650, 45200, 45400, 48000, 44250, 49200, 49000, 46300, 43350, 42000, 42500, 46500, 45950, 45200, 45750, 42600, 44350, 43800, 45250, 47700, 49950, 51300, 50200, 50200, 51800, 50600, 53200, 55800, 53800, 50300, 51300, 56700, 59500, 61300, 59500, 68100, 66100, 67500, 69100, 66000, 66700, 67000, 72800, 69800, 65700, 72200, 77300, 78600, 78800, 80800, 77600, 75100, 72600, 69200, 70100, 65000, 73600, 69700, 74500, 75100, 78200, 74300, 68900, 69100, 67500, 66400, 56700, 55500, 53100, 48850, 52800, 52500, 56400, 51800, 50900, 46950, 45750, 43600, 41700, 47350, 39250, 37700, 41950, 39300, 36600, 36200, 36250, 42500, 39000, 39800, 33050, 29550, 27900, 33000, 33150, 36800, 37500, 35500, 34100, 37450, 38300, 37250, 36950, 36950, 37050, 38250, 38800, 36250, 38150, 38400, 37200, 41350, 38950, 39000, 36800, 33400, 33200, 33650, 36600, 35000, 36400, 36750, 35750, 34550, 35600, 36250, 34800, 34050, 32800, 31800, 32050, 36300, 37450, 38850, 40400, 41850, 43300, 40700, 41150, 41150, 40950, 40200, 33850, 39350, 41000, 37350, 35000, 33650, 32950, 31250, 30600, 33050, 30950, 28000, 29000, 27500, 29550, 27100, 28400, 27300, 28600, 31300, 31250, 32100, 31800, 30200, 32000, 32350, 29250, 28700, 30350, 28450, 28200, 33450, 35300, 35750, 33700, 34500, 30700, 28800, 30550, 29900, 30050, 29500, 29250, 29500, 29150, 29850, 29700, 29800, 28050, 28100, 26850, 26800, 35150];
+function band(svgId,i0,ymin,ymax,ticks,mults,base,suffix,labelFmt,monthStep){
+ var sv=document.getElementById(svgId),L=58,R=860,top=20,ph=330,N=P.length-i0;
+ function X(i){return L+(i-i0)/(N-1)*(R-L)}
+ function Y(p){return top+(ymax-p)/(ymax-ymin)*ph}
+ ticks.forEach(function(g){sv.appendChild(S("line",{x1:L,x2:R,y1:Y(g),y2:Y(g),stroke:C.rule,"stroke-dasharray":"3 4"}));sv.appendChild(S("text",{x:L-8,y:Y(g)+4,"text-anchor":"end","font-size":11},fmt(g)))});
+ /* year segments */
+ var seg=[],cur=null;
+ for(var i=i0;i<P.length;i++){var y=D[i].slice(0,4);if(!cur||cur.y!==y){cur={y:y,a:i,b:i};seg.push(cur)}cur.b=i}
+ seg.forEach(function(g,si){var b=base(g.y),xa=si===0?L:X(g.a-.5),xb=si===seg.length-1?R:X(g.b+.5);
+  for(var k=0;k<mults.length-1;k++){var ya=Y(mults[k+1]*b),yb=Y(mults[k]*b);
+   sv.appendChild(S("rect",{x:xa,y:ya,width:xb-xa,height:yb-ya,fill:k%2?C.pink:C.yellow,opacity:.3,style:"mix-blend-mode:multiply"}))}
+  mults.forEach(function(m){sv.appendChild(S("line",{x1:xa,x2:xb,y1:Y(m*b),y2:Y(m*b),stroke:C.ink,"stroke-width":1.2,opacity:.75}))});
+  if(si>0)sv.appendChild(S("line",{x1:xa,x2:xa,y1:top,y2:top+ph,stroke:C.ink,"stroke-width":1,"stroke-dasharray":"2 4",opacity:.5}));
+ });
+ var lb=base(seg[seg.length-1].y);
+ mults.forEach(function(m){sv.appendChild(S("text",{x:R+6,y:Y(m*lb)+4,"font-size":11,"font-weight":"500"},labelFmt(m,lb)))});
+ var lastM="";
+ for(var j=i0;j<P.length;j++){var mm=D[j].slice(4,6),yy=D[j].slice(0,4);if(mm!==lastM&&(+mm-1)%monthStep===0){sv.appendChild(S("text",{x:X(j),y:top+ph+20,"text-anchor":"start","font-size":11},(mm==="01"?yy+" ":"")+(+mm)+"월"))}lastM=mm}
+ sv.appendChild(S("line",{x1:L,x2:R,y1:top+ph,y2:top+ph,stroke:C.ink,"stroke-width":2}));
+ var pts=[];for(var q=i0;q<P.length;q++)pts.push(X(q)+","+Y(P[q]));
+ sv.appendChild(S("polyline",{points:pts.join(" "),fill:"none",stroke:C.blue,"stroke-width":2.6,"stroke-linejoin":"round"}));
+ sv.appendChild(S("line",{x1:L,x2:R,y1:Y(35150),y2:Y(35150),stroke:C.pink,"stroke-width":2.5,"stroke-dasharray":"6 4"}));
+ sv.appendChild(S("circle",{cx:X(P.length-1),cy:Y(35150),r:6,fill:C.pink,stroke:C.ink,"stroke-width":1.5}));
+ sv.appendChild(S("text",{x:R-8,y:Y(35150)-8,"text-anchor":"end","font-size":12,"font-weight":"500"},"종가 35,150 · "+suffix));
+}
+band("c3",0,0,90000,[0,20000,40000,60000,80000],[1,2,3,4,5],function(y){return y==="2024"?13257:(y==="2025"?15794:13127)},"PBR 2.68배",function(m,b){return m+".0× "+fmt(Math.round(m*b))},3);
+var i26=D.findIndex(function(x){return x>="20260102"});
+band("c4",i26,15000,85000,[20000,40000,60000,80000],[10,15,20,25,30],function(){return 2333},"PER 15.1배",function(m,b){return m+"× "+fmt(m*b)},2);
+
+/* ---------- Peers ---------- */
+var peers=[["서진시스템",29.94,1],["케이엔알시스템",4.20],["삼현",1.76],["서진오토모티브",0.34],["코윈로보틱스",-0.19]];
+var pe=document.getElementById("peers"),maxp=30;
+peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
+ var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;
+ row.innerHTML='<span class="nm">'+p[0]+'</span><span class="tr"><span class="bar'+(up?"":" dn")+'" style="width:'+Math.max(w,.8)+'%"></span></span><span class="val">'+(p[1]>0?"+":"")+p[1].toFixed(2)+"%</span>";
+ pe.appendChild(row)});
+pe.querySelectorAll(".tr").forEach(function(tr){tr.style.borderLeft="0";var b=tr.firstChild;var w=parseFloat(b.style.width)/2;tr.style.background="linear-gradient(var(--ink),var(--ink)) 50%/2px 100% no-repeat";b.style.width=w+"%";b.style.left=b.classList.contains("dn")?"auto":"50%";b.style.right=b.classList.contains("dn")?"50%":"auto"});
+
+/* ---------- Target prices ---------- */
+var tp=[["iM",65000],["유진",67500],["SK",70000]],te=document.getElementById("tp"),lo=0,span=80000;
+tp.forEach(function(r){var row=document.createElement("div");row.className="tprow";
+ row.innerHTML='<span>'+r[0]+'</span><span class="tr"><span class="bar" style="width:'+((r[1]-lo)/span*100)+'%"></span></span><span class="val">'+fmt(r[1])+"</span>";te.appendChild(row)});
+var nl=document.createElement("div");nl.className="nowline";
+function place(){var tr=te.querySelector(".tr");if(!tr)return;var a=tr.getBoundingClientRect(),b=te.getBoundingClientRect();nl.style.left=(a.left-b.left+(35150-lo)/span*a.width)+"px"}
+nl.innerHTML='<span class="nowlab">종가 35,150</span>';te.appendChild(nl);place();addEventListener("resize",place);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+</script>
+</body>
+</html>

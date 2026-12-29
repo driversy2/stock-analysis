@@ -1,0 +1,40 @@
+/* 분석 목록. 새 분석을 추가할 때는 이 배열 맨 위에 항목 하나를 넣으면 됩니다.
+   id      주소(#id)와 항목 구분에 쓰는 값. 보통 종목코드
+   name    종목명 (검색 대상)
+   en      영문명 (검색 대상)
+   code    종목코드 (검색 대상)
+   market  KOSPI 또는 KOSDAQ
+   date    분석 기준일 YYYY-MM-DD
+   close   기준일 종가(원)
+   change  기준일 등락률(%)
+   summary 한 줄 요약
+   tags    검색과 표시에 쓰는 태그
+   file    분석 페이지 경로 */
+window.ANALYSES = [
+  {
+    id: "178320",
+    name: "서진시스템",
+    en: "Seojin System",
+    code: "178320",
+    market: "KOSDAQ",
+    date: "2026-12-29",
+    close: 35150,
+    change: 29.94,
+    summary: "SK증권이 2027년 영업이익 전망을 올린 날 상한가. 올해 누적은 적자라 가격은 2027년 이익에 기대고 있다.",
+    tags: ["ESS", "반도체 장비", "PBR 밴드", "PER 밴드"],
+    file: "analysis/2026-12-29-seojin-system.html"
+  },
+  {
+    id: "060720",
+    name: "KH바텍",
+    en: "KH Vatec",
+    code: "060720",
+    market: "KOSDAQ",
+    date: "2026-12-29",
+    close: 20950,
+    change: 11.85,
+    summary: "삼성 휴머노이드 기대로 이틀간 +29.5%. 종가가 증권사 목표가를 모두 웃돌고, 3년 평균 PER의 두 배 수준.",
+    tags: ["로봇", "폴더블 힌지", "전장"],
+    file: "analysis/2026-12-29-kh-vatech.html"
+  }
+];
