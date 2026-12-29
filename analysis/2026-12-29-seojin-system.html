@@ -69,6 +69,11 @@ body,.fig,.card{transition:background-color .25s,color .25s}
 @media (max-width:560px){.ggi{grid-template-columns:96px 52px}.ggi .gt{grid-column:1/-1}}
 html.embed .themebtn{display:none}
 </style>
+<style>
+.whynow{margin:0 0 18px;padding:12px 16px;border:2px solid var(--ink);background:var(--yellow);color:#22204a;box-shadow:6px 6px 0 var(--pink);font-size:16px;line-height:1.6;max-width:62ch;position:relative}
+.whynow b{font-family:var(--display);font-weight:400;font-size:19px;display:block;margin-bottom:2px}
+.whynow mark{background:linear-gradient(transparent 55%,rgba(255,79,147,.55) 55%);color:inherit;font-weight:700;padding:0 2px}
+</style>
 </head>
 <body>
 <button class="themebtn" id="themeBtn" type="button" aria-label="해·달 테마 바꾸기" title="해 · 달 테마 바꾸기">
@@ -192,6 +197,7 @@ html.embed .themebtn{display:none}
   <div>
     <div class="eyebrow"><span>종목분석</span><span>KOSDAQ 178320</span><span>2026.12.29 종가 기준</span></div>
     <h1 class="misreg" data-text="서진시스템">서진시스템</h1>
+    <p class="whynow"><b>왜 하필 지금?</b> <mark>12/29 SK증권이 2027E 영업이익을 올린 리포트를 낸 날 시가 갭 상승 후 상한가.</mark> 3분기 흑자전환(영업이익 387억원), 12/2 SK온 ESS 공급계약 1,303억원, 고객사 플루언스의 3분기 수주 35억달러가 겹쳤고, 거래대금 2,358억원에 외국인이 287억원 순매수했습니다.</p>
     <p class="lede">증권사가 2027년 영업이익 전망을 올린 날, 시가부터 상한가까지 곧장 올랐다. 종가는 목표가 7만원의 절반이다.</p>
   </div>
   <div class="pricecard">
@@ -227,6 +233,21 @@ html.embed .themebtn{display:none}
       <figcaption>5·20·60·120일선이 모두 아래로 내려온 상태에서 12/29 상한가 장대양봉이 이평선 네 개를 한 번에 뚫었습니다. 이평선 순서는 아직 역배열(5일 &lt; 20일 &lt; 60일 &lt; 120일)입니다. 출처: 키움 ka10081 일봉(수정주가), 이평선은 종가로 직접 계산.</figcaption>
     </figure>
 
+  <div class="card" style="margin:0 0 22px">
+      <h3>일봉 위치·추세 상세</h3>
+      <p>시가 28,500원으로 기준가(27,050원)보다 5.4% 높게 출발해, 저가 없이 상한가에 닿았습니다. 3주간의 박스권을 넘어 120일선(34,678원) 위에서 마감했습니다.</p>
+      <table class="btab pos">
+        <tr><th>항목</th><th>수치</th><th>읽는 법</th></tr>
+        <tr><td>신고가 대비</td><td class="mono">−57.8%</td><td>250일 고가 83,300원(5/28 장중) 기준. 종가 고점 80,800원 대비는 −56.5%. 조회 가능한 2017년 이후 일봉에서도 이 가격이 최고가라 ATH 대비도 같습니다. 신고가 돌파형이 아니라 큰 낙폭 뒤 반등입니다.</td></tr>
+        <tr><td>저점 대비</td><td class="mono">+50.5%</td><td>250일 저점 23,350원(1/9)에서 +50.5%. 10월 말 28,000원, 11월 24,000원까지 내렸다가 12월에 박스를 만들었습니다.</td></tr>
+        <tr><td>이평선 배열</td><td class="mono">역배열</td><td>5일 28,990 &lt; 20일 30,282 &lt; 60일 32,235 &lt; 120일 34,678원. 종가가 5·20·60·120일선을 한 번에 넘었지만(이격 +21.2·+16.1·+9.0·+1.4%) 240일선 42,442원은 −17.2% 아래입니다. 120일선도 20거래일 전 40,138원에서 내려오는 중이라 정배열 전환 전 단계입니다.</td></tr>
+        <tr><td>라운드피겨</td><td class="mono">35,000</td><td>12/1 이후 처음 35,000원 위에서 마감했습니다. 위로는 12/1 장중 고점 39,200원, 4만원(+13.8%)이 차례로 놓여 있습니다. 4만원 위 종가는 10/19 이후 없습니다.</td></tr>
+        <tr><td>박스권</td><td class="mono">3주 돌파</td><td>12/7~12/28 박스 25,700~31,250원 상단을 한 번에 돌파했습니다. 반면 3개월 고점 43,500원(−19.2%), 6개월 57,800원(−39.2%)은 아직 멀어서 중기 박스 돌파라고 하기는 이릅니다.</td></tr>
+      </table>
+      <p class="note2">출처: 키움 ka10081 일봉(수정주가) 직접 계산, ka10001. 12/29 종가 35,150원 기준.</p>
+    </div>
+
+
   <div class="grid2">
     <div class="card">
       <h3>거래대금</h3>
@@ -237,16 +258,15 @@ html.embed .themebtn{display:none}
       </ul>
     </div>
     <div class="card">
-      <h3>일봉 위치·추세</h3>
-      <p>시가 28,500원으로 기준가(27,050원)보다 5.4% 높게 출발해, 저가 없이 상한가에 닿았습니다. 3주간의 박스권을 넘어 120일선(34,678원) 위에서 마감했습니다.</p>
-      <table class="matab">
-        <tr><th>이평선</th><th>가격</th><th>종가 괴리</th></tr>
-        <tr><td>5일</td><td class="mono">28,990</td><td class="mono">+21.2%</td></tr>
-        <tr><td>20일</td><td class="mono">30,282</td><td class="mono">+16.1%</td></tr>
-        <tr><td>60일</td><td class="mono">32,235</td><td class="mono">+9.0%</td></tr>
-        <tr><td>120일</td><td class="mono">34,678</td><td class="mono">+1.4%</td></tr>
-      </table>
+      <h3>시총으로 본 성격</h3>
+      <ul>
+        <li><b>중형주.</b> 시총 2.24조원(1조원 이상), 유통비율 73.8%, 외국인 지분 13.0%.</li>
+        <li><b>거래대금 2,358억원</b>은 시총의 약 10.5%이고 20일 평균(약 324억원)의 7.3배입니다. 1년 최대(3,937억원, 2/27)의 60% 수준이라 역대급 폭발은 아닙니다.</li>
+        <li><b>주체.</b> 외국인 +287억원, 개인 −312억원. 소형 세력주가 개인 단타로 오르는 모양이 아니라 외국인이 받아간 중형 수급주 쪽에 가깝습니다.</li>
+        <li>분류 기준은 제 참고 기준(3천억 미만 세력·소형주, 3천억~1조 소형 수급주, 1조 이상 중형 수급주)입니다.</li>
+      </ul>
     </div>
+
   </div>
 
   <figure class="fig flows">
@@ -278,28 +298,9 @@ html.embed .themebtn{display:none}
   </div>
 
   <div class="grid2" style="margin-top:22px">
-    <div class="card" style="grid-column:1/-1">
-      <h3>일봉 위치 상세</h3>
-      <table class="btab pos">
-        <tr><th>항목</th><th>수치</th><th>읽는 법</th></tr>
-        <tr><td>신고가 대비</td><td class="mono">−57.8%</td><td>250일 고가 83,300원(5/28 장중) 기준. 종가 고점 80,800원 대비는 −56.5%. 조회 가능한 2017년 이후 일봉에서도 이 가격이 최고가라 ATH 대비도 같습니다. 신고가 돌파형이 아니라 큰 낙폭 뒤 반등입니다.</td></tr>
-        <tr><td>저점 대비</td><td class="mono">+50.5%</td><td>250일 저점 23,350원(1/9)에서 +50.5%. 10월 말 28,000원, 11월 24,000원까지 내렸다가 12월에 박스를 만들었습니다.</td></tr>
-        <tr><td>이평선 배열</td><td class="mono">역배열</td><td>5일 28,990 &lt; 20일 30,282 &lt; 60일 32,235 &lt; 120일 34,678원. 종가가 5·20·60·120일선을 한 번에 넘었지만(이격 +21.2·+16.1·+9.0·+1.4%) 240일선 42,442원은 −17.2% 아래입니다. 120일선도 20거래일 전 40,138원에서 내려오는 중이라 정배열 전환 전 단계입니다.</td></tr>
-        <tr><td>라운드피겨</td><td class="mono">35,000</td><td>12/1 이후 처음 35,000원 위에서 마감했습니다. 위로는 12/1 장중 고점 39,200원, 4만원(+13.8%)이 차례로 놓여 있습니다. 4만원 위 종가는 10/19 이후 없습니다.</td></tr>
-        <tr><td>박스권</td><td class="mono">3주 돌파</td><td>12/7~12/28 박스 25,700~31,250원 상단을 한 번에 돌파했습니다. 반면 3개월 고점 43,500원(−19.2%), 6개월 57,800원(−39.2%)은 아직 멀어서 중기 박스 돌파라고 하기는 이릅니다.</td></tr>
-      </table>
-      <p class="note2">출처: 키움 ka10081 일봉(수정주가) 직접 계산, ka10001. 12/29 종가 35,150원 기준.</p>
-    </div>
-    <div class="card">
-      <h3>시총으로 본 성격</h3>
-      <ul>
-        <li><b>중형주.</b> 시총 2.24조원(1조원 이상), 유통비율 73.8%, 외국인 지분 13.0%.</li>
-        <li><b>거래대금 2,358억원</b>은 시총의 약 10.5%이고 20일 평균(약 324억원)의 7.3배입니다. 1년 최대(3,937억원, 2/27)의 60% 수준이라 역대급 폭발은 아닙니다.</li>
-        <li><b>주체.</b> 외국인 +287억원, 개인 −312억원. 소형 세력주가 개인 단타로 오르는 모양이 아니라 외국인이 받아간 중형 수급주 쪽에 가깝습니다.</li>
-        <li>분류 기준은 제 참고 기준(3천억 미만 세력·소형주, 3천억~1조 소형 수급주, 1조 이상 중형 수급주)입니다.</li>
-      </ul>
-    </div>
-    <div class="card b">
+
+
+    <div class="card b" style="grid-column:1/-1">
       <h3>수급이 이어질 조건</h3>
       <ul>
         <li>시총이 2조원대라 상한가 연속에는 매번 수백억~천억원대 자금이 필요합니다. 내일 거래대금이 급감하면 하루짜리 수급일 가능성이 큽니다.</li>
