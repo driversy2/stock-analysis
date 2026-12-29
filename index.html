@@ -378,6 +378,18 @@ iframe{flex:1;width:100%;border:0;background:#f4efe3}
     var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     document.documentElement.setAttribute("data-theme",t);
     try{localStorage.setItem("sa-theme",t)}catch(e){}
+    sendTheme();
+  });
+  /* 개별 분석 페이지(iframe)와 테마를 맞춘다 */
+  function sendTheme(){
+    var f=$("frame");if(!f||!f.contentWindow)return;
+    try{f.contentWindow.postMessage({saTheme:document.documentElement.getAttribute("data-theme")},"*")}catch(e){}
+  }
+  $("frame").addEventListener("load",sendTheme);
+  window.addEventListener("message",function(e){
+    var d=e.data;if(!d||(d.saTheme!=="light"&&d.saTheme!=="dark"))return;
+    document.documentElement.setAttribute("data-theme",d.saTheme);
+    try{localStorage.setItem("sa-theme",d.saTheme)}catch(x){}
   });
 
   /* nav chrome */
