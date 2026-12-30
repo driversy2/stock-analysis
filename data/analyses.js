@@ -11,6 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
+  { id:"450080", name:"에코프로머티", en:"Ecopro Materials", code:"450080", market:"KOSPI", date:"2026-12-30", close:39800, change:18.28, summary:"중국 배터리 생산능력 조절 기대와 반도체에서 2차전지로의 순환매로 이틀간 +34.7%, 6개월 박스 상단에 닿음. 3분기 누적 영업적자라 PER은 산출 불가.", tags:["2차전지","전구체","ESS","수직계열화","박스권 상단"], file:"analysis/2026-12-30-ecopro-materials.html" },
   { id:"466100", name:"클로봇", en:"Clobot", code:"466100", market:"KOSDAQ", date:"2026-12-29", close:29750, change:17.4, summary:"삼성SDS의 이종 로봇 통합관리 플랫폼 CES 공개 소식에 같은 영역 종목으로 수급이 쏠림. 영업적자라 PER은 산출 불가.", tags:["로봇","물류자동화","DLS","CES 2027"], file:"analysis/2026-12-29-clobot.html" },
   {
     id: "178320",
