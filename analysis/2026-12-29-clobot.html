@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>클로봇 종목분석</title>
-<meta name="claude:search" content="클로봇(466100) 종목분석 리포트 페이지. 2026년 12월 29일 종가 기준 기술적 분석(거래대금, 일봉 위치, 수급, 끼 패턴)과 밸류에이션, 증권가 리포트를 정리했다. 영업적자라 PER은 산출되지 않는다. 리소그래프 인쇄 느낌의 핑크·블루·옐로 잉크 디자인에 해와 달 테마 버튼이 있다.">
+<meta name="claude:search" content="클로봇(466100) 종목분석. 2026년 12월 30일 종가 기준. 왜 지금, 주목 이유, 증권가 리포트, 기술적 분석, 밸류에이션(수정 PER, 시나리오, 3개년 추정).">
 <script>
 /* 첫 페인트 전에 테마 적용 */
 (function(){var t=null;try{t=localStorage.getItem("sa-theme")}catch(e){}
@@ -75,8 +75,64 @@ html.embed .themebtn{display:none}
 .whynow mark{background:linear-gradient(transparent 55%,rgba(255,79,147,.6) 55%);color:inherit;font-weight:700;padding:0 2px}
 [data-theme="dark"] .whynow mark{background:linear-gradient(transparent 55%,rgba(255,111,165,.5) 55%)}
 </style>
+<style>
+.nb{white-space:nowrap}.hk{color:inherit;font-weight:700;padding:0 2px;background:linear-gradient(transparent 45%,rgba(255,213,31,.9) 45%);-webkit-box-decoration-break:clone;box-decoration-break:clone}[data-theme="dark"] .hk{background:linear-gradient(transparent 45%,rgba(255,213,31,.42) 45%)}.card.ink .hk{color:var(--on-yellow);background:var(--yellow)}.note .hk,.note2 .hk,figcaption .hk{color:var(--ink)}
+details.sec>summary{list-style:none;cursor:pointer}details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .sec-h{margin-bottom:0}details.sec[open]>summary .sec-h{margin-bottom:18px}
+details.sec>summary:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.sec-h .tg{margin-left:auto;font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);padding:1px 10px;background:var(--yellow);color:#22204a;white-space:nowrap}
+.tg::before{content:"펼치기 +"}details[open]>summary .tg::before{content:"접기 −"}
+details.sec{margin-top:40px}.alltg{margin-top:26px;text-align:right}.alltg button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);padding:4px 14px;cursor:pointer}
+.slide{--hd:color-mix(in srgb,var(--ink) 8%,transparent);--hl:color-mix(in srgb,var(--yellow) 42%,transparent);--mk:rgba(255,213,31,.85);--gr:var(--yellow);--onb:#fff;--s1:var(--blue);--s2:var(--pink);background:var(--panel);color:var(--ink);border:2px solid var(--ink);padding:20px 22px 22px;margin:0 0 22px;display:grid;gap:18px}.slide>*{min-width:0}
+[data-theme="dark"] .slide{--hl:color-mix(in srgb,var(--yellow) 24%,transparent);--mk:rgba(255,213,31,.38);--gr:#c0185f;--onb:#22204a}
+.stop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:15px}.stop .st,.jt{font-family:var(--display);font-weight:400;line-height:1.1;background:linear-gradient(transparent 58%,var(--mk) 58%)}.stop .st{font-size:28px}.jt{font-size:22px;justify-self:start}.stop i{margin-left:auto;font-style:normal;font-size:13px;font-family:var(--mono);color:var(--mute)}
+.sc{overflow-x:auto}.sl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;border:2px solid var(--ink)}
+.sl th,.sl td{border:1.5px solid var(--rule);padding:6px 9px;text-align:right}.sl td{font-family:var(--mono)}.sl th{background:var(--hd);font-weight:500;text-align:center}.sl tr:first-child>*{border-bottom:2px solid var(--ink)}
+.sl .l,.sl.b td:first-child,.sl.d td:nth-child(2){font-family:var(--body)}.sl .l{text-align:left}.sl .yl,.sl .or{background:var(--hl)}.sl .red{background:var(--ink);color:var(--paper);font-weight:700}
+.sl tr.box td,.sl tr.box th{background:var(--hl);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);font-weight:700}
+.sl.b td:first-child{text-align:center}.sl.d td{text-align:center}.sl small{display:block;font-family:var(--body);font-size:12px;font-weight:400;line-height:1.35;color:var(--mute)}.sl td small.pd,.sl td small.pu{font-family:var(--mono);font-weight:500;font-size:13px}.sl td small.pd{color:#2e5bd6}[data-theme="dark"] .sl td small.pd{color:#9db4ff}.sl .conv small{color:inherit}.sl .blk small{color:color-mix(in srgb,var(--paper) 72%,transparent)}.sl.c tr>th:first-child{text-align:left}.sl.c tr:nth-child(2)>th{text-align:center!important;width:20%}.sl.c tr:first-child>*{border-bottom-width:1.5px}.sl.c tr:nth-child(2)>*,.sl.c tr:first-child>[rowspan]{border-bottom:2px solid var(--ink)}.sl.c td{font-size:17px;font-weight:500}.sl.c .nw,.sl.d td:nth-child(3){white-space:nowrap}.sl.c .nw{border-left:2px solid var(--ink);font-weight:700}.sl.c tr.box td{font-weight:700}
+.tw{display:grid;gap:8px;min-width:0}.tw>*{min-width:0}.tt{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px}.tt b{font-size:17px}.tt span{font-size:13px;color:var(--mute)}.tc{margin:2px 0 0;font-size:15px}.sl .conv th,.sl .conv td{background:var(--yellow);color:var(--on-yellow);border-color:var(--on-yellow);font-weight:700}
+.sl.e td,.sl.e th{white-space:nowrap}.sl.e .q+td:not(.q),.sl.e .q+th:not(.q){border-left:3px solid var(--ink)}.sl.e .why{font-family:var(--body);font-size:13px;color:color-mix(in srgb,var(--paper) 72%,transparent)!important;text-align:left}.sl.e .top>*{border-top:2px solid var(--paper)}
+.sl .blk th,.sl .blk td{background:var(--ink);color:var(--paper);border-color:color-mix(in srgb,var(--paper) 28%,transparent)}.sl .blk .gr{color:var(--gr);font-weight:700}
+.sg{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:start}.sg>*{min-width:0}.bx1{border:2px solid var(--ink);padding:8px}.bandc{width:100%;height:auto;display:block}.bandc text{fill:var(--ink);font-family:var(--mono)}
+.sb{margin:0;padding-left:18px;font-size:15px}.sb li{margin-bottom:5px}.sb li::marker{color:var(--pink)}.sb em{font-style:normal;font-weight:700;background:linear-gradient(transparent 62%,var(--mk) 62%)}
+.jd{display:grid;gap:12px}.jd>*{min-width:0}.jp{margin:0;font-size:14px;color:var(--mute)}.jp b{color:var(--ink)}
+.jc{border:2px solid var(--ink);background:var(--panel)}.jc summary{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none}.jc summary::-webkit-details-marker{display:none}.jc summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}.jc[open]>summary{border-bottom:1.5px solid var(--rule);margin-bottom:12px}
+.jx b{font-size:17px;display:block}.jx span{font-size:14px;color:var(--mute)}.jg{font-size:13px;font-family:var(--mono);color:var(--ink);white-space:nowrap}.jg::before{content:"차트 보기 +"}.jc[open] .jg::before{content:"닫기 −"}.jb{padding:0 14px 14px;display:grid;gap:8px}.jb>*{min-width:0}
+.tgs,.chips{display:flex;gap:6px;justify-content:flex-end}.tgs button,.chips span{font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:3px 12px}.tgs button{cursor:pointer}.tgs button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}.tgs button[aria-pressed=true]{background:var(--hl);font-weight:700;border-bottom:4px solid var(--c,var(--ink))}.tgs button[aria-pressed=false]{color:var(--mute)}
+.cs{overflow-x:auto}.jb .vQ{display:none}.jb.q .vQ{display:block}.jb.q .vY{display:none}.jb.h12 .ma12,.jb.h24 .ma24,.jb.h60 .ma60{display:none}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.bd{border:1.5px solid var(--ink);text-align:center;font-weight:700;font-size:14px;padding:4px 0;color:#22204a}.bd.y{background:var(--blue);color:var(--onb)}.bd.m{background:var(--yellow)}.bd.n{background:var(--pink)}
+.dash{border:2px dashed var(--ink);padding:14px}.sl s{text-decoration:none;color:var(--mute);font-size:12px;margin-left:5px}.cg{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:14px}
+@media (max-width:780px){.slide{padding:16px 12px}.sg{grid-template-columns:1fr}.sl{font-size:13px}.sl th,.sl td{padding:5px 5px}.sl td{font-family:var(--body)}}
+@media (max-width:560px){.jc summary{grid-template-columns:84px 1fr}.jg{grid-column:2}.sl.e .q{display:none}.btab td.mono{font-size:12px;letter-spacing:-.03em}.btab:not(.pos):not(.wn) td{white-space:nowrap}.sl.e td,.sl.e th{font-size:12px;padding:5px 3px}.jb>.bandc,.jb .cs>.bandc{width:640px}.sl.b tr{display:grid;grid-template-columns:1fr 76px 52px}.sl.b td.l,.sl.b th:last-child{grid-column:1/-1;border-top:0}.sl.b tr:first-child th:last-child{display:none}.sl.b td:first-child{text-align:left}.sl.b tr.box td{border:1.5px solid var(--rule)}.sl s{display:block;margin:0}.sl th{word-break:keep-all}.sl.c th,.sl.c td{padding:5px 4px;font-size:12px}.sl.c tr:nth-child(2)>th{width:auto}.sl.c td{font-size:13px}.sl.c small,.sl.d small,.sl.e small{font-size:11px}.sl.d th,.sl.d td{padding:5px 3px;font-size:12px}.sl.a th,.sl.a td,.sl.f th,.sl.f td{padding:5px 3px;font-size:12px}}
+.btab tr.me td{background:color-mix(in srgb,var(--yellow) 42%,transparent);font-weight:700}[data-theme="dark"] .btab tr.me td{background:color-mix(in srgb,var(--yellow) 24%,transparent)}
+.rpl{list-style:none;margin:0!important;padding:0!important}.rpl li{display:grid;grid-template-columns:120px 1fr 118px;gap:20px;align-items:center;padding:14px 0;margin:0!important;border-bottom:1.5px solid var(--rule)}.rpl li:first-child{padding-top:2px}.rpl li:last-child{border-bottom:0}
+.rm b{display:block;font-size:19px;line-height:1.3;font-weight:500}.rm span{font-size:13px;color:var(--mute)}.card .rx p{margin:0;font-size:14px}.card .rx p:first-child{font-size:17px;margin-bottom:3px}.ro{font-size:12px;line-height:1.5;color:var(--mute);display:grid;gap:4px;justify-items:end}.ro i{display:inline-block;font-style:normal;color:var(--ink);border:1.5px solid var(--ink);padding:0 9px;}
+.rend{margin-top:10px;padding:14px 16px;border:2px solid var(--ink);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.rend b{font-family:var(--display);font-weight:400;font-size:18px;white-space:nowrap}.card .rend p{margin:0;font-size:15px}
+.btab+.note,.btab+.note2{margin-top:14px}
+@media (max-width:560px){.rpl li{grid-template-columns:1fr auto;gap:6px 12px;align-items:start}.rm b{display:inline;margin-right:8px;font-size:16px}.rx{grid-column:1/-1;grid-row:2}.ro{display:flex;flex-direction:row-reverse;gap:8px;align-items:center}.rend{grid-template-columns:1fr;gap:6px}}
+.flt th,.flt td{text-align:center!important;padding:5px 4px}.flt th:first-child,.flt td:first-child{text-align:left!important}.flt .fg th{border-bottom:0;padding-bottom:0;color:var(--ink)}.flt td:nth-child(3),.flt td:nth-child(6),.flt tr:not(.fg) th:nth-child(3),.flt tr:not(.fg) th:nth-child(6){border-left:1.5px solid var(--rule)}
+.card .fgd+.note2{margin-top:12px}.fgd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fgd>*{min-width:0}.fgd .gx{margin:0;padding:9px 12px}.fgd .gsub{margin:2px 0 0}.f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f2>*{min-width:0}.f2 .rk{grid-template-columns:44px minmax(0,1fr) auto;gap:6px}.f2 .rv{min-width:42px;font-size:12px}.f2 .rl{font-size:12.5px}
+@media (max-width:780px){.fgd{grid-template-columns:1fr;gap:10px}}
+@media (max-width:560px){.btab:not(.pos) td,.btab:not(.pos) th{padding-left:4px;padding-right:4px}.fl .flt th,.fl .flt td{font-size:12px;padding:5px 2px}.f2{gap:12px}.f2 .rk{grid-template-columns:38px minmax(0,1fr) auto;gap:4px}.f2 .rv{min-width:36px}}
+.sg{align-items:stretch}.sg>.tw{grid-template-rows:auto 1fr}.sg .bx1{display:grid;align-items:center;padding:8px 10px}.sg .sl.d{height:100%}.sg .sl.d td:nth-child(2){font-weight:500}.sg .sl.d small{font-weight:400}.sg .sl.d .conv td:nth-child(2){font-weight:700}
+.sl.b td:first-child{text-align:left!important;font-weight:500;word-break:keep-all}.sg .sl.d td:nth-child(2){word-break:keep-all}
+@media (min-width:781px){.sg .sl.d td:nth-child(2){white-space:nowrap}}@media (min-width:781px) and (max-width:1080px){.sg{grid-template-columns:1fr 1.8fr}.sg .sl.d{font-size:14px}.sg .sl.d th,.sg .sl.d td{padding:6px 5px}}@media (max-width:560px){.sg .sl.d tr+tr{height:66px}}
+/* 가격 옆 시가총액: 자리가 모자라면 가격 아래로 내려간다 */
+.pxrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 10px}.mcap{margin-bottom:9px;padding-left:10px;border-left:2px solid currentColor}.mcap span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em}.mcap b{display:block;font-family:var(--display);font-weight:400;font-size:27px;line-height:1.1;white-space:nowrap}@media (max-width:560px){.mcap{margin-bottom:5px}.mcap b{font-size:25px}}
+/* 소제목 왼쪽 컬러 막대: 형광펜이 없는 표·차트 제목 */
+.tt b,.fig h3,.gh b{border-left:6px solid var(--blue);padding-left:10px;line-height:1.25}.gh b{border-left-width:4px;padding-left:8px}
+.sl tr.ref td,.sl tr.ref th{border-top:3px double var(--ink);font-style:normal}.sl td.neg{color:#2e5bd6}[data-theme="dark"] .sl td.neg{color:#9db4ff}
+.stp td:first-child{white-space:nowrap;font-weight:700}.btab .tag{display:inline-block;border:1.5px solid var(--ink);padding:0 8px;font-weight:700;font-size:13px;white-space:nowrap;color:#22204a}.tag.g{background:var(--yellow)}.tag.r{background:var(--pink)}
+.btab.stp td{white-space:normal!important}.btab.stp td,.btab.stp th{text-align:left!important}.sl.d th{white-space:nowrap}@media (max-width:560px){.sl.f tr>:nth-child(2){display:none}.sl.f th,.sl.f td{font-size:11px;padding:5px 1px}.sl.f s{font-size:10px}.stp td:first-child{white-space:nowrap!important;font-size:12px}}
+.fl .bx{gap:2px;min-width:0}.fl .bx i{flex:1 1 0;min-width:0;max-width:22px;box-sizing:border-box;border-width:1px}.sl.c small{display:block}
+</style>
 </head>
 <body>
+<button class="themebtn" id="themeBtn" type="button" aria-label="해·달 테마 바꾸기" title="해 · 달 테마 바꾸기">
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
 <style>
 .mast{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:36px 0 28px;border-bottom:3px solid var(--ink);align-items:end}
 .mast .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
@@ -94,6 +150,7 @@ html.embed .themebtn{display:none}
 .pricecard dd{margin:0;font-family:var(--mono);font-size:15px}
 @media (max-width:780px){.mast{grid-template-columns:1fr}}
 </style>
+<style>.mast h1{font-size:clamp(46px,8.4vw,92px);white-space:nowrap}</style>
 <style>
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:26px 0 8px;border:2px solid var(--ink)}
 .tile{padding:14px 14px 12px;border-right:2px solid var(--ink)}
@@ -150,6 +207,16 @@ html.embed .themebtn{display:none}
   .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;margin-right:6px;border:1.5px solid var(--ink)}
   .tag.r{background:var(--pink)}.tag.s{background:var(--blue);color:var(--paper)}
   </style>
+<style>.pu{color:#e3243b;font-weight:700}.pd{color:#2e5bd6;font-weight:700}[data-theme="dark"] .pu{color:#ff6b7d}[data-theme="dark"] .pd{color:#7b9bff}.btab.pos th,.btab.pos td{text-align:left}.btab.pos td:nth-child(2){white-space:nowrap}
+@media (max-width:560px){.btab.pos,.btab.pos tbody,.btab.pos tr,.btab.pos th,.btab.pos td{display:block;width:auto}.btab.pos tr:first-child{display:none}.btab.pos tr{padding:8px 0;border-bottom:1.5px solid var(--rule)}.btab.pos td{border:0;padding:1px 0;text-align:left;white-space:normal}.btab.pos td:first-child{font-weight:700}.btab.pos td:nth-child(2){margin-bottom:3px}}
+.cls td.hit{background:var(--yellow);font-weight:700;color:#22204a}.gx{margin:14px 0 0;padding:12px 12px 8px;border:2px solid var(--ink);background:var(--panel)}.gh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-bottom:6px}.gh b{font-size:15px}.gh span{font-size:12px;color:var(--mute)}.gsub{font-size:12.5px;color:var(--mute);margin:8px 0 2px}.gsub em{font-style:normal;color:var(--ink);font-weight:700}
+.rk{display:grid;grid-template-columns:58px 1fr 54px;align-items:center;gap:8px;padding:3px 0}.rl{font-size:13px;font-weight:700}.rv{font-size:13px;text-align:right;font-family:ui-monospace,monospace;font-weight:700}
+.rt{height:14px;border:1.5px solid var(--ink);background:transparent;display:block}.rt i{display:block;height:100%}
+.rt i.b,.dt i.b,.bx i.b{background:var(--blue)}.rt i.p,.dt i.p,.bx i.p{background:var(--pink)}.rt i.k,.bx i.k{background:var(--ink)}.bx i.y{background:var(--yellow)}
+.bx{display:flex;gap:4px}.bx i{display:block;width:22px;height:18px;border:1.5px solid var(--ink)}
+.dt{position:relative;height:14px;border:1.5px solid var(--ink);display:block}.dt:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px solid var(--ink)}.dt i{position:absolute;top:0;bottom:0}.dt i.pos{left:50%}.dt i.neg{right:50%}
+.sh{display:flex;height:18px;border:1.5px solid var(--ink);margin-top:4px}.sh i{background:var(--pink);display:block;min-width:6px}.sh u{background:var(--yellow);display:block;text-decoration:none}.shl{display:flex;flex-direction:column;gap:2px;font-size:12.5px;margin:5px 0 4px}.shl b{font-size:14px}
+.ynt th,.ynt td{text-align:center!important}.ynt th:first-child,.ynt td:first-child{text-align:left!important}.ynt td.mono{font-size:18px;font-weight:700}ul.sum{list-style:none;padding:0;margin:8px 0 0}ul.sum li{padding:5px 0;border-top:1px dashed var(--rule);font-size:15px}</style>
 <style>
 .bars{display:grid;gap:8px;margin:6px 0 4px}
 .brow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;font-size:14px}
@@ -193,333 +260,89 @@ html.embed .themebtn{display:none}
 .disc p{margin:0}
 @media (max-width:780px){.risk{grid-template-columns:1fr}}
 </style>
-<button class="themebtn" id="themeBtn" type="button" aria-label="해·달 테마 바꾸기" title="해 · 달 테마 바꾸기">
-<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-</button>
+<style>.rk{grid-template-columns:62px 1fr 72px}.rv{white-space:nowrap}.rl{white-space:nowrap}.btab.pos.rep td:nth-child(2){white-space:normal;overflow-wrap:anywhere}</style>
 <div class="wrap">
-
-<header class="mast">
-  <div>
-    <div class="eyebrow"><span>종목분석</span><span>KOSDAQ 466100</span><span>2026.12.29 종가 기준</span></div>
-    <h1 class="misreg" data-text="클로봇">클로봇</h1>
-    <p class="whynow"><b>왜 하필 지금?</b> <mark>삼성SDS가 CES 2027에서 로봇 통합관리 플랫폼 공개를 예고하자 같은 영역 종목으로 수급이 쏠려, 6주 박스 상단과 5·20·60·120일선을 하루에 넘었다.</mark></p>
-    <p class="lede">회사 개별 호재 없이 하루 17.4% 올랐고, 영업적자라 PER은 계산되지 않는다.</p>
-  </div>
-  <div class="pricecard">
-    <div class="lab">종가</div>
-    <div class="px mono">29,750</div>
-    <div class="chg">▲ 4,400원 · +17.4%</div>
-    <dl>
-      <div><dt>시가</dt><dd>25,100</dd></div>
-      <div><dt>고가</dt><dd>29,800</dd></div>
-      <div><dt>저가</dt><dd>25,000</dd></div>
-    </dl>
-  </div>
-</header>
-
-<section class="tiles" aria-label="핵심 지표">
-  <div class="tile hot"><div class="k">거래대금</div><div class="v mono">610억</div><div class="n">20일 평균(177억)의 3.4배</div></div>
-  <div class="tile"><div class="k">회전율</div><div class="v mono">6.96%</div><div class="n">거래량 217만주</div></div>
-  <div class="tile"><div class="k">당일 등락</div><div class="v mono">+17.4%</div><div class="n">기준가 25,350 → 29,750</div></div>
-  <div class="tile"><div class="k">시가총액</div><div class="v mono">9,276억</div><div class="n">중형 수급주</div></div>
-  <div class="tile"><div class="k">PER</div><div class="v mono">산출 불가</div><div class="n">3년 연속 영업적자</div></div>
-  <div class="tile"><div class="k">PBR</div><div class="v mono">13.0배</div><div class="n">PSR 22.4배(2025년 매출)</div></div>
-</section>
-
-<section class="sec" id="tech">
-  <div class="sec-h"><span class="no">01</span><h2>기술적 분석</h2></div>
-
-  <figure class="fig">
-    <h3>일봉 캔들과 이평선, 최근 90거래일</h3>
-    <p class="sub">캔들은 분홍이 상승, 파랑이 하락(한국식). 선은 이평선, 아래 막대는 거래대금(억원).</p>
-    <div class="legend"><span><i style="background:var(--pink)"></i>양봉</span><span><i style="background:var(--blue)"></i>음봉</span><span><i style="background:var(--ink)"></i>5일</span><span><i style="background:#e8a400"></i>20일</span><span><i style="background:#9b5de5"></i>60일</span><span><i style="background:#12a38a"></i>120일</span><span><i style="background:var(--yellow)"></i>6주 박스 22,650~28,400</span></div>
-    <svg id="c1" class="chart" viewBox="0 0 900 470" role="img" aria-label="최근 90거래일 일봉 캔들, 5·20·60·120일 이평선, 거래대금 차트"></svg>
-    <figcaption>종가가 5·20·60·120일선을 모두 위로 넘었지만 60일선이 120일선 아래라 정배열은 아닙니다. 5·20일선 간격이 거의 없어 이번 장대양봉이 처음 추세를 만드는 자리입니다. 출처: 키움 ka10081(수정주가).</figcaption>
-  </figure>
-
-  <div class="card" style="margin:0 0 22px">
-    <h3>일봉 위치·추세 상세</h3>
-    <p>11/17 저점 이후 6주 박스(22,650~28,400원)를 위로 뚫었고, 장중 고가 29,800원 근처에서 마감했습니다. 윗꼬리가 거의 없고 30,000원 직전에서 멈췄습니다.</p>
-    <table class="btab pos">
-      <tr><th>항목</th><th>수치</th><th>읽는 법</th></tr>
-      <tr><td>52주 신고가 대비</td><td class="mono">−63.9%</td><td>52주 최고가는 2026/1/20의 82,300원입니다(키움 250일 최고가, 비수정 장중가). 수정주가 차트의 고점은 77,955원으로 조금 다릅니다.</td></tr>
-      <tr><td>ATH 대비</td><td class="mono">−63.9%</td><td>2024/10/28 상장 이후 최고가가 52주 고가와 같아 ATH 대비도 같습니다. 1월 정점 이후 10개월 하락한 뒤의 반등입니다.</td></tr>
-      <tr><td>52주 저점 대비</td><td class="mono">+94.7%</td><td>저점은 11/17의 15,280원입니다. 11/27 상한가와 오늘 급등으로 저점에서 두 배 가까이 올랐습니다.</td></tr>
-      <tr><td>이평선 배열</td><td class="mono">정배열 아님</td><td>5일 25,850 &gt; 20일 25,410 &gt; 120일 23,296 &gt; 60일 21,123원이고 240일선은 36,345원입니다. 5&gt;20은 정배열 초입이지만 60일선이 120일선 아래라 중기 배열은 아직 섞여 있습니다. 240일선(+22.2%)이 첫 큰 저항입니다.</td></tr>
-      <tr><td>라운드피겨</td><td class="mono">30,000</td><td>종가 대비 +0.8% 위에 있습니다. 장중 29,800원까지 올랐다가 닿지 못했습니다. 그 위는 35,000원입니다.</td></tr>
-      <tr><td>박스권</td><td class="mono">6주 박스 돌파</td><td>11/17~12/28의 22,650~28,400원 박스 상단(12/14 고점)을 넘었습니다. 6개월 박스로 보면 상단은 8월의 34,750원(+16.8%), 하단은 15,280원입니다.</td></tr>
-      <tr><td>매물대</td><td class="mono">30,000~35,000</td><td>7~8월에 거래가 몰린 구간입니다. 돌파 뒤 처음 만나는 매물 소화 구간입니다.</td></tr>
-    </table>
-    <p class="note2">출처: 키움 ka10081 일봉(수정주가)에서 직접 계산, ka10001. 키움 기준가(25,350원)와 일봉 전일 종가(25,400원)에 50원 차이가 있어 등락률은 키움 기준 +17.4%로 적었습니다.</p>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h3>거래대금</h3>
-      <p>오늘 약 610억원, 거래량 217만주, 회전율 6.96%입니다. 거래량은 전일(57만주)의 약 3.8배입니다.</p>
-      <ul>
-        <li>11/27 상한가일(681억원) 이후 가장 큰 규모입니다.</li>
-        <li>12/9~12/10 이틀은 각 320~376억원 수준이었습니다.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>시총으로 본 성격</h3>
-      <ul>
-        <li><b>중형 수급주.</b> 시총 9,276억원, 상장주식 3,118만주, 유통비율 85.9%, 외국인 보유율 5.24%.</li>
-        <li>소형 세력주로 보기엔 시총이 크고, 개인·테마 수급이 가격을 끌고 가는 쪽에 가깝습니다. 오늘도 개인이 48억원 팔고 외국인·기관이 받았습니다.</li>
-        <li>분류 기준은 제 참고 기준(3천억 미만 소형·세력, 그 이상 중형 수급)입니다.</li>
-      </ul>
-    </div>
-  </div>
-
-  <figure class="fig flows" style="margin-top:22px">
-    <h3>수급, 투자자별 순매수</h3>
-    <p class="sub">단위 억원. 눈금은 로그 압축이라 막대 길이는 크기 순서만 보여줍니다.</p>
-    <div class="legend"><span><i style="background:var(--yellow)"></i>개인</span><span><i style="background:var(--blue)"></i>외국인</span><span><i style="background:var(--pink)"></i>기관</span></div>
-    <svg id="c2" class="chart" viewBox="0 0 900 300" role="img" aria-label="최근 10거래일 투자자별 순매수 차트"></svg>
-    <figcaption>12/29는 외국인 +39.8억, 기관 +10.2억을 사고 개인이 48.4억 팔았습니다. 12/28~29 이틀 연속 양매수입니다. 출처: 키움 ka10059.</figcaption>
-  </figure>
-
-  <div class="card" style="margin-bottom:22px">
-    <h3>수급 누적과 연속성</h3>
-    <table class="btab">
-      <tr><th>구분(억원)</th><th>외국인</th><th>기관</th><th>개인</th></tr>
-      <tr><td>12/29</td><td class="mono"><span class="up">+39.8</span></td><td class="mono"><span class="up">+10.2</span></td><td class="mono">−48.4</td></tr>
-      <tr><td>5일 누적</td><td class="mono">+36.8</td><td class="mono">+11.1</td><td class="mono">−45.1</td></tr>
-      <tr><td>20일 누적</td><td class="mono">−79.1</td><td class="mono">−3.1</td><td class="mono">+89.1</td></tr>
-      <tr><td>60일 누적</td><td class="mono">−111.3</td><td class="mono">+82.4</td><td class="mono">+34.7</td></tr>
-      <tr><td>120일 누적</td><td class="mono">−336.1</td><td class="mono">−225.0</td><td class="mono">+561.4</td></tr>
-    </table>
-    <ul style="margin-top:10px">
-      <li><b>양매수.</b> 12/28~29 이틀 연속입니다. 상장 이후 530거래일 중 양매수는 124일이고, 직전 양매수일은 12/21입니다.</li>
-      <li><b>규모.</b> 오늘 외국인 순매수는 상장 이후 41위, 기관은 71위입니다. 역대 최대(외국인 2025/12/12 +831억, 기관 2025/12/11 +195억)와 최근 1년 최대(외국인 2026/1/19 +383억, 기관 2026/1/26 +157억)에는 못 미칩니다.</li>
-      <li><b>판단.</b> 20일·120일 누적은 개인이 사고 외국인·기관이 파는 구도였습니다. 이번에 처음 두 주체가 함께 샀지만 연속성은 이틀뿐입니다.</li>
-    </ul>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h3>끼·패턴</h3>
-      <ul class="ggs">
-        <li class="ggi"><span class="gn">상한가끼</span><span class="gr k3">좋음</span><span class="gt">상한가 3회(2025/2, 2025/10, 2026/11/27).</span></li>
-        <li class="ggi"><span class="gn">장대양봉끼</span><span class="gr k2">보통</span><span class="gt">최근 1년 +15% 이상 양봉 3회(3/5, 11/27, 12/29).</span></li>
-        <li class="ggi"><span class="gn">양봉연속성끼</span><span class="gr k2">보통</span><span class="gt">4연속 양봉 8회(상장 이후).</span></li>
-        <li class="ggi"><span class="gn">시초갭상승끼</span><span class="gr k3">좋음</span><span class="gt">시가 갭 +5% 이상 최근 1년 23회.</span></li>
-      <li class="ggi"><span class="gn">장대양봉 D+1끼</span><span class="gr k3">좋음</span><span class="gt">다음날 장대양봉 종가 위 마감 2/2회(100%), 시가 갭상승 1/2회. 11/27 상한가 다음날은 시가 +15.4% 갭으로 열었습니다. 표본이 2회뿐입니다.</span></li>
-        <li class="ggi"><span class="gn">장대양봉 D+2끼</span><span class="gr k2">보통</span><span class="gt">이틀 뒤 종가가 장대양봉 종가 위인 경우 1/2회(50%). 3/5은 −4.3%로 밀렸고 11/27은 +8.0%를 지켰습니다.</span></li>
-      </ul>
-      <p class="note2">등급 기준은 제가 정한 값입니다. 상한가 3회 이상 좋음, 1~2회 보통 / +15% 양봉 5회 이상 좋음, 2~4회 보통 / 4연속 양봉 10회 이상 좋음, 4~9회 보통 / 갭 +5% 15회 이상 좋음, 5~14회 보통. 상장 14개월 데이터라 3년 기준보다 표본이 짧습니다.</p>
-    </div>
-    <div class="card">
-      <h3>가격 지도</h3>
-      <ul class="ladder">
-        <li><span class="p">36,345</span><span><span class="tag r">저항</span>240일선</span></li>
-        <li><span class="p">34,750</span><span><span class="tag r">저항</span>8월 고점, 6개월 박스 상단</span></li>
-        <li><span class="p">30,000</span><span><span class="tag r">저항</span>라운드피겨, 매물대 시작</span></li>
-        <li class="now"><span class="p">29,750</span><span><b>12/29 종가</b>(장중 고가 29,800)</span></li>
-        <li><span class="p">28,400</span><span><span class="tag s">지지</span>6주 박스 상단, 이탈 시 돌파 실패</span></li>
-        <li><span class="p">25,850</span><span><span class="tag s">지지</span>5일선</span></li>
-        <li><span class="p">25,410</span><span><span class="tag s">지지</span>20일선</span></li>
-        <li><span class="p">22,650</span><span><span class="tag s">지지</span>박스 하단</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="grid2" style="margin-top:22px">
-    <div class="card">
-      <h3>재료</h3>
-      <ul>
-        <li><b>오늘.</b> 삼성SDS가 CES 2027에서 이종 로봇 통합관리 플랫폼(로봇 오케스트레이션) 브랜드를 첫 공개한다고 밝혔고, 삼성전자·LG전자도 CES(1/6~9, 라스베이거스)에서 휴머노이드 공개를 예고했습니다. 클로봇 개별 공시·보도는 확인하지 못했습니다.</li>
-        <li><b>사업.</b> 두산로지스틱스솔루션(DLS) 685억원 인수(9월 연결 편입), 휴머노이드·사족보행 로봇용 파운데이션 모델 국책과제 주관(73억원, 11/4), 보스턴다이내믹스 Spot 20억원대 반도체 공장 수주(5/28), 원자력환경공단 융합로봇 실증 주관(정부출연금 20억원, 7/9).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>기대감</h3>
-      <ul>
-        <li><b>일정.</b> CES 2027(1/6~9). 4분기는 DLS가 처음 한 분기 전체 반영되는 결과이고 사업보고서는 3월 전후입니다. IR 일정은 확인하지 못했습니다.</li>
-        <li><b>회사 설명.</b> 대표는 DLS와의 공동 영업·운영 효율화 성과가 2027년부터 보이기 시작한다고 밝혔고, 2030년 글로벌 로봇 솔루션 5위를 목표로 합니다. 수치 가이던스는 없습니다.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="theme">
-  <div class="sec-h"><span class="no">02</span><h2>동종·미장 peer·국내 테마</h2></div>
-  <figure class="fig">
-    <h3>같은 날, 얼마나 달랐나</h3>
-    <p class="sub">12/29 등락률(%). 오른쪽이 상승, 왼쪽이 하락.</p>
-    <div class="bars" id="peers"></div>
-    <figcaption>키움 테마 '로봇_지능형' 8종목이 모두 올랐고(평균 +3.98%) 대표주도 올랐지만, 클로봇 상승폭이 가장 큽니다. 삼성SDS 본주는 내렸습니다. 같은 영역으로 수급이 옮겨 갔다는 해석은 제 추정이며 공식 확인된 원인은 아닙니다. 출처: 키움 ka10001, ka90001/ka90002.</figcaption>
-  </figure>
-
-  <div class="grid2">
-    <div class="card">
-      <h3>미장 peer 그룹</h3>
-      <ul class="peerlist">
-        <li><b>Symbotic (SYM)</b> 창고 자동화.</li>
-        <li><b>Serve Robotics (SERV)</b> 배달 로봇.</li>
-        <li><b>Richtech Robotics (RR)</b> 서비스 로봇.</li>
-        <li><b>Teradyne (TER)</b> 협동로봇·AMR.</li>
-        <li><b>Zebra (ZBRA)</b> 물류 AMR 자회사 보유.</li>
-      </ul>
-      <p class="note2">사업 유사성으로 고른 목록이며 오늘 주가는 확인하지 못했습니다.</p>
-    </div>
-    <div class="card">
-      <h3>국내 소속 테마</h3>
-      <ul class="peerlist">
-        <li><b>로봇</b> 서비스·AMR·휴머노이드 소프트웨어. 키움 테마 '로봇_지능형'에 속합니다.</li>
-        <li><b>물류자동화·스마트팩토리</b> DLS 편입으로 물류센터 자동화 SI가 더해졌습니다.</li>
-        <li><b>삼성 로봇 협력</b> 삼성SDS 오케스트레이션과 같은 영역입니다.</li>
-        <li><b>휴머노이드 ETF</b> HANARO K휴머노이드테마TOP10(+1.83%), KODEX 로봇액티브(+1.30%)가 같은 날 올랐습니다. 구성 종목에 클로봇이 포함됩니다.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="fund">
-  <div class="sec-h"><span class="no">03</span><h2>펀더멘털과 밸류에이션</h2></div>
-
-  <div class="card" style="margin-bottom:22px">
-    <h3>지침 기준 밸류에이션 요약</h3>
-    <p>영업적자가 3년째라 PER을 어느 방식으로도 계산할 수 없습니다. 매출로 보면 PSR 22.4배(2025년 매출 414억원 기준)이고, 3분기 누적 매출(387억원) 연환산 516억원 기준으로도 18.0배입니다. 시총 9,276억원이 정당화되려면 3년 뒤 영업이익 약 460억원이 필요합니다(PER 25배 가정).</p>
-    <p class="note" style="margin-top:6px">분모는 0강 강의 방식대로 영업이익×0.8(세금 반영)입니다. 시총은 12/29 종가 기준 고정값입니다.</p>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h3>실적 추이(연결)</h3>
-      <table class="btab">
-        <tr><th>구분</th><th>매출(억)</th><th>영업이익(억)</th></tr>
-        <tr><td>2023</td><td class="mono">242</td><td class="mono">−58</td></tr>
-        <tr><td>2024</td><td class="mono">334</td><td class="mono">−75</td></tr>
-        <tr><td>2025</td><td class="mono">414</td><td class="mono">−32</td></tr>
-        <tr><td>2026 1Q</td><td class="mono">81</td><td class="mono">−25</td></tr>
-        <tr><td>2026 2Q</td><td class="mono">미확인</td><td class="mono">−28</td></tr>
-        <tr><td>2026 3Q</td><td class="mono">미확인</td><td class="mono">−21</td></tr>
-        <tr><td>2026 3Q 누적</td><td class="mono">387</td><td class="mono">−74</td></tr>
-      </table>
-      <p class="note">2025년 3·4분기는 각 약 +8억, +13억 흑자였다는 언론·블로그 인용이 있습니다. 2026년 적자 폭이 2025년 후반보다 커진 이유는 확인하지 못했습니다. 3분기 손실은 직전 분기보다 7억원 줄었습니다. 3분기 누적 매출은 +64.7%이고, 자회사 로아스 누적 매출은 181억원(영업이익 13억원)입니다.</p>
-    </div>
-    <div class="card">
-      <h3>PER 두 관점</h3>
-      <table class="btab">
-        <tr><th>관점</th><th>계산</th><th>결과</th></tr>
-        <tr><td>① 3년 영업이익 성장률</td><td>2023 −58 → 2024 −75 → 2025 −32억. 적자라 성장률을 정의할 수 없음</td><td>산출 불가</td></tr>
-        <tr><td>② 올해 분기 연환산</td><td>1Q×4 = −100억, 2Q×2 = −56억, 3Q×4/3 = −28억</td><td>산출 불가</td></tr>
-        <tr><td>참고</td><td>PBR 13.0배, PSR 22.4배</td><td>매출·장부로만 평가</td></tr>
-      </table>
-      <p class="note">3년 평균 PER과 증권가 컨센서스 PER도 없습니다. 집계된 리포트가 대부분 Not Rated이고 목표주가가 없습니다.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h3>시총 고정, 3년 뒤(2029) 영업이익을 변수로</h3>
-    <table class="btab">
-      <tr><th>2029 영업이익 가정</th><th>순이익(×0.8)</th><th>선행 PER<br>(= 손익분기 PER)</th><th>PER 25배 가정 시총</th><th>현재 시총 대비</th></tr>
-      <tr><td>100억</td><td class="mono">80억</td><td class="mono">115.9배</td><td class="mono">2,000억</td><td class="mono">−78%</td></tr>
-      <tr><td>200억</td><td class="mono">160억</td><td class="mono">58.0배</td><td class="mono">4,000억</td><td class="mono">−57%</td></tr>
-      <tr><td>300억</td><td class="mono">240억</td><td class="mono">38.7배</td><td class="mono">6,000억</td><td class="mono">−35%</td></tr>
-      <tr><td>500억</td><td class="mono">400억</td><td class="mono">23.2배</td><td class="mono">1.0조</td><td class="mono">+8%</td></tr>
-      <tr><td>800억</td><td class="mono">640억</td><td class="mono">14.5배</td><td class="mono">1.6조</td><td class="mono">+72%</td></tr>
-      <tr><td>1,000억</td><td class="mono">800억</td><td class="mono">11.6배</td><td class="mono">2.0조</td><td class="mono">+116%</td></tr>
-    </table>
-    <p class="note">선행 PER은 현재 시총 9,276억원 ÷ (영업이익×0.8)입니다. 현재 PER이 없어 '현재 PER 유지 시 시총' 열은 계산되지 않아, 대신 25배 가정 시총을 넣었습니다. 25배는 제가 둔 예시 가정입니다.</p>
-  </div>
-
-  <div class="card" style="margin-top:22px;margin-bottom:22px">
-    <h3>읽는 법</h3>
-    <ul>
-      <li>현재 연환산 영업손실 수십억원에서 출발해 3년 안에 460억원을 벌어야 시총이 제자리입니다. DLS 편입 효과와 소프트웨어 구독 매출 확대를 상당 부분 미리 반영한 가격입니다.</li>
-      <li>4월에 2,000억원 유상증자(신주 549만주, 예정 발행가 36,400원)를 결정했습니다. 최종 발행가와 청약 결과는 확인하지 못했습니다. 상장주식수는 현재 3,118만주입니다.</li>
-      <li>3년 평균 밸류와 증권가 컨센서스 기준 밸류는 이익이 없어 비교 자체가 되지 않습니다.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="why">
-  <div class="sec-h"><span class="no">04</span><h2>왜 주목받나, 왜 요즘인가</h2></div>
-  <div class="grid3">
-    <div class="card">
-      <h3>왜 주목받나</h3>
-      <ul>
-        <li>로봇 소프트웨어(자율주행 CHAMELEON, 이종 로봇 관제 CROMS), 물류센터 자동화 SI(DLS), 하드웨어 자회사(로아스), 보스턴다이내믹스 Spot 공식 유통·SI 인증이 한 회사에 있습니다.</li>
-        <li>삼성·LG 휴머노이드와 삼성SDS 오케스트레이션처럼 대기업이 로봇을 묶어 운영하는 소프트웨어로 움직이면서, 이 영역의 상장 종목이 드뭅니다.</li>
-        <li>고점 대비 64% 하락과 저점 대비 두 배 반등이 겹쳐 단기 매매 관심이 큽니다.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>왜 하필 지금인가</h3>
-      <ul>
-        <li>CES 2027(1/6~9)이 8일 앞이고, 11/27 로봇주 동반 상한가도 같은 흐름이었습니다.</li>
-        <li>6주 박스 상단과 4개 이평선을 한 번에 넘으며 거래대금이 20일 평균의 3.4배로 불었고 외국인·기관이 함께 샀습니다.</li>
-        <li>4분기가 DLS 첫 완전 반영 분기라 3월 전후 실적이 다음 검증 지점입니다.</li>
-      </ul>
-    </div>
-    <div class="card ink">
-      <h3>최근 리포트 흐름</h3>
-      <ul>
-        <li>2026/6/11 IBK투자증권, Not Rated. DLS 인수로 물류자동화 밸류체인 확대, 2H26부터 연결 편입</li>
-        <li>2026/6/18경 미래에셋증권(언론 인용), DLS 인수로 물류센터 전 구간 자동화로 확장</li>
-        <li>2026/4/20 한국IR협의회 기업리서치센터(AI 보고서), 2025년 매출 414억원·영업손실 32억원</li>
-        <li>최근 90일 수치 목표주가를 낸 리포트와 12월 신규 리포트는 확인하지 못했습니다</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="check">
-  <div class="sec-h"><span class="no">05</span><h2>체크 포인트</h2></div>
-  <div class="risk">
-    <div class="card">
-      <h3>부담 요인</h3>
-      <ul>
-        <li><b>공식 호재 없는 급등.</b> 다음 거래일 갭하락 위험이 있습니다.</li>
-        <li><b>영업적자 지속.</b> 3분기 누적 −74억원이고 PER 근거가 없습니다.</li>
-        <li><b>매물대.</b> 30,000~35,000원 구간과 240일선(36,345원)이 위에 있습니다.</li>
-        <li><b>희석.</b> 2,000억원 유상증자의 최종 조건이 확인되지 않았습니다.</li>
-      </ul>
-    </div>
-    <div class="card b">
-      <h3>시나리오</h3>
-      <ul>
-        <li><b>30,000원 안착</b>이면 34,750원(8월 고점)이 다음 관문입니다.</li>
-        <li><b>28,400원 이탈</b>이면 박스 상단 돌파 실패로 보고, 25,400~25,850원(20일·5일선)이 지지 후보입니다.</li>
-        <li>내일 외국인·기관 매수가 이어지는지 확인이 필요합니다.</li>
-      </ul>
-    </div>
-  </div>
-
-  <footer class="disc">
-    <p>데이터: 키움 OpenAPI (ka10001 기본정보, ka10081 일봉, ka10059 투자자별 수급, ka90001/ka90002 테마, ka10100), 2026-12-29 종가 기준(12/30 00시경 조회). 이평선과 거래대금 비교는 일봉 데이터로 계산했습니다.</p>
-    <p>뉴스·리포트: 뉴스1 '삼성SDS, CES 2027서 로봇 통합관리 플랫폼 브랜드 첫 공개'(12/29), 뉴스핌 'CES 휴머노이드 경쟁 본격화'(12/29), 재경일보 '클로봇 13.21% 급등'(12/29), 이투데이 '로봇株 무더기 상한가'(11/27), MTN '클로봇, 3분기 누적 매출 387억'(11/16), 파이낸스스코프 '73억원 휴머노이드 로봇 AI 국책과제 수주'(11/4), 토큰포스트 'DLS 인수·1분기 매출 65% 증가'(6/18), IBK투자증권 리포트(6/11), 한국IR협의회 AI 기업보고서(4/20).</p>
-    <p>재경일보 기사는 장중 28,700원(+13.21%) 기준이고, 키움 종가는 29,750원(+17.4%)입니다. 미국 peer 주가, 2·3분기 매출, 12월 리포트, 유상증자 최종 조건은 확인하지 못했습니다.</p>
-    <p>이 페이지는 판단 재료를 정리한 것이며 매매 권유가 아닙니다.</p>
-  </footer>
-</section>
-
+<header class="mast"><div><div class="eyebrow"><span>종목분석</span><span>KOSDAQ 466100</span><span>2026.12.30 종가 기준</span></div><h1 class="misreg" data-text="클로봇">클로봇</h1>
+<p class="whynow"><b>왜 하필 지금?</b> <mark>1/6 CES 2027에서 삼성SDS가 로봇 통합관리 플랫폼을 처음 공개한다는 소식에 같은 사업을 하는 클로봇이 한 달 박스를 넘었다.</mark></p></div>
+<div class="pricecard"><div class="lab">종가 (정규장)</div><div class="pxrow"><div class="px mono">28,800</div><div class="mcap"><span>시가총액</span><b>8,979억</b></div></div><div class="chg">▲ 100원 · +0.35%</div><dl><div><dt>시가</dt><dd>28,700</dd></div><div><dt>고가</dt><dd>29,500</dd></div><div><dt>저가</dt><dd>27,700</dd></div></dl></div></header>
+<section class="tiles" aria-label="핵심 지표"><div class="tile"><div class="k">거래대금</div><div class="v mono">886억</div><div class="n">KRX+NXT 합산</div></div><div class="tile"><div class="k">시총 구분</div><div class="v mono">세력주</div><div class="n">5천억~10조 구간</div></div><div class="tile hot"><div class="k">수정 PER</div><div class="v mono">적자</div><div class="n">1~3분기 누적 −74억원</div></div><div class="tile"><div class="k">흑자가 된다면</div><div class="v mono">112배</div><div class="n">매출 2천억, 이익률 5%일 때</div></div><div class="tile"><div class="k">PBR</div><div class="v mono">5.19배</div><div class="n">3분기 말 BPS</div></div><div class="tile"><div class="k">시장경보</div><div class="v mono">해당 없음</div><div class="n">1/5 종가 39,120원이면 예고</div></div></section>
+<div class="alltg"><button type="button" id="allTg">모두 펼치기</button></div>
+<details class="sec" id="now" open><summary><div class="sec-h"><span class="no">01</span><h2>왜 하필 ‘지금’인가?</h2><span class="tg"></span></div></summary>
+<div class="grid2"><div class="card " style=""><h3>왜 하필 지금인가</h3><ul><li><mark class="hk">1/6~9 CES 2027에서 삼성SDS가 로봇 통합관리 플랫폼을 처음 공개</mark>합니다. 여러 회사 로봇을 한 번에 관리하는 클로봇의 주력 사업과 같습니다.</li><li>삼성·현대차의 휴머노이드 공개도 예상돼 <mark class="hk">로봇주 전체가 CES를 기다리는 구간</mark>입니다.</li><li><mark class="hk">12/29 보스턴다이내믹스 스팟 공식 인증을 2년 연속 받았습니다</mark>.</li><li>4분기는 인수한 물류 자동화 회사 DLS 실적이 온전히 잡히는 첫 분기입니다.</li></ul></div><div class="card ink" style=""><h3>이벤트 흐름</h3><ul><li>1/20 사상 최고가 77,953원</li><li>11/17 52주 최저 15,280원</li><li><mark class="hk">11/27 로봇주 동반 상한가, 23,650원</mark></li><li>12/10 미래에셋증권 리포트</li><li>12/29 +13.2%, 삼성SDS CES 공개 소식</li><li>1/6~9 CES 2027</li></ul></div></div><div class="card " style="margin-top:22px"><h3>지금 조심할 점</h3><ul><li><mark class="hk">아직 적자입니다</mark>. 3분기 영업손실 21억원, 1~3분기 누적 74억원 손실입니다.</li><li><mark class="hk">넥스트레이드까지 더하면 12/30 외국인은 35억원을 팔았습니다</mark>.</li><li>CES가 지나면 기대가 꺼질 수 있습니다. 삼성SDS가 파트너가 아니라 경쟁자일 수도 있습니다.</li></ul></div>
+</details><details class="sec" id="why" open><summary><div class="sec-h"><span class="no">02</span><h2>왜 시장에서 주목받나?</h2><span class="tg"></span></div></summary>
+<div class="grid2"><div class="card " style=""><h3>시장이 보는 이유</h3><ul><li><mark class="hk">서로 다른 회사 로봇을 한 화면에서 관리하는 소프트웨어(크롬스)</mark>를 만듭니다. 로봇이 늘수록 필요해지는 자리입니다.</li><li><mark class="hk">물류 자동화 회사 DLS를 667억원에 인수</mark>해 매출 규모가 연 400억원대에서 2천억원 안팎으로 커집니다.</li><li>3분기 말 서비스 계약 잔액이 2,322억원입니다. 앞으로 매출로 바뀔 일감입니다.</li><li>보스턴다이내믹스 스팟의 국내 공식 유통·구축사입니다.</li></ul></div><div class="card " style=""><h3>기대와 현실</h3><table class="btab pos rep"><tr><th>기대</th><th>지금 확인된 것</th></tr><tr><td>삼성SDS 플랫폼</td><td><mark class="hk">클로봇이 납품한다는 발표는 없습니다</mark>. 같은 분야라는 기대입니다.</td></tr><tr><td>외형 성장</td><td>DLS를 연초부터 합치면 1~3분기 매출 1,400억, 순이익 16억원. <mark class="hk">흑자 폭은 아주 작습니다</mark>.</td></tr><tr><td>흑자전환</td><td><mark class="hk">회사 목표는 2027년 손익분기</mark>입니다.</td></tr><tr><td>인수 부담</td><td>영업권 540억, 충당부채 499억원이 장부에 새로 생겼습니다.</td></tr></table></div></div>
+</details><details class="sec" id="report" open><summary><div class="sec-h"><span class="no">03</span><h2>최근 증권가 리포트</h2><span class="tg"></span></div></summary>
+<div class="card"><ul class="rpl"><li><div class="rm"><b class="mono">26.12/10</b><span>미래에셋증권</span></div><div class="rx"><p><mark class="hk">DLS 인수로 매출 규모가 한 단계 커진다</mark></p><p>2027년 손익분기 목표. 시총은 최근 1년 매출의 18.3배, 1년 평균 25.8배보다는 낮음.</p></div><div class="ro"><i>종목</i><span>의견 없음</span></div></li><li><div class="rm"><b class="mono">26.6/18</b><span>미래에셋증권</span></div><div class="rx"><p><mark class="hk">로봇 소프트웨어와 물류 자동화의 결합</mark></p><p>DLS 인수를 추진하던 때의 탐방 자료. 당시 매출의 22배에 거래.</p></div><div class="ro"><i>종목</i><span>의견 없음</span></div></li><li><div class="rm"><b class="mono">26.6/10</b><span>IBK투자증권</span></div><div class="rx"><p><mark class="hk">로봇 구축(SI) 업체로 진화 중</mark></p><p>물류 자동화로 확장. 다만 유상증자 희석을 주의하라고 조언.</p></div><div class="ro"><i>종목</i><span>의견 없음</span></div></li></ul><div class="rend"><b>지금 보면</b><p><mark class="hk">목표주가를 낸 증권사가 없습니다.</mark> 이익 추정치도 없어 지금 가격은 매출 성장과 로봇 기대로 정해지고 있습니다.</p></div></div>
+</details><details class="sec" id="tech"><summary><div class="sec-h"><span class="no">04</span><h2>기술적 분석</h2><span class="tg"></span></div></summary>
+<figure class="fig"><h3>일봉 캔들과 이평선, 최근 70거래일</h3><p class="sub">분홍이 상승, 파랑이 하락. 아래 막대는 거래대금(억원).</p>
+<div class="legend"><span><i style="background:var(--pink)"></i>양봉</span><span><i style="background:var(--blue)"></i>음봉</span><span><i style="background:var(--ink)"></i>5일</span><span><i style="background:#e8a400"></i>20일</span><span><i style="background:#9b5de5"></i>60일</span><span><i style="background:#12a38a"></i>120일</span></div><svg id="c1" class="chart" viewBox="0 0 900 470" role="img" aria-label="일봉 캔들, 이평선, 거래대금 차트"></svg>
+<figcaption>종가와 이평선은 정규장 종가 기준입니다. 고가·저가에는 넥스트레이드 거래가 포함될 수 있습니다.</figcaption></figure>
+<div class="card " style="margin:0 0 22px"><h3>일봉 위치·추세 상세</h3><table class="btab pos"><tr><th>항목</th><th>수치</th><th>읽는 법</th></tr><tr><td>신고가 대비</td><td><span class="mono"><span class="pd">−63.1%</span></span></td><td>1/20 장중 77,953원에서 크게 내려온 자리입니다. 11/17 저가 15,280원에서는 <span class="pu">+88%</span> 올랐습니다.</td></tr><tr><td>ATH 대비</td><td><span class="mono"><span class="pd">−63.1%</span></span></td><td>52주 고가가 곧 사상 최고가입니다. 유상증자를 반영한 가격입니다.</td></tr><tr><td>이평선 배열</td><td><span class="mono">단기 정배열</span></td><td><mark class="hk">5·20·60·120일선을 모두 넘었습니다</mark>. 200일선 30,790원까지 6.9% 남았습니다.</td></tr><tr><td>라운드피겨</td><td><span class="mono">30,000원</span></td><td><mark class="hk">3만원 바로 아래</mark>입니다. 12/29 29,800원, 12/30 29,500원에서 두 번 막혔습니다.</td></tr><tr><td>박스권</td><td><span class="mono">한 달 박스 돌파</span></td><td>12월 종가 22,750~26,400원 박스를 12/29에 넘고 이틀째 지켰습니다.</td></tr></table></div>
+<div class="grid2"><div class="card " style=""><h3>거래대금</h3><p><mark class="hk">12/30 거래대금 886억원</mark>, KRX와 넥스트레이드를 더한 값입니다.</p><ul><li>12/29는 610억원, 직전 20거래일 평균은 177억원이었습니다.</li><li>최근 1년 중 60위. 최대는 12/22의 4,941억원입니다.</li><li><mark class="hk">과거와 비교하는 숫자는 KRX만 집계</mark>했습니다. 12/30 KRX 거래는 271억원으로 20일 평균의 1.5배입니다.</li></ul></div>
+<div class="card " style=""><h3>시총으로 본 성격</h3><table class="btab"><tr><th>수급주</th><th>세력주</th><th>소형주</th></tr><tr><td class="">10조 이상</td><td class="hit">5천억~10조</td><td class="">5천억 미만</td></tr></table><ul><li><mark class="hk">시총 8,979억, 세력주 구간</mark>입니다. 특정 자금이 움직이기 좋아 상승 끼가 가장 강한 구간입니다.</li><li>12월 고점에서도 1월 최고 시총의 절반에 못 미칩니다.</li></ul></div></div>
+<figure class="fig flows"><h3>수급, 투자자별 순매수</h3><p class="sub">단위 억원. 눈금은 로그 압축이라 막대는 크기 순서만 보여줍니다.</p><div class="legend"><span><i style="background:var(--yellow)"></i>개인</span><span><i style="background:var(--blue)"></i>외국인</span><span><i style="background:var(--pink)"></i>기관</span></div><svg id="c2" class="chart" viewBox="0 0 900 300" role="img" aria-label="최근 9거래일 투자자별 순매수 차트"></svg><figcaption>12/30은 잠정치입니다. 키움 투자자별 집계.</figcaption></figure>
+<div class="card fl" style="margin:0 0 22px"><h3>수급 한눈에</h3><p><mark class="hk">12/30은 외국인이 팔고 개인이 받았습니다.</mark> 넥스트레이드를 더하면 외국인 35억원 순매도, 기관 6억원 순매수입니다.</p>
+<table class="btab flt"><tr class="fg"><th></th><th></th><th colspan="3">12/30 순매수가 최대인가</th><th colspan="2">12/30 시장 순위(금액)</th></tr><tr><th>주체</th><th>12/30</th><th>역대</th><th>1년내</th><th>2년내</th><th>코스닥</th><th>전체</th></tr><tr><td><b>외국인</b></td><td class="mono"><span class="pd">−35억</span></td><td class="mono">N</td><td class="mono">N</td><td class="mono">N</td><td>매도 <b>25위</b></td><td>매도 <b>55위</b></td></tr><tr><td><b>기관</b></td><td class="mono"><span class="pu">+6억</span></td><td class="mono">N</td><td class="mono">N</td><td class="mono">N</td><td>매수 <b>91위</b></td><td>집계 밖</td></tr><tr><td><b>합계</b></td><td class="mono"><span class="pd">−29억</span></td><td class="mono">N</td><td class="mono">N</td><td class="mono">N</td><td>–</td><td>–</td></tr></table>
+<div class="fgd">
+<div class="gx"><div class="gh"><b>이 종목의 최근 1년 중 순위</b><span>250일 중, 길수록 순매수 상위</span></div><div class="f2"><div><div class="gsub">12/30</div><div class="rk"><span class="rl">외국인</span><span class="rt"><i class="b" style="width:56.6%"></i></span><span class="rv">109위</span></div><div class="rk"><span class="rl">기관</span><span class="rt"><i class="p" style="width:77.1%"></i></span><span class="rv">58위</span></div><div class="rk"><span class="rl">합계</span><span class="rt"><i class="k" style="width:70.7%"></i></span><span class="rv">74위</span></div></div><div><div class="gsub">12/29</div><div class="rk"><span class="rl">외국인</span><span class="rt"><i class="b" style="width:92.4%"></i></span><span class="rv">20위</span></div><div class="rk"><span class="rl">기관</span><span class="rt"><i class="p" style="width:83.1%"></i></span><span class="rv">43위</span></div><div class="rk"><span class="rl">합계</span><span class="rt"><i class="k" style="width:91.6%"></i></span><span class="rv">22위</span></div></div></div></div>
+<div class="gx"><div class="gh"><b>누적 순매수</b><span>KRX 집계 기준</span></div><div class="f2"><div><div class="gsub">최근 5거래일</div><div class="rk"><span class="rl">외국인</span><span class="dt"><i class="b pos" style="width:14.9%"></i></span><span class="rv">+40억</span></div><div class="rk"><span class="rl">기관</span><span class="dt"><i class="p pos" style="width:8.2%"></i></span><span class="rv">+22억</span></div></div><div><div class="gsub">최근 60거래일</div><div class="rk"><span class="rl">외국인</span><span class="dt"><i class="b neg" style="width:46.0%"></i></span><span class="rv">−124억</span></div><div class="rk"><span class="rl">기관</span><span class="dt"><i class="p pos" style="width:32.4%"></i></span><span class="rv">+87억</span></div></div></div></div>
+<div class="gx"><div class="gh"><b>연속성</b><span>양매수 3일째</span></div><div class="f3"><div class="rk"><span class="rl">외인 매수</span><span class="bx"><i class=b></i><i class=b></i><i class=b></i><i class=b></i></span><span class="rv">4일째</span></div><div class="rk"><span class="rl">기관 매수</span><span class="bx"><i class=p></i><i class=p></i><i class=p></i></span><span class="rv">3일째</span></div><div class="rk"><span class="rl">개인 매도</span><span class="bx"><i class=y></i><i class=y></i><i class=y></i><i class=y></i></span><span class="rv">4일째</span></div></div></div>
+<div class="gx"><div class="gh"><b>거래대금 대비 외인+기관</b><span>12/30과 최근 최대일</span></div><div class="sh"><i style="width:3.2%"></i><u style="width:96.8%"></u></div><div class="shl"><span><b>+3.2%</b> 12/30, +9억</span><span><b>+8.2%</b> 12/29, +50억</span></div></div>
+</div><p class="note2"><mark class="hk">막대와 연속일은 과거와 맞추려고 KRX만 집계</mark>했습니다. KRX에서는 외국인이 나흘째 샀지만 넥스트레이드까지 더하면 12/30은 순매도입니다. ‘역대’는 조회 가능한 상장 이후 531거래일 기준이며 최대 기록은 외국인 +831억원(2025년 12/12), 기관 +195억원(2025년 12/11)입니다. 전체는 코스피+코스닥, ETF·ETN 제외입니다.</p></div>
+<div class="grid2"><div class="card " style=""><h3>끼·패턴</h3><ul class="ggs"><li class="ggi"><span class="gn">상한가끼</span><span class="gr k3">좋음</span><span class="gt">최근 3년 3회(25.2/5, 25.10/10, 11/27)</span></li><li class="ggi"><span class="gn">장대양봉끼</span><span class="gr k2">보통</span><span class="gt">1년간 +15% 이상 양봉 3회</span></li><li class="ggi"><span class="gn">양봉연속성끼</span><span class="gr k1">약함</span><span class="gt">1년간 4연속 이상 양봉 1회</span></li><li class="ggi"><span class="gn">시초갭상승끼</span><span class="gr k1">약함</span><span class="gt">+5% 이상 갭 24회 중 양봉 마감 4회</span></li><li class="ggi"><span class="gn">장대양봉 D+1끼</span><span class="gr k3">좋음</span><span class="gt">3회 중 2회 장대 종가 위 마감, 표본이 적음</span></li><li class="ggi"><span class="gn">장대양봉 D+2끼</span><span class="gr k1">약함</span><span class="gt">3회 중 1회 장대 종가 위 마감, 표본이 적음</span></li><li class="ggi"><span class="gn">장대양봉 D+3끼</span><span class="gr k3">좋음</span><span class="gt">3회 중 2회 장대 종가 위 마감, 표본이 적음</span></li></ul></div><div class="card " style=""><h3>장대양봉 다음 날 이력</h3><style>.bgd th,.bgd td{padding-left:4px!important;padding-right:4px!important;white-space:nowrap}.bgd small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}.bgd .g{text-align:center!important}.bgd tr>.hi{border-left:1.5px solid var(--ink)}.bgd .sum td{border-top:2px solid var(--ink);font-weight:700}@media (min-width:1081px){.bgd small{display:inline;margin-left:5px}}@media (max-width:560px){.bgd td{font-size:12px}.bgd th{font-size:11.5px}.bgd small{font-size:10.5px}.bgd th,.bgd td{padding-left:2px!important;padding-right:2px!important}}@media (max-width:380px){.bgd td{font-size:11px;letter-spacing:-.03em}.bgd th,.bgd small{font-size:10px}.bgd th,.bgd td{padding-left:1px!important;padding-right:1px!important}}</style><table class="btab bgd"><tr><th></th><th class="g" colspan="3">종가 기준(%)</th><th class="g hi" colspan="3">고가 기준(%)</th></tr><tr><th>장대양봉<small>당일 · 기준가</small></th><th>D+1</th><th>D+2</th><th>D+3</th><th class=hi>D+1</th><th>D+2</th><th>D+3</th></tr><tr><td><b>3/5</b> <span class="pu">+18.5%</span><small>57,021원</small></td><td><span class="pu">+2.3</span></td><td><span class="pd">−4.3</span></td><td><span class="pd">−3.3</span></td><td class=hi><span class="pu">+8.5</span></td><td><span class="pd">−1.3</span></td><td><span class="pu">+2.3</span></td></tr><tr><td><b>11/24</b> <span class="pu">+17.2%</span><small>18,700원</small></td><td><span class="pd">−2.5</span></td><td><span class="pd">−2.6</span></td><td><span class="pu">+26.5</span></td><td class=hi><span class="pd">−1.3</span></td><td><span class="pu">+2.6</span></td><td><span class="pu">+26.5</span></td></tr><tr><td><b>11/27</b> <span class="pu">+29.9%</span><small>23,650원</small></td><td><span class="pu">+6.8</span></td><td><span class="pu">+5.9</span></td><td><span class="pu">+5.3</span></td><td class=hi><span class="pu">+16.1</span></td><td><span class="pu">+8.2</span></td><td><span class="pu">+12.5</span></td></tr><tr class="sum"><td>기준가 위</td><td>2/3</td><td>1/3</td><td>2/3</td><td class=hi>2/3</td><td>2/3</td><td>3/3</td></tr></table><p class="note2"><mark class="hk">11/27 상한가 뒤에는 사흘 내내 기준가를 지켰습니다</mark>. 12/29는 +13.2%라 장대양봉 기준(+15%)에 들지 않습니다. 기준가는 장대양봉 종가입니다. 고가는 그날 장중 최고점이라 실제로 그 가격에 팔 수 있었다는 뜻은 아닙니다.</p></div></div>
+<div class="grid2" style="margin-top:22px"><div class="card " style=""><h3>재료, 최근 뉴스</h3><ul><li><mark class="hk">12/29 삼성SDS, CES 2027서 로봇 통합관리 플랫폼 첫 공개 예고</mark></li><li>12/29 보스턴다이내믹스 스팟 구축 인증 2년 연속</li><li>73억원 규모 휴머노이드 국책과제 참여</li><li>유상증자 1,132억원(주당 20,600원)</li><li>3분기 매출 217억원, 영업손실 21억원</li></ul></div><div class="card " style=""><h3>기대감 여부</h3><ul><li><b>일정:</b> <mark class="hk">1/6~9 CES 2027</mark></li><li><b>실적:</b> 2~3월 4분기 실적, DLS가 온전히 반영되는 첫 분기</li><li><b>수주:</b> DLS 물류 자동화 추가 계약</li><li><b>IR:</b> 확인된 일정 없음</li></ul></div></div>
+<div class="card" style="margin-top:22px"><h3>시장경보 현황 (지정 없음)</h3><table class="btab pos rep"><tr><th>항목</th><th>내용</th></tr><tr><td>현재 단계</td><td><mark class="hk">투자주의·경고·위험 모두 해당 없음</mark>입니다.</td></tr><tr><td>몇 일차</td><td>해당 없음</td></tr><tr><td>과열 여부</td><td>20일선 이격 <span class="pu">+13.5%</span>. 이틀 동안 <span class="pu">+13.6%</span> 올라 과열까지는 아닙니다.</td></tr></table><table class="btab wn"><tr><th>투자경고 예고 요건</th><th>1/4 종가</th><th>1/5 종가</th></tr><tr><td>① 5거래일 전보다 60% 이상</td><td><b>38,800원 이상</b> (<span class="pu">+34.7%</span>)</td><td><b>39,120원 이상</b> (<span class="pu">+35.8%</span>)</td></tr><tr><td>② 15거래일 중 최고 종가</td><td>①이면 충족</td><td>①이면 충족</td></tr><tr><td>③ 상승률이 코스닥의 5배 이상</td><td>당일 확인</td><td>당일 확인</td></tr><tr><td>④ 시총 100위 밖</td><td>충족</td><td>충족</td></tr></table><p class="note"><mark class="hk">1/4에는 지정예고가 나올 수 없습니다</mark>. 필요한 38,800원이 상한가 약 37,400원보다 높습니다. 요건 점검이며 투자 권유가 아닙니다.</p></div>
+<figure class="fig" style="margin-top:22px"><h3>로봇주는 12/30 어떻게 움직였나</h3><p class="sub">12/30 등락률(%), 네이버 증권 기준(애프터마켓 포함), 클로봇은 정규장</p><div class="bars" id="peers"></div><figcaption><mark class="hk">로봇주는 CES를 앞두고 숨을 고르는 하루</mark>였습니다. 하루 전 급등한 클로봇도 보합이었습니다.</figcaption></figure>
+<div class="grid2"><div class="card " style=""><h3>미장 peer 그룹</h3><ul><li><b>Symbotic</b> 물류창고 자동화, DLS와 가장 비슷합니다</li><li><b>Teradyne·Zebra·Rockwell</b> 협동로봇, 물류 로봇, 공장 자동화</li><li><mark class="hk">로봇 관제 소프트웨어만 하는 상장사는 없습니다</mark></li></ul></div><div class="card " style=""><h3>국내 소속 테마</h3><ul><li><b>로봇 소프트웨어·관제</b></li><li><b>물류 자동화</b></li><li><b>휴머노이드·CES 2027</b></li></ul></div></div>
+</details><details class="sec" id="fund"><summary><div class="sec-h"><span class="no">05</span><h2>기본적 분석</h2><span class="tg"></span></div></summary>
+<div class="card" style="margin-bottom:22px"><h3>밸류에이션 결론</h3><p><mark class="hk">로봇 기대로 오른 가격이고 이익 근거는 아직 없습니다.</mark> 올해도 영업적자이고, 매출 2,000억원에 이익률 5%를 내도 수정 PER 112배입니다. Bears는 832억원(−91%), Average는 3,260억원(−64%), Bulls는 4,800억원(−47%), 매출 3,000억원을 가정한 Conviction도 5,640억원(−37%)입니다.</p></div>
+<div class="card" style="margin-bottom:22px"><h3>흑자전환, 어디까지 왔나</h3><table class="btab stp"><tr><th>흑자 기준</th><th>상태</th><th>근거</th></tr><tr><td>분기 영업이익</td><td><span class="tag r">적자</span></td><td>3분기 −21억원. 작년 3·4분기에는 흑자</td></tr><tr><td>순이익</td><td><span class="tag g">흑자</span></td><td>3분기 19억원. 본업 밖 이익 덕분입니다</td></tr><tr><td>DLS 합산</td><td><span class="tag g">소폭 흑자</span></td><td>연초부터 합쳤다면 1~3분기 순이익 16억원(미래에셋)</td></tr><tr><td>연간 흑자전환</td><td><span class="tag r">2027년 목표</span></td><td>회사가 제시한 손익분기 시점</td></tr></table><p class="note"><mark class="hk">2~3월 4분기 실적에서 DLS를 더한 영업이익이 플러스인지</mark>가 첫 확인 지점입니다.</p></div><div class="slide" id="slide1"><div class="stop"><b class="st">밸류에이션</b><span>(클로봇) &nbsp; ’26년 12월 30일 기준 시총: <b>8,979억 원</b></span><i>2026년 12월 31일</i></div>
+<div class="tw"><p class="tt"><b>분기마다 얼마나 벌었나</b><span>단위 억원</span></p><div class="sc"><table class="sl a"><tr><th></th><th class=yl>3Q26</th><th>2Q26</th><th>1Q26</th><th>4Q25</th><th>3Q25</th></tr><tr><th>매출 (억)</th><td class="yl ">217</td><td class="">89</td><td class="">81</td><td class="">179</td><td class="">107</td></tr><tr><th>영업이익 (억)</th><td class="yl neg">−21</td><td class="neg">−28</td><td class="neg">−25</td><td class="">13</td><td class="">8</td></tr><tr><th>OPM (%)</th><td class="yl neg">−9.7%</td><td class="neg">−31.5%</td><td class="neg">−30.9%</td><td class="">7.3%</td><td class="">7.5%</td></tr><tr><th>수정 순이익 <span class="nb">(OP*0.8)</span></th><td class="yl ">적자</td><td class="">적자</td><td class="">적자</td><td class="">10</td><td class="">6</td></tr></table></div><p class="tc"><mark class="hk">3분기 매출은 DLS가 합쳐지며 두 배로 뛰었지만 적자는 그대로입니다.</mark> 작년에는 하반기에 흑자를 냈습니다.</p></div>
+<div class="tw"><p class="tt"><b>지금 시총은 이익의 몇 배인가</b><span>현재 시총 8,979억원 ÷ 수정 순이익</span></p><div class="sc"><table class="sl b"><tr><th>시나리오</th><th>수정 순이익 <span class="nb">(OP*0.8)</span></th><th>수정 PER</th><th>비고</th></tr><tr class=""><td>작년만큼만 번다면?<small>2025년 확정 실적</small></td><td>적자</td><td>N/A</td><td class="l">3년째 적자</td></tr><tr class=""><td>작년보다 3년 평균만큼 성장한다면?<small>전년도 × 3년 평균 성장률</small></td><td>–</td><td>N/A</td><td class="l">적자라 계산 불가</td></tr><tr class=""><td>3분기만큼 계속 번다면?<small>3분기 × 4</small></td><td>적자</td><td>N/A</td><td class="l"></td></tr><tr class=""><td>1~3분기 평균만큼 번다면?<small>1~3분기 누적 × 4/3</small></td><td>적자</td><td>N/A</td><td class="l"></td></tr><tr class=""><td>최근 1년만큼 번다면?<small>최근 4분기 합산</small></td><td>적자</td><td>N/A</td><td class="l"></td></tr><tr class=""><td>가장 좋았던 분기만큼 계속 번다면?<small>25년 4분기 × 4</small></td><td>42</td><td>215.8</td><td class="l">작년 4분기 13억원</td></tr><tr class="box"><td>이익률 5%로 흑자가 난다면?<small>매출 2,000억 가정</small></td><td>80</td><td>112.2</td><td class="l"><mark class="hk">DLS 합산 매출 규모 기준</mark></td></tr><tr class=""><td>이익률이 10%가 된다면?<small>매출 2,000억 가정</small></td><td>160</td><td>56.1</td><td class="l">소프트웨어 비중이 커질 때</td></tr><tr class=""><td>매출 3,000억에 이익률 10%라면?<small>2028년 이후 가정</small></td><td>240</td><td>37.4</td><td class="l"><mark class="hk">이만큼 커져도 37배</mark></td></tr></table></div><p class="tc">증권사 이익 추정이 없습니다. 매출 2,000억원은 DLS를 연초부터 합친 1~3분기 매출 1,400억원을 1년으로 늘린 값이고, 이익률은 제가 잡은 가정입니다.</p></div>
+<div class="tw"><p class="tt"><b>PER 몇 배를 쳐주면 시총은 얼마인가</b><span>단위 억원, 현재 시총 8,979억원</span></p><div class="sc"><table class="sl c"><tr><th rowspan="2">시나리오</th><th rowspan="2">수정 순이익 <span class="nb">(OP*0.8)</span></th><th colspan="2">이 PER을 받을 때의 시총</th><th rowspan="2">지금 시총의 PER</th></tr><tr><th>20배<small>미국 자동화 중앙값 근처</small></th><th>30배<small>성장 프리미엄</small></th></tr><tr class=""><th>가장 좋았던 분기만큼 계속 번다면?<small>25년 4분기 × 4</small></th><td>42</td><td>832<small class="pd">−91%</small></td><td>1,248<small class="pd">−86%</small></td><td class="nw">215.8배</td></tr><tr class="box"><th>이익률 5%로 흑자가 난다면?<small>매출 2,000억 가정</small></th><td>80</td><td>1,600<small class="pd">−82%</small></td><td>2,400<small class="pd">−73%</small></td><td class="nw">112.2배</td></tr><tr class=""><th>이익률이 10%가 된다면?<small>매출 2,000억 가정</small></th><td>160</td><td>3,200<small class="pd">−64%</small></td><td>4,800<small class="pd">−47%</small></td><td class="nw">56.1배</td></tr><tr class=""><th>매출 3,000억에 이익률 10%라면?<small>2028년 이후 가정</small></th><td>240</td><td>4,800<small class="pd">−47%</small></td><td>7,200<small class="pd">−20%</small></td><td class="nw">37.4배</td></tr></table></div><p class="tc"><mark class="hk">이익이 300억원까지 커져도 지금 시총에 못 미칩니다.</mark> 30배로 지금 시총을 설명하려면 영업이익 374억원이 필요합니다. 최고 기록은 분기 13억원입니다.</p></div>
+<div class="sg" style="grid-template-columns:1fr"><div class="tw"><p class="tt"><b>시나리오별 시총</b><span>단위 억원</span></p><table class="sl d"><tr><th>시나리오</th><th>이익 가정</th><th>PER</th><th>시총</th><th>지금보다</th></tr><tr class=""><th>Bears<small>비관</small></th><td>가장 좋았던 분기만큼 계속?<small>수정 순이익 42억</small></td><td>20배</td><td>832</td><td>−91%</td></tr><tr class=""><th>Average<small>평균</small></th><td>위 표 8칸 평균이라면?<small>20배·30배 시총</small></td><td>–</td><td>3,260</td><td>−64%</td></tr><tr class=""><th>Bulls<small>낙관</small></th><td>이익률이 10%가 된다면?<small>수정 순이익 160억</small></td><td>30배</td><td>4,800</td><td>−47%</td></tr><tr class="conv"><th>Conviction?<small>확신</small></th><td>매출 3,000억에 이익률 10%?<small>수정 순이익 240억</small></td><td>23.5배</td><td>5,640</td><td>−37%</td></tr></table></div></div>
 </div>
-
+<div class="slide" id="slide2"><div class="stop"><b class="st">밸류에이션</b><span>(클로봇) &nbsp; 3개년 추정과 목표 시총</span><i>2026년 12월 31일</i></div>
+<div class="tw"><p class="tt"><b>2028년까지 이렇게 벌면 시총은 얼마인가</b><span>노란 칸은 실적, (E)는 추정</span></p><div class="sc"><table class="sl e"><tr><th></th><th class="q or">1Q26</th><th class="q or">2Q26</th><th class="q or">3Q26</th><th class="q">4Q26(E)</th><th class="red">2026년(E)</th><th class="red">2027년(E)</th><th class="red">2028년(E)</th></tr>
+<tr><th>매출 (억)</th><td class="q or">81</td><td class="q or">89</td><td class="q or">217</td><td class="q">500</td><td class="">887</td><td class="">2,000</td><td class="">2,500</td></tr><tr><th>영업이익 (억)</th><td class="q or">−25</td><td class="q or">−28</td><td class="q or">−21</td><td class="q">5</td><td class="neg">−69</td><td class="">20</td><td class="">175</td></tr>
+<tr><th>OPM (%)</th><td class="q or">−30.9%</td><td class="q or">−31.5%</td><td class="q or">−9.7%</td><td class="q">1.0%</td><td class="neg">−7.8%</td><td class="">1.0%</td><td class="">7.0%</td></tr><tr><th>수정 순이익 <span class="nb">(OP*0.8)</span></th><td class="q or">적자</td><td class="q or">적자</td><td class="q or">적자</td><td class="q">4</td><td class="">적자</td><td class="">16</td><td class="">140</td></tr>
+<tr class="blk top"><th>지금 시총의 PER<small>FWD P/E</small></th><td class="q why" colspan="4">현재 시총 ÷ 수정 순이익</td><td class="">적자</td><td class="">561.2배</td><td class="">64.1배</td></tr><tr class="blk top"><th>PER 20배면 시총<small>미국 자동화 중앙값 근처</small></th><td class="q why" colspan="4">수정 순이익 × 20</td><td class="">적자</td><td class="">320</td><td class="">2,800</td></tr>
+<tr class="blk"><th>그때 주가</th><td class="q why" colspan="4">시총 ÷ 주식 수 3,118만 주</td><td class="gr">적자</td><td class="gr">1,000원</td><td class="gr">9,000원</td></tr>
+<tr class="blk"><th>지금보다</th><td class="q why" colspan="4">현재 시총 8,979억원 대비</td><td class="">적자</td><td class="">−96%</td><td class="">−69%</td></tr><tr class="blk top"><th>PER 30배면 시총<small>성장 프리미엄</small></th><td class="q why" colspan="4">수정 순이익 × 30</td><td class="">적자</td><td class="">480</td><td class="">4,200</td></tr>
+<tr class="blk"><th>그때 주가</th><td class="q why" colspan="4">시총 ÷ 주식 수 3,118만 주</td><td class="gr">적자</td><td class="gr">1,500원</td><td class="gr">13,500원</td></tr>
+<tr class="blk"><th>지금보다</th><td class="q why" colspan="4">현재 시총 8,979억원 대비</td><td class="">적자</td><td class="">−95%</td><td class="">−53%</td></tr></table></div></div>
+<ul class="sb"><li><mark class="hk">2028년 영업이익 175억원에 30배를 줘도 −53%</mark>입니다. 로봇 시장이 예상보다 훨씬 빨리 커져야 설명되는 가격입니다.</li><li><b>가정:</b> 모두 제가 잡은 값입니다. 2027년은 회사 목표인 손익분기를 살짝 넘는 이익률 1%, 2028년은 이익률 7%로 봤습니다.</li><li><b>배수:</b> 상장 뒤 줄곧 적자라 과거 PER이 없습니다. 20배와 30배는 제가 고른 기준입니다.</li><li><b>Conviction의 23.5배</b>는 미국 로봇·자동화 4곳 선행 PER의 중앙값입니다.</li></ul>
+<div class="dash"><div class="sc"><table class="sl f"><tr><th>연간</th><th>2023</th><th>2024</th><th>2025</th><th>2026(E)</th></tr><tr><th>매출액</th><td>242</td><td>334<s>+38%</s></td><td>414<s>+24%</s></td><td>887<s>+114%</s></td></tr><tr><th>영업이익</th><td class="neg">−58</td><td class="neg">−75</td><td class="neg">−32</td><td class="neg">−69</td></tr><tr><th>영업이익률</th><td class="neg">−24.0</td><td class="neg">−22.5</td><td class="neg">−7.7</td><td class="neg">−7.8</td></tr></table></div><div class="cg"><span>2년 매출 CAGR(23→25) <b>30.8%</b></span><span>OP CAGR <b>N/A</b></span><span>올해 예상 OPM <b>적자</b></span></div></div>
+<div class="jd"><b class="jt">저평가 기준 판독</b><p class="jp">카드를 누르면 차트가 열립니다. <mark class="hk">가격은 고점에서 많이 내려왔지만 실적은 아직입니다.</mark></p>
+<details class="jc"><summary><span class="bd m">보통 ·</span><span class="jx"><b>실적 우상향</b><span>최근 3년 영업이익 −58억 → −75억 → −32억 (작년에 적자가 줄었다가 올해 다시 확대)</span></span><span class="jg"></span></summary><div class="jb"><div class="tgs" data-v><button type="button" data-k="Y" aria-pressed="true">연간</button><button type="button" data-k="Q" aria-pressed="false">분기</button></div><p class="jp">단위 억원. (E)는 추정치입니다.</p><div class="cs end"><svg class="bandc vY" viewBox="0 0 900 370" role="img" aria-label="매출액 영업이익 영업이익률"><text x="60.0" y="14.0" text-anchor="start" font-size="12" font-weight="700">매출액</text><text x="60.0" y="132.0" text-anchor="start" font-size="12" font-weight="700">영업이익과 영업이익률</text><line x1="60.0" y1="110.0" x2="848.0" y2="110.0" stroke="var(--ink)" /><line x1="60.0" y1="330.0" x2="848.0" y2="330.0" stroke="var(--rule)" /><text x="52.0" y="334.0" text-anchor="end" font-size="11" >−100</text><line x1="60.0" y1="298.3" x2="848.0" y2="298.3" stroke="var(--rule)" /><text x="52.0" y="302.3" text-anchor="end" font-size="11" >−80</text><line x1="60.0" y1="266.7" x2="848.0" y2="266.7" stroke="var(--rule)" /><text x="52.0" y="270.7" text-anchor="end" font-size="11" >−60</text><line x1="60.0" y1="235.0" x2="848.0" y2="235.0" stroke="var(--rule)" /><text x="52.0" y="239.0" text-anchor="end" font-size="11" >−40</text><line x1="60.0" y1="203.3" x2="848.0" y2="203.3" stroke="var(--rule)" /><text x="52.0" y="207.3" text-anchor="end" font-size="11" >−20</text><line x1="60.0" y1="171.7" x2="848.0" y2="171.7" stroke="var(--ink)" /><text x="52.0" y="175.7" text-anchor="end" font-size="11" >0</text><line x1="60.0" y1="140.0" x2="848.0" y2="140.0" stroke="var(--rule)" /><text x="52.0" y="144.0" text-anchor="end" font-size="11" >20</text><rect x="125.0" y="89.5" width="67.0" height="20.5" fill="var(--blue)" opacity="1"/><text x="158.5" y="85.5" text-anchor="middle" font-size="12" >242</text><rect x="94.9" y="171.7" width="53.6" height="91.8" fill="var(--blue)" opacity="1"/><text x="121.7" y="277.5" text-anchor="middle" font-size="12" >−58</text><text x="158.5" y="362.0" text-anchor="middle" font-size="12" >2023</text><rect x="322.0" y="81.8" width="67.0" height="28.2" fill="var(--blue)" opacity="1"/><text x="355.5" y="77.8" text-anchor="middle" font-size="12" >334</text><rect x="291.9" y="171.7" width="53.6" height="118.8" fill="var(--blue)" opacity="1"/><text x="318.7" y="304.4" text-anchor="middle" font-size="12" >−75</text><text x="355.5" y="362.0" text-anchor="middle" font-size="12" >2024</text><rect x="519.0" y="75.0" width="67.0" height="35.0" fill="var(--blue)" opacity="1"/><text x="552.5" y="71.0" text-anchor="middle" font-size="12" >414</text><rect x="488.9" y="171.7" width="53.6" height="50.7" fill="var(--blue)" opacity="1"/><text x="515.7" y="236.3" text-anchor="middle" font-size="12" >−32</text><text x="552.5" y="362.0" text-anchor="middle" font-size="12" >2025</text><rect x="716.0" y="35.0" width="67.0" height="75.0" fill="var(--blue)" opacity=".42"/><text x="749.5" y="31.0" text-anchor="middle" font-size="12" >887</text><rect x="685.9" y="171.7" width="53.6" height="109.3" fill="var(--blue)" opacity=".42"/><text x="712.7" y="294.9" text-anchor="middle" font-size="12" >−69</text><text x="749.5" y="362.0" text-anchor="middle" font-size="12" >2026(E)</text><polyline fill="none" stroke="var(--ink)" stroke-width="2.6" points="188.6,314.2 385.6,305.2 582.6,217.6 779.6,217.9"/><circle cx="188.6" cy="314.2" r="4.5" fill="var(--ink)"/><text x="196.6" y="333.2" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−24.0%</text><circle cx="385.6" cy="305.2" r="4.5" fill="var(--ink)"/><text x="393.6" y="324.2" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−22.5%</text><circle cx="582.6" cy="217.6" r="4.5" fill="var(--ink)"/><text x="590.6" y="236.6" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−7.7%</text><circle cx="779.6" cy="217.9" r="4.5" fill="var(--ink)"/><text x="787.6" y="236.9" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−7.8%</text></svg><svg class="bandc vQ" viewBox="0 0 900 370" role="img" aria-label="매출액 영업이익 영업이익률"><text x="60.0" y="14.0" text-anchor="start" font-size="12" font-weight="700">매출액</text><text x="60.0" y="132.0" text-anchor="start" font-size="12" font-weight="700">영업이익과 영업이익률</text><line x1="60.0" y1="110.0" x2="848.0" y2="110.0" stroke="var(--ink)" /><line x1="60.0" y1="330.0" x2="848.0" y2="330.0" stroke="var(--rule)" /><text x="52.0" y="334.0" text-anchor="end" font-size="11" >−40</text><line x1="60.0" y1="298.3" x2="848.0" y2="298.3" stroke="var(--rule)" /><text x="52.0" y="302.3" text-anchor="end" font-size="11" >−30</text><line x1="60.0" y1="266.7" x2="848.0" y2="266.7" stroke="var(--rule)" /><text x="52.0" y="270.7" text-anchor="end" font-size="11" >−20</text><line x1="60.0" y1="235.0" x2="848.0" y2="235.0" stroke="var(--rule)" /><text x="52.0" y="239.0" text-anchor="end" font-size="11" >−10</text><line x1="60.0" y1="203.3" x2="848.0" y2="203.3" stroke="var(--ink)" /><text x="52.0" y="207.3" text-anchor="end" font-size="11" >0</text><line x1="60.0" y1="171.7" x2="848.0" y2="171.7" stroke="var(--rule)" /><text x="52.0" y="175.7" text-anchor="end" font-size="11" >10</text><line x1="60.0" y1="140.0" x2="848.0" y2="140.0" stroke="var(--rule)" /><text x="52.0" y="144.0" text-anchor="end" font-size="11" >20</text><rect x="103.3" y="94.0" width="44.7" height="16.0" fill="var(--blue)" opacity="1"/><text x="125.7" y="90.0" text-anchor="middle" font-size="12" >107</text><rect x="83.2" y="178.0" width="35.7" height="25.3" fill="var(--pink)" opacity="1"/><text x="101.1" y="173.0" text-anchor="middle" font-size="12" >8</text><text x="125.7" y="362.0" text-anchor="middle" font-size="12" >2025.09</text><rect x="234.7" y="83.2" width="44.7" height="26.8" fill="var(--blue)" opacity="1"/><text x="257.0" y="79.2" text-anchor="middle" font-size="12" >179</text><rect x="214.6" y="162.2" width="35.7" height="41.2" fill="var(--pink)" opacity="1"/><text x="232.4" y="157.2" text-anchor="middle" font-size="12" >13</text><text x="257.0" y="362.0" text-anchor="middle" font-size="12" >2025.12</text><rect x="366.0" y="97.8" width="44.7" height="12.2" fill="var(--blue)" opacity="1"/><text x="388.3" y="93.8" text-anchor="middle" font-size="12" >81</text><rect x="345.9" y="203.3" width="35.7" height="79.2" fill="var(--blue)" opacity="1"/><text x="363.8" y="296.5" text-anchor="middle" font-size="12" >−25</text><text x="388.3" y="362.0" text-anchor="middle" font-size="12" >2026.03</text><rect x="497.3" y="96.7" width="44.7" height="13.3" fill="var(--blue)" opacity="1"/><text x="519.7" y="92.7" text-anchor="middle" font-size="12" >89</text><rect x="477.2" y="203.3" width="35.7" height="88.7" fill="var(--blue)" opacity="1"/><text x="495.1" y="306.0" text-anchor="middle" font-size="12" >−28</text><text x="519.7" y="362.0" text-anchor="middle" font-size="12" >2026.06</text><rect x="628.7" y="77.4" width="44.7" height="32.6" fill="var(--blue)" opacity="1"/><text x="651.0" y="73.4" text-anchor="middle" font-size="12" >217</text><rect x="608.6" y="203.3" width="35.7" height="66.5" fill="var(--blue)" opacity="1"/><text x="626.4" y="283.8" text-anchor="middle" font-size="12" >−21</text><text x="651.0" y="362.0" text-anchor="middle" font-size="12" >2026.09</text><rect x="760.0" y="35.0" width="44.7" height="75.0" fill="var(--blue)" opacity=".42"/><text x="782.3" y="31.0" text-anchor="middle" font-size="12" >500</text><rect x="739.9" y="187.5" width="35.7" height="15.8" fill="var(--pink)" opacity=".42"/><text x="757.8" y="182.5" text-anchor="middle" font-size="12" >5</text><text x="782.3" y="362.0" text-anchor="middle" font-size="12" >2026.12(E)</text><polyline fill="none" stroke="var(--ink)" stroke-width="2.6" points="145.8,176.2 277.1,177.0 408.4,315.2 539.8,317.3 671.1,238.4 802.4,199.7"/><circle cx="145.8" cy="176.2" r="4.5" fill="var(--ink)"/><text x="153.8" y="167.2" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">7.5%</text><circle cx="277.1" cy="177.0" r="4.5" fill="var(--ink)"/><text x="285.1" y="168.0" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">7.3%</text><circle cx="408.4" cy="315.2" r="4.5" fill="var(--ink)"/><text x="416.4" y="334.2" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−30.9%</text><circle cx="539.8" cy="317.3" r="4.5" fill="var(--ink)"/><text x="547.8" y="336.3" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−31.5%</text><circle cx="671.1" cy="238.4" r="4.5" fill="var(--ink)"/><text x="679.1" y="257.4" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">−9.7%</text><circle cx="802.4" cy="199.7" r="4.5" fill="var(--ink)"/><text x="810.4" y="190.7" text-anchor="start" font-size="12" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">1.0%</text></svg></div><div class="lg"><span><i style="background:var(--ink)"></i>영업이익률</span><span><i style="background:var(--pink)"></i>영업이익</span><span><i style="background:var(--blue)"></i>매출액·영업적자</span></div></div></details>
+<details class="jc"><summary><span class="bd y">충족 ✓</span><span class="jx"><b>PBR 밴드 하단</b><span>현재 PBR 5.19배 · 상장 이후 27개월 3.18~30.73배 중 하단 7% 위치</span></span><span class="jg"></span></summary><div class="jb"><div class="chips"><span>현재 PBR 5.19배</span><span>밴드 내 위치 7%</span></div><p class="jp">상장 이후 27개월. 노란 영역은 하단 기준(하위 20%, 8.69배 이하)입니다. BPS는 직전 연말 값을 이듬해에 적용했고, 2026년 10월부터는 유상증자가 반영된 3분기 말 5,548원입니다. 배수 차이가 커서 가격축은 로그 눈금입니다.</p><div class="cs end"><svg class="bandc" viewBox="0 0 900 335" role="img" aria-label="PBR 밴드"><line x1="70.0" y1="265.4" x2="840.0" y2="265.4" stroke="var(--rule)" /><text x="64.0" y="269.4" text-anchor="end" font-size="11" >10,000</text><line x1="70.0" y1="205.5" x2="840.0" y2="205.5" stroke="var(--rule)" /><text x="64.0" y="209.5" text-anchor="end" font-size="11" >20,000</text><line x1="70.0" y1="126.3" x2="840.0" y2="126.3" stroke="var(--rule)" /><text x="64.0" y="130.3" text-anchor="end" font-size="11" >50,000</text><line x1="70.0" y1="66.3" x2="840.0" y2="66.3" stroke="var(--rule)" /><text x="64.0" y="70.3" text-anchor="end" font-size="11" >100,000</text><polygon points="70.0,205.1 98.5,205.1 98.5,205.1 127.0,205.1 127.0,205.1 155.6,205.1 155.6,205.1 184.1,205.1 184.1,205.1 212.6,205.1 212.6,205.1 241.1,205.1 241.1,205.1 269.6,205.1 269.6,205.1 298.1,205.1 298.1,205.1 326.7,205.1 326.7,205.1 355.2,205.1 355.2,205.1 383.7,205.1 383.7,205.1 412.2,205.1 412.2,205.1 440.7,205.1 440.7,205.1 469.3,205.1 469.3,205.1 497.8,205.1 497.8,206.0 526.3,206.0 526.3,206.0 554.8,206.0 554.8,206.0 583.3,206.0 583.3,206.0 611.9,206.0 611.9,206.0 640.4,206.0 640.4,206.0 668.9,206.0 668.9,206.0 697.4,206.0 697.4,206.0 725.9,206.0 725.9,206.0 754.4,206.0 754.4,129.4 783.0,129.4 783.0,129.4 811.5,129.4 811.5,129.4 840.0,129.4 840.0,216.2 811.5,216.2 811.5,216.2 783.0,216.2 783.0,216.2 754.4,216.2 754.4,292.8 725.9,292.8 725.9,292.8 697.4,292.8 697.4,292.8 668.9,292.8 668.9,292.8 640.4,292.8 640.4,292.8 611.9,292.8 611.9,292.8 583.3,292.8 583.3,292.8 554.8,292.8 554.8,292.8 526.3,292.8 526.3,292.8 497.8,292.8 497.8,291.9 469.3,291.9 469.3,291.9 440.7,291.9 440.7,291.9 412.2,291.9 412.2,291.9 383.7,291.9 383.7,291.9 355.2,291.9 355.2,291.9 326.7,291.9 326.7,291.9 298.1,291.9 298.1,291.9 269.6,291.9 269.6,291.9 241.1,291.9 241.1,291.9 212.6,291.9 212.6,291.9 184.1,291.9 184.1,291.9 155.6,291.9 155.6,291.9 127.0,291.9 127.0,291.9 98.5,291.9 98.5,291.9 70.0,291.9" fill="var(--yellow)" opacity=".45"/><polyline fill="none" stroke="color-mix(in srgb,var(--blue) 100%,var(--pink))" stroke-width="1.8" stroke-dasharray="7 5" points="70.0,291.9 98.5,291.9 98.5,291.9 127.0,291.9 127.0,291.9 155.6,291.9 155.6,291.9 184.1,291.9 184.1,291.9 212.6,291.9 212.6,291.9 241.1,291.9 241.1,291.9 269.6,291.9 269.6,291.9 298.1,291.9 298.1,291.9 326.7,291.9 326.7,291.9 355.2,291.9 355.2,291.9 383.7,291.9 383.7,291.9 412.2,291.9 412.2,291.9 440.7,291.9 440.7,291.9 469.3,291.9 469.3,291.9 497.8,291.9 497.8,292.8 526.3,292.8 526.3,292.8 554.8,292.8 554.8,292.8 583.3,292.8 583.3,292.8 611.9,292.8 611.9,292.8 640.4,292.8 640.4,292.8 668.9,292.8 668.9,292.8 697.4,292.8 697.4,292.8 725.9,292.8 725.9,292.8 754.4,292.8 754.4,216.2 783.0,216.2 783.0,216.2 811.5,216.2 811.5,216.2 840.0,216.2"/><text x="846.0" y="220.2" text-anchor="start" font-size="11" style="fill:color-mix(in srgb,var(--blue) 100%,var(--pink))" font-weight="700">3.2x</text><polyline fill="none" stroke="color-mix(in srgb,var(--blue) 75%,var(--pink))" stroke-width="1.8" stroke-dasharray="7 5" points="70.0,192.4 98.5,192.4 98.5,192.4 127.0,192.4 127.0,192.4 155.6,192.4 155.6,192.4 184.1,192.4 184.1,192.4 212.6,192.4 212.6,192.4 241.1,192.4 241.1,192.4 269.6,192.4 269.6,192.4 298.1,192.4 298.1,192.4 326.7,192.4 326.7,192.4 355.2,192.4 355.2,192.4 383.7,192.4 383.7,192.4 412.2,192.4 412.2,192.4 440.7,192.4 440.7,192.4 469.3,192.4 469.3,192.4 497.8,192.4 497.8,193.3 526.3,193.3 526.3,193.3 554.8,193.3 554.8,193.3 583.3,193.3 583.3,193.3 611.9,193.3 611.9,193.3 640.4,193.3 640.4,193.3 668.9,193.3 668.9,193.3 697.4,193.3 697.4,193.3 725.9,193.3 725.9,193.3 754.4,193.3 754.4,116.7 783.0,116.7 783.0,116.7 811.5,116.7 811.5,116.7 840.0,116.7"/><text x="846.0" y="120.7" text-anchor="start" font-size="11" style="fill:color-mix(in srgb,var(--blue) 75%,var(--pink))" font-weight="700">10.1x</text><polyline fill="none" stroke="color-mix(in srgb,var(--blue) 50%,var(--pink))" stroke-width="1.8" stroke-dasharray="7 5" points="70.0,147.3 98.5,147.3 98.5,147.3 127.0,147.3 127.0,147.3 155.6,147.3 155.6,147.3 184.1,147.3 184.1,147.3 212.6,147.3 212.6,147.3 241.1,147.3 241.1,147.3 269.6,147.3 269.6,147.3 298.1,147.3 298.1,147.3 326.7,147.3 326.7,147.3 355.2,147.3 355.2,147.3 383.7,147.3 383.7,147.3 412.2,147.3 412.2,147.3 440.7,147.3 440.7,147.3 469.3,147.3 469.3,147.3 497.8,147.3 497.8,148.2 526.3,148.2 526.3,148.2 554.8,148.2 554.8,148.2 583.3,148.2 583.3,148.2 611.9,148.2 611.9,148.2 640.4,148.2 640.4,148.2 668.9,148.2 668.9,148.2 697.4,148.2 697.4,148.2 725.9,148.2 725.9,148.2 754.4,148.2 754.4,71.6 783.0,71.6 783.0,71.6 811.5,71.6 811.5,71.6 840.0,71.6"/><text x="846.0" y="75.6" text-anchor="start" font-size="11" style="fill:color-mix(in srgb,var(--blue) 50%,var(--pink))" font-weight="700">17.0x</text><polyline fill="none" stroke="color-mix(in srgb,var(--blue) 25%,var(--pink))" stroke-width="1.8" stroke-dasharray="7 5" points="70.0,117.9 98.5,117.9 98.5,117.9 127.0,117.9 127.0,117.9 155.6,117.9 155.6,117.9 184.1,117.9 184.1,117.9 212.6,117.9 212.6,117.9 241.1,117.9 241.1,117.9 269.6,117.9 269.6,117.9 298.1,117.9 298.1,117.9 326.7,117.9 326.7,117.9 355.2,117.9 355.2,117.9 383.7,117.9 383.7,117.9 412.2,117.9 412.2,117.9 440.7,117.9 440.7,117.9 469.3,117.9 469.3,117.9 497.8,117.9 497.8,118.8 526.3,118.8 526.3,118.8 554.8,118.8 554.8,118.8 583.3,118.8 583.3,118.8 611.9,118.8 611.9,118.8 640.4,118.8 640.4,118.8 668.9,118.8 668.9,118.8 697.4,118.8 697.4,118.8 725.9,118.8 725.9,118.8 754.4,118.8 754.4,42.2 783.0,42.2 783.0,42.2 811.5,42.2 811.5,42.2 840.0,42.2"/><text x="846.0" y="46.2" text-anchor="start" font-size="11" style="fill:color-mix(in srgb,var(--blue) 25%,var(--pink))" font-weight="700">23.8x</text><polyline fill="none" stroke="color-mix(in srgb,var(--blue) 0%,var(--pink))" stroke-width="1.8" stroke-dasharray="7 5" points="70.0,95.9 98.5,95.9 98.5,95.9 127.0,95.9 127.0,95.9 155.6,95.9 155.6,95.9 184.1,95.9 184.1,95.9 212.6,95.9 212.6,95.9 241.1,95.9 241.1,95.9 269.6,95.9 269.6,95.9 298.1,95.9 298.1,95.9 326.7,95.9 326.7,95.9 355.2,95.9 355.2,95.9 383.7,95.9 383.7,95.9 412.2,95.9 412.2,95.9 440.7,95.9 440.7,95.9 469.3,95.9 469.3,95.9 497.8,95.9 497.8,96.8 526.3,96.8 526.3,96.8 554.8,96.8 554.8,96.8 583.3,96.8 583.3,96.8 611.9,96.8 611.9,96.8 640.4,96.8 640.4,96.8 668.9,96.8 668.9,96.8 697.4,96.8 697.4,96.8 725.9,96.8 725.9,96.8 754.4,96.8 754.4,20.2 783.0,20.2 783.0,20.2 811.5,20.2 811.5,20.2 840.0,20.2"/><text x="846.0" y="24.2" text-anchor="start" font-size="11" style="fill:color-mix(in srgb,var(--blue) 0%,var(--pink))" font-weight="700">30.7x</text><polyline fill="none" stroke="var(--ink)" stroke-width="3" points="84.3,280.2 112.8,291.9 141.3,280.1 169.8,258.8 198.3,235.5 226.9,212.1 255.4,219.8 283.9,222.8 312.4,207.8 340.9,215.3 369.4,214.0 398.0,178.9 426.5,148.9 455.0,149.2 483.5,111.0 512.0,96.9 540.6,96.8 569.1,133.8 597.6,131.0 626.1,142.0 654.6,171.3 683.1,192.6 711.7,185.1 740.2,196.2 768.7,214.7 797.2,185.3 825.7,173.9"/><circle cx="825.7" cy="173.9" r="6" fill="var(--pink)"/><text x="84.3" y="320.0" text-anchor="middle" font-size="11" >24.10</text><text x="169.8" y="320.0" text-anchor="middle" font-size="11" >25.01</text><text x="512.0" y="320.0" text-anchor="middle" font-size="11" >26.01</text><text x="840.0" y="320.0" text-anchor="middle" font-size="11" >26.12</text></svg></div><div class="lg"><span><i style="background:var(--ink)"></i>주가(종가)</span><span><i style="background:var(--pink)"></i>현재</span><span><i style="background:color-mix(in srgb,var(--yellow) 45%,transparent)"></i>하단 기준</span></div></div></details>
+<details class="jc"><summary><span class="bd y">충족 ✓</span><span class="jx"><b>월봉 하단 부근</b><span>상장 이후 27개월 고가 77,953원 · 저가 5,361원 사이 하단 32% 위치</span></span><span class="jg"></span></summary><div class="jb"><div class="tgs" data-m><button type="button" data-k="12" aria-pressed="true" style="--c:#e8a400">12월선</button><button type="button" data-k="24" aria-pressed="true" style="--c:#12a38a">24월선</button></div><p class="jp"><b>2026.12</b> 시 24,800 · 고 29,800 · 저 22,650 · 종 28,800. 굵은 점선은 상장 이후 27개월 고가~저가의 하단 35% 기준선입니다.</p><div class="cs end"><svg class="bandc" viewBox="0 0 900 405" role="img" aria-label="월봉 캔들"><line x1="10.0" y1="300.0" x2="820.0" y2="300.0" stroke="var(--rule)" /><text x="826.0" y="304.0" text-anchor="start" font-size="11" >0</text><line x1="10.0" y1="231.3" x2="820.0" y2="231.3" stroke="var(--rule)" /><text x="826.0" y="235.3" text-anchor="start" font-size="11" >20,000</text><line x1="10.0" y1="162.5" x2="820.0" y2="162.5" stroke="var(--rule)" /><text x="826.0" y="166.5" text-anchor="start" font-size="11" >40,000</text><line x1="10.0" y1="93.8" x2="820.0" y2="93.8" stroke="var(--rule)" /><text x="826.0" y="97.8" text-anchor="start" font-size="11" >60,000</text><line x1="10.0" y1="25.0" x2="820.0" y2="25.0" stroke="var(--rule)" /><text x="826.0" y="29.0" text-anchor="start" font-size="11" >80,000</text><g><title>2024.10 시 11,839 고 12,029 저 8,268 종 8,429</title><line x1="25.0" y1="258.7" x2="25.0" y2="271.6" stroke="var(--blue)" /><rect x="14.2" y="259.3" width="21.6" height="11.7" fill="var(--blue)"/><rect x="14.2" y="365.7" width="21.6" height="14.3" fill="var(--blue)" opacity=".55"/></g><g><title>2024.11 시 8,297 고 10,106 저 7,151 종 7,359</title><line x1="55.0" y1="265.3" x2="55.0" y2="275.4" stroke="var(--blue)" /><rect x="44.2" y="271.5" width="21.6" height="3.2" fill="var(--blue)"/><rect x="44.2" y="350.2" width="21.6" height="29.8" fill="var(--blue)" opacity=".55"/></g><g><title>2024.12 시 7,482 고 8,647 저 5,361 종 8,439</title><line x1="85.0" y1="270.3" x2="85.0" y2="281.6" stroke="var(--pink)" /><rect x="74.2" y="271.0" width="21.6" height="3.3" fill="var(--pink)"/><rect x="74.2" y="351.3" width="21.6" height="28.7" fill="var(--pink)" opacity=".55"/></g><g><title>2025.01 시 9,282 고 12,019 저 9,263 종 10,788</title><line x1="115.0" y1="258.7" x2="115.0" y2="268.2" stroke="var(--pink)" /><rect x="104.2" y="262.9" width="21.6" height="5.2" fill="var(--pink)"/><rect x="104.2" y="330.9" width="21.6" height="49.1" fill="var(--pink)" opacity=".55"/></g><text x="115.0" y="398.0" text-anchor="middle" font-size="11" >2025년</text><g><title>2025.02 시 10,788 고 21,122 저 10,466 종 14,122</title><line x1="145.0" y1="227.4" x2="145.0" y2="264.0" stroke="var(--pink)" /><rect x="134.2" y="251.5" width="21.6" height="11.5" fill="var(--pink)"/><rect x="134.2" y="320.0" width="21.6" height="60.0" fill="var(--pink)" opacity=".55"/></g><g><title>2025.03 시 13,914 고 22,969 저 13,828 종 18,527</title><line x1="175.0" y1="221.1" x2="175.0" y2="252.5" stroke="var(--pink)" /><rect x="164.2" y="236.3" width="21.6" height="15.9" fill="var(--pink)"/><rect x="164.2" y="336.1" width="21.6" height="43.9" fill="var(--pink)" opacity=".55"/></g><g><title>2025.04 시 19,701 고 19,985 저 15,391 종 16,935</title><line x1="205.0" y1="231.3" x2="205.0" y2="247.1" stroke="var(--blue)" /><rect x="194.2" y="232.3" width="21.6" height="9.5" fill="var(--blue)"/><rect x="194.2" y="372.7" width="21.6" height="7.3" fill="var(--blue)" opacity=".55"/></g><g><title>2025.05 시 16,878 고 20,364 저 16,291 종 16,367</title><line x1="235.0" y1="230.0" x2="235.0" y2="244.0" stroke="var(--blue)" /><rect x="224.2" y="242.0" width="21.6" height="1.8" fill="var(--blue)"/><rect x="224.2" y="374.2" width="21.6" height="5.8" fill="var(--blue)" opacity=".55"/></g><g><title>2025.06 시 16,405 고 22,401 저 15,893 종 19,464</title><line x1="265.0" y1="223.0" x2="265.0" y2="245.4" stroke="var(--pink)" /><rect x="254.2" y="233.1" width="21.6" height="10.5" fill="var(--pink)"/><rect x="254.2" y="372.0" width="21.6" height="8.0" fill="var(--pink)" opacity=".55"/></g><g><title>2025.07 시 20,033 고 20,080 저 17,627 종 17,854</title><line x1="295.0" y1="231.0" x2="295.0" y2="239.4" stroke="var(--blue)" /><rect x="284.2" y="231.1" width="21.6" height="7.5" fill="var(--blue)"/><rect x="284.2" y="376.6" width="21.6" height="3.4" fill="var(--blue)" opacity=".55"/></g><g><title>2025.08 시 17,693 고 19,322 저 15,098 종 18,129</title><line x1="325.0" y1="233.6" x2="325.0" y2="248.1" stroke="var(--pink)" /><rect x="314.2" y="237.7" width="21.6" height="1.5" fill="var(--pink)"/><rect x="314.2" y="374.2" width="21.6" height="5.8" fill="var(--pink)" opacity=".55"/></g><g><title>2025.09 시 18,470 고 32,204 저 17,892 종 27,184</title><line x1="355.0" y1="189.3" x2="355.0" y2="238.5" stroke="var(--pink)" /><rect x="344.2" y="206.6" width="21.6" height="30.0" fill="var(--pink)"/><rect x="344.2" y="331.3" width="21.6" height="48.7" fill="var(--pink)" opacity=".55"/></g><g><title>2025.10 시 27,184 고 44,423 저 25,858 종 38,455</title><line x1="385.0" y1="147.3" x2="385.0" y2="211.1" stroke="var(--pink)" /><rect x="374.2" y="167.8" width="21.6" height="38.7" fill="var(--pink)"/><rect x="374.2" y="352.3" width="21.6" height="27.7" fill="var(--pink)" opacity=".55"/></g><g><title>2025.11 시 38,976 고 46,933 저 32,299 종 38,361</title><line x1="415.0" y1="138.7" x2="415.0" y2="189.0" stroke="var(--blue)" /><rect x="404.2" y="166.0" width="21.6" height="2.1" fill="var(--blue)"/><rect x="404.2" y="366.8" width="21.6" height="13.2" fill="var(--blue)" opacity=".55"/></g><g><title>2025.12 시 39,450 고 68,481 저 38,503 종 59,672</title><line x1="445.0" y1="64.6" x2="445.0" y2="167.7" stroke="var(--pink)" /><rect x="434.2" y="94.9" width="21.6" height="69.5" fill="var(--pink)"/><rect x="434.2" y="341.2" width="21.6" height="38.8" fill="var(--pink)" opacity=".55"/></g><g><title>2026.01 시 59,578 고 77,953 저 53,232 종 70,186</title><line x1="475.0" y1="32.1" x2="475.0" y2="117.0" stroke="var(--pink)" /><rect x="464.2" y="58.8" width="21.6" height="36.5" fill="var(--pink)"/><rect x="464.2" y="369.1" width="21.6" height="10.9" fill="var(--pink)" opacity=".55"/></g><text x="475.0" y="398.0" text-anchor="middle" font-size="11" >2026년</text><g><title>2026.02 시 69,713 고 75,017 저 58,441 종 70,281</title><line x1="505.0" y1="42.2" x2="505.0" y2="99.1" stroke="var(--pink)" /><rect x="494.2" y="58.4" width="21.6" height="2.0" fill="var(--pink)"/><rect x="494.2" y="377.5" width="21.6" height="2.5" fill="var(--pink)" opacity=".55"/></g><g><title>2026.03 시 68,387 고 69,902 저 45,086 종 45,796</title><line x1="535.0" y1="59.7" x2="535.0" y2="145.0" stroke="var(--blue)" /><rect x="524.2" y="65.0" width="21.6" height="77.6" fill="var(--blue)"/><rect x="524.2" y="377.9" width="21.6" height="2.1" fill="var(--blue)" opacity=".55"/></g><g><title>2026.04 시 47,643 고 55,884 저 37,982 종 47,312</title><line x1="565.0" y1="107.9" x2="565.0" y2="169.5" stroke="var(--blue)" /><rect x="554.2" y="136.3" width="21.6" height="1.1" fill="var(--blue)"/><rect x="554.2" y="376.7" width="21.6" height="3.3" fill="var(--blue)" opacity=".55"/></g><g><title>2026.05 시 48,022 고 49,916 저 35,993 종 41,676</title><line x1="595.0" y1="128.4" x2="595.0" y2="176.3" stroke="var(--blue)" /><rect x="584.2" y="134.9" width="21.6" height="21.8" fill="var(--blue)"/><rect x="584.2" y="377.7" width="21.6" height="2.3" fill="var(--blue)" opacity=".55"/></g><g><title>2026.06 시 42,434 고 47,833 저 26,331 종 29,694</title><line x1="625.0" y1="135.6" x2="625.0" y2="209.5" stroke="var(--blue)" /><rect x="614.2" y="154.2" width="21.6" height="43.8" fill="var(--blue)"/><rect x="614.2" y="378.0" width="21.6" height="2.0" fill="var(--blue)" opacity=".55"/></g><g><title>2026.07 시 29,504 고 30,688 저 20,050 종 23,200</title><line x1="655.0" y1="194.5" x2="655.0" y2="231.1" stroke="var(--blue)" /><rect x="644.2" y="198.6" width="21.6" height="21.7" fill="var(--blue)"/><rect x="644.2" y="378.5" width="21.6" height="1.5" fill="var(--blue)" opacity=".55"/></g><g><title>2026.08 시 24,300 고 34,750 저 23,350 종 25,300</title><line x1="685.0" y1="180.6" x2="685.0" y2="219.7" stroke="var(--pink)" /><rect x="674.2" y="213.0" width="21.6" height="3.4" fill="var(--pink)"/><rect x="674.2" y="376.4" width="21.6" height="3.6" fill="var(--pink)" opacity=".55"/></g><g><title>2026.09 시 26,300 고 26,350 저 22,050 종 22,250</title><line x1="715.0" y1="209.4" x2="715.0" y2="224.2" stroke="var(--blue)" /><rect x="704.2" y="209.6" width="21.6" height="13.9" fill="var(--blue)"/><rect x="704.2" y="378.5" width="21.6" height="1.5" fill="var(--blue)" opacity=".55"/></g><g><title>2026.10 시 22,300 고 24,450 저 17,800 종 17,980</title><line x1="745.0" y1="216.0" x2="745.0" y2="238.8" stroke="var(--blue)" /><rect x="734.2" y="223.4" width="21.6" height="14.8" fill="var(--blue)"/><rect x="734.2" y="378.8" width="21.6" height="1.2" fill="var(--blue)" opacity=".55"/></g><g><title>2026.11 시 17,580 고 27,450 저 15,280 종 25,250</title><line x1="775.0" y1="205.7" x2="775.0" y2="247.5" stroke="var(--pink)" /><rect x="764.2" y="213.2" width="21.6" height="26.4" fill="var(--pink)"/><rect x="764.2" y="377.6" width="21.6" height="2.4" fill="var(--pink)" opacity=".55"/></g><g><title>2026.12 시 24,800 고 29,800 저 22,650 종 28,800</title><line x1="805.0" y1="197.6" x2="805.0" y2="222.2" stroke="var(--pink)" /><rect x="794.2" y="201.0" width="21.6" height="13.7" fill="var(--pink)"/><rect x="794.2" y="375.8" width="21.6" height="4.2" fill="var(--pink)" opacity=".55"/></g><polyline class="ma12" fill="none" stroke="#e8a400" stroke-width="2.4" points="355.0,247.4 385.0,238.8 415.0,229.9 445.0,215.3 475.0,198.2 505.0,182.2 535.0,174.4 565.0,165.7 595.0,158.4 625.0,155.5 655.0,153.9 685.0,151.9 715.0,153.3 745.0,159.2 775.0,162.9 805.0,171.8"/><polyline class="ma24" fill="none" stroke="#12a38a" stroke-width="2.4" points="715.0,200.4 745.0,199.0 775.0,196.4 805.0,193.5"/><line x1="10.0" y1="281.6" x2="820.0" y2="281.6" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="10.0" y1="32.1" x2="820.0" y2="32.1" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="10.0" y1="194.2" x2="820.0" y2="194.2" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="16.0" y="187.2" text-anchor="start" font-size="13" style="fill:var(--ink)" font-weight="700" stroke="var(--paper)" stroke-width="3" paint-order="stroke">하단 35% 기준 30,768원</text></svg></div></div></details>
+<p class="jp"><b>PEG(CAGR) N/A.</b> 영업적자라 계산되지 않습니다.</p>
+<p class="jp">판정 기준: PBR은 하위 20%, 월봉은 하위 35%까지 충족, 75%까지 보통, 그 위는 미충족. 실적은 2년 연속 증가면 충족, 한 해만 증가면 보통. 상장 5년이 안 돼 상장 이후 기준입니다.</p></div></div>
+<p class="note2" style="margin:0 0 22px">실적은 네이버 증권(12/31 조회)과 미래에셋증권 12/10 리포트입니다. 이익 추정은 모두 제 가정입니다.</p>
+<div class="card" style="margin-bottom:22px"><h3>미장 peer PER 비교</h3><table class="btab"><tr><th>종목</th><th>후행</th><th>선행 ↓</th></tr><tr class=me><td>클로봇</td><td class="mono">적자</td><td class="mono">112.2배*</td></tr><tr><td>Symbotic</td><td class="mono">153.0배</td><td class="mono">39.3배</td></tr><tr><td>Rockwell</td><td class="mono">31.7배</td><td class="mono">26.5배</td></tr><tr><td>Teradyne</td><td class="mono">24.9배</td><td class="mono">20.5배</td></tr><tr><td>Zebra</td><td class="mono">26.5배</td><td class="mono">15.0배</td></tr></table><p class="note">선행 PER 높은 순. <mark class="hk">미장 중앙값 23.5배, 클로봇은 흑자를 가정해도 112배</mark>입니다. *매출 2,000억원에 이익률 5%일 때의 값입니다. 미국 이익 추정은 stockanalysis.com의 10~12월 자료이고, 주가만 12/30 종가로 맞췄습니다. 주로 비GAAP 추정이라 참고용입니다.</p></div>
+<div class="card" style="margin-bottom:22px"><h3>국내 로봇주 비교</h3><table class="btab"><tr><th>종목</th><th>시총</th><th>최근 1년 PER ↓</th><th>PBR</th><th>12/30</th></tr><tr><td>현대무벡스</td><td class="mono">21,574억</td><td class="mono">261.8</td><td class="mono">13.29</td><td class="mono"><span class="pu">+0.94%</span></td></tr><tr><td>레인보우로보틱스</td><td class="mono">108,445억</td><td class="mono">적자</td><td class="mono">82.88</td><td class="mono"><span class="pu">+3.71%</span></td></tr><tr><td>로보티즈</td><td class="mono">42,399억</td><td class="mono">적자</td><td class="mono">12.08</td><td class="mono"><span class="pu">+0.35%</span></td></tr><tr><td>두산로보틱스</td><td class="mono">39,411억</td><td class="mono">적자</td><td class="mono">12.93</td><td class="mono"><span class="pu">+2.01%</span></td></tr><tr><td>유진로봇</td><td class="mono">3,235억</td><td class="mono">적자</td><td class="mono">8.75</td><td class="mono"><span class="pu">+3.30%</span></td></tr><tr><td>뉴로메카</td><td class="mono">4,904억</td><td class="mono">적자</td><td class="mono">4.72</td><td class="mono"><span class="pu">+2.95%</span></td></tr><tr><td>로보스타</td><td class="mono">6,913억</td><td class="mono">적자</td><td class="mono">7.91</td><td class="mono"><span class="pu">+2.75%</span></td></tr><tr><td>씨메스로보틱스</td><td class="mono">3,247억</td><td class="mono">적자</td><td class="mono">6.57</td><td class="mono"><span class="pd">−2.66%</span></td></tr><tr><td>에스비비테크</td><td class="mono">3,505억</td><td class="mono">적자</td><td class="mono">19.02</td><td class="mono"><span class="pu">+4.16%</span></td></tr><tr class=me><td>클로봇</td><td class="mono">8,979억</td><td class="mono">적자</td><td class="mono">5.19</td><td class="mono"><span class="pu">+0.35%</span></td></tr></table><p class="note">PER 높은 순, 최근 4분기 실제 순이익 기준(네이버). <mark class="hk">현대무벡스 말고는 모두 적자</mark>입니다. PBR 5.2배는 로봇주 중 낮은 편입니다.</p></div>
+<div class="grid2"><div class="card " style=""><h3>비즈니스 모델</h3><ul><li><b>파는 것:</b> 자율주행 소프트웨어(카멜레온), 로봇 통합관제(크롬스), 물류 자동화 구축(DLS), 스팟 유통</li><li><b>돈 버는 방식:</b> <mark class="hk">지금은 구축 사업이 대부분</mark>, 구독과 유지보수는 키우는 중</li><li><b>자회사:</b> 로봇 하드웨어 로아스, 3분기 매출 77억원</li><li><b>고객:</b> 물류센터와 제조 현장이 중심</li></ul></div><div class="card " style=""><h3>경쟁구도</h3><ul><li><b>국내:</b> <mark class="hk">삼성SDS가 같은 관제 시장에 들어오고 있습니다</mark></li><li><b>해외:</b> Symbotic 등 물류 자동화 기업</li><li><b>차별점:</b> 로봇 제조사와 무관하게 연결하는 소프트웨어</li><li><b>위협:</b> 대기업의 자체 플랫폼, 구축 사업의 낮은 이익률</li></ul></div></div>
+<div class="risk" style="margin-top:22px"><div class="card " style=""><h3>부담 요인</h3><ul><li><mark class="hk">삼성SDS 재료가 호재가 아니라 경쟁 소식일 수 있습니다</mark>.</li><li>시초가가 크게 뜬 날 24번 중 20번은 음봉으로 끝났습니다.</li><li>유상증자 신주가 20,600원에 나와 차익 매물이 나올 수 있습니다.</li></ul></div><div class="card b" style=""><h3>가격 시나리오</h3><ul><li><mark class="hk">30,000원을 넘어 마감하면</mark> 200일선 30,790원과 함께 추세가 바뀌는 자리입니다.</li><li><mark class="hk">26,400원(12월 박스 상단)이 1차 지지</mark>입니다. 깨지면 20일선 25,365원까지 봅니다.</li></ul></div></div>
+</details>
+<footer class="disc"><p>데이터: 키움 OpenAPI(일봉 ka10081, 수급 ka10060, 투자자별 순위 ka10058), 네이버·다음 증권(정규장 종가, 실적, 공시), 2026-12-31 조회, 12/30 장 마감 기준. 당일 투자자별 수치는 잠정치입니다.</p>
+<p>웹 출처: <a href="https://m.stock.naver.com/domestic/stock/466100/research">미래에셋증권 등 리포트(네이버)</a>, <a href="https://www.job-post.co.kr/news/articleView.html?idxno=248387">잡포스트(12/29)</a>, <a href="https://www.fnnews.com/news/202612301810572683">파이낸셜뉴스(CES)</a>, <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=519304">핀포인트뉴스(CES)</a>, <a href="https://m.stock.naver.com/domestic/stock/466100/finance/quarter">네이버 증권(실적·공시)</a>, <a href="https://stockanalysis.com/stocks/sym/statistics/">stockanalysis.com</a></p><p>이 페이지는 판단 재료를 정리한 것이며 매매 권유가 아닙니다.</p></footer></div>
 <script>
 (function(){
 var NS="http://www.w3.org/2000/svg";
 function S(tag,a,t){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
 var C={ink:"var(--ink)",pink:"var(--pink)",blue:"var(--blue)",yellow:"var(--yellow)",rule:"var(--rule)"};
 function fmt(n){return n.toLocaleString("en-US")}
-
-/* ---------- Chart 1: 캔들 + 이평선 ---------- */
-var K=[["08/19",30200,31750,29800,30850,94.2,30470,27478,30491,39746],["08/20",30800,30850,28900,29450,151.4,30500,27698,30316,39446],["08/21",28400,28500,26550,27150,77.2,30180,27740,30077,39096],["08/24",27400,27500,26500,26800,41.8,29000,27898,29877,38747],["08/25",28500,28500,26600,27800,87.5,28410,28022,29681,38393],["08/26",27950,28300,26900,27100,52.2,27660,28208,29438,38103],["08/27",27050,27350,26400,26650,59.4,27100,28432,29173,37924],["08/28",26800,26850,25550,25600,55.3,26790,28692,28851,37662],["08/31",24900,25500,24100,25300,130.3,26490,28798,28539,37387],["09/01",26300,26350,25200,25350,57.5,26000,28788,28280,37144],["09/02",24200,24550,23550,23550,51.4,25290,28620,28080,36880],["09/03",23200,23550,22350,22650,90.8,24490,28332,27886,36610],["09/04",23350,25300,23350,24650,123.5,24300,27992,27765,36368],["09/07",24700,25150,24100,24250,79.1,24090,27615,27600,36131],["09/08",24200,24500,23550,23550,63.1,23730,27162,27417,35892],["09/09",23350,24050,23250,23450,76.9,23710,26782,27210,35635],["09/10",24600,24750,23650,24400,133.4,24060,26538,27036,35380],["09/11",23550,23800,23450,23700,43.2,23870,26285,26845,35134],["09/14",22900,22900,22200,22350,54.2,23490,25768,26657,34869],["09/15",22700,23950,22500,23400,86.5,23460,25400,26517,34660],["09/16",23200,23250,22500,22900,45.8,23350,25002,26377,34436],["09/17",22800,23250,22550,23250,31.0,23120,24692,26285,34213],["09/18",23500,23800,23100,23300,49.0,23040,24500,26148,34007],["09/21",23350,23650,22800,23550,45.4,23280,24338,26055,33802],["09/22",23600,23700,22850,22950,37.7,23190,24095,25985,33607],["09/23",23800,23850,22800,23050,55.9,23220,23892,25861,33417],["09/28",22900,23200,22500,22600,37.1,23090,23690,25743,33185],["09/29",22850,22850,22050,22450,39.6,22920,23532,25628,32968],["09/30",22300,22550,22200,22400,23.4,22690,23388,25545,32748],["10/01",22300,23300,22050,23200,61.3,22740,23280,25468,32617],["10/02",23100,23950,22950,23800,55.5,22890,23292,25415,32493],["10/06",23700,24450,23550,24350,72.2,23240,23378,25381,32346],["10/07",23950,24050,23000,23150,35.2,23380,23302,25358,32169],["10/08",23100,23400,22100,22550,58.5,23410,23218,25315,32006],["10/12",22100,22350,20450,20700,68.8,22910,23075,25211,31839],["10/13",19910,20500,19240,20350,54.0,22220,22920,25142,31663],["10/14",20050,20900,19910,20250,39.7,21400,22712,25084,31480],["10/15",19090,19360,18000,18010,56.7,20372,22428,24966,31266],["10/16",18570,19840,18530,19360,41.0,19734,22278,24899,31034],["10/19",18530,20250,18490,20200,28.6,19634,22118,24872,30819],["10/20",20050,20500,19210,19230,37.9,19410,21935,24805,30590],["10/21",19790,20050,19420,19930,23.5,19346,21769,24720,30374],["10/22",19890,20150,19050,19120,28.7,19568,21560,24600,30157],["10/23",18800,19050,18470,18890,26.1,19474,21327,24521,29933],["10/26",18910,19490,18640,18790,26.8,19192,21119,24412,29660],["10/27",19110,19490,18820,19040,30.1,19154,20918,24340,29401],["10/28",19140,20350,19130,20100,52.3,19188,20794,24305,29162],["10/29",20000,20050,18640,18870,34.0,19138,20614,24280,28925],["10/30",18120,18490,17800,17840,35.4,18928,20386,24190,28673],["11/02",17580,18680,17580,18620,16.0,18894,20158,24075,28435],["11/03",18210,18340,17470,17710,23.2,18628,19853,23922,28200],["11/04",18020,18340,17060,18190,37.0,18246,19545,23752,27957],["11/05",18060,18420,17010,17150,30.8,17902,19245,23513,27701],["11/06",15380,17340,15380,16980,42.4,17730,18966,23266,27467],["11/09",16560,16890,15890,16070,26.0,17220,18735,22991,27235],["11/10",16750,17100,16270,16560,23.1,16990,18546,22749,27013],["11/11",16770,17420,16770,17410,33.1,16834,18404,22551,26804],["11/12",17170,17450,16630,16750,22.5,16754,18340,22351,26596],["11/13",17200,18190,17020,17370,36.2,16832,18241,22096,26420],["11/16",17490,17830,16280,16300,19.1,16878,18046,21855,26247],["11/17",15880,16050,15280,15290,24.4,16624,17849,21596,26043],["11/18",15420,16710,15420,16710,36.7,16484,17688,21383,25850],["11/19",16700,17590,16120,17580,26.5,16650,17611,21224,25650],["11/20",17000,17140,16010,16060,19.7,16388,17470,21045,25461],["11/23",15670,16720,15580,16170,43.0,16362,17338,20851,25266],["11/24",16380,19630,16380,17900,154.6,16884,17282,20698,25068],["11/25",18100,18450,17330,17750,52.0,17092,17164,20549,24861],["11/26",18600,19180,18020,18860,59.2,17348,17164,20437,24644],["11/27",19860,23650,19830,23650,681.2,18866,17454,20409,24474],["11/30",27300,27450,25000,25550,344.5,20742,17800,20413,24346],["11/17",24800,25600,24500,25550,170.5,22272,18192,20446,24263],["12/02",26200,26600,24300,24350,176.1,23592,18500,20474,24180],["12/03",24900,25800,24750,25800,125.3,24980,18933,20494,24129],["12/04",25350,25350,22850,23300,173.8,24910,19249,20478,24039],["12/07",23550,24650,22650,23100,94.1,24420,19600,20470,23944],["12/08",23000,24650,22650,24400,116.7,24190,19992,20486,23848],["12/09",26300,26750,25550,26000,376.3,24520,20422,20513,23774],["12/10",26400,27500,24600,26050,320.0,24570,20887,20552,23698],["12/11",24850,26150,24500,25750,136.8,25060,21306,20608,23633],["12/14",26750,28400,25350,25900,261.7,25620,21786,20650,23584],["12/15",26700,27150,25200,26850,177.6,26110,22364,20716,23547],["12/16",26650,26750,24450,25300,155.1,25970,22794,20750,23517],["12/17",25000,25750,24800,25700,87.1,25900,23200,20790,23469],["12/18",26000,26150,24600,24950,102.0,25740,23644,20814,23434],["12/21",24900,25950,24900,25950,115.0,25750,24133,20864,23424],["12/22",25850,25950,25200,25350,74.8,25450,24506,20902,23382],["12/23",25250,25300,23900,24400,79.8,25270,24838,20932,23337],["12/28",24600,24950,24200,24350,46.7,25000,25112,20964,23296],["12/28",25350,26200,24900,25400,145.9,25090,25200,21014,23279],["12/29",25100,29800,25000,29750,609.5,25850,25410,21123,23296]];
+var K=[["09/17", 22800, 23250, 22550, 23000, 31.0, 23020, 24668, 26276, 34209], ["09/18", 23500, 23800, 23100, 23450, 49.0, 22970, 24482, 26142, 34004], ["09/21", 23350, 23650, 22800, 23400, 45.4, 23150, 24312, 26046, 33798], ["09/22", 23600, 23700, 22850, 22900, 37.7, 23120, 24068, 25976, 33602], ["09/23", 23800, 23850, 22800, 23050, 55.9, 23160, 23865, 25852, 33413], ["09/28", 22900, 23200, 22500, 22500, 37.1, 23060, 23658, 25732, 33180], ["09/29", 22850, 22850, 22050, 22350, 39.6, 22840, 23495, 25615, 32962], ["09/30", 22300, 22550, 22200, 22250, 23.4, 22610, 23342, 25530, 32741], ["10/01", 22300, 23300, 22050, 23300, 61.3, 22690, 23240, 25455, 32611], ["10/02", 23100, 23950, 22950, 23750, 55.5, 22830, 23250, 25401, 32486], ["10/06", 23700, 24450, 23550, 24100, 72.2, 23150, 23322, 25362, 32337], ["10/07", 23950, 24050, 23000, 23000, 35.2, 23280, 23240, 25338, 32159], ["10/08", 23100, 23400, 22100, 22700, 58.5, 23370, 23162, 25297, 31997], ["10/12", 22100, 22350, 20450, 20650, 68.8, 22840, 23018, 25192, 31830], ["10/13", 19910, 20500, 19240, 20200, 54.0, 22130, 22855, 25120, 31652], ["10/14", 20050, 20900, 19910, 20250, 39.7, 21360, 22648, 25062, 31470], ["10/15", 19090, 19360, 18000, 18480, 56.7, 20456, 22386, 24952, 31259], ["10/16", 18570, 19840, 18530, 19330, 41.0, 19782, 22228, 24884, 31027], ["10/19", 18530, 20250, 18490, 19980, 28.6, 19648, 22074, 24854, 30810], ["10/20", 20050, 20500, 19210, 19640, 37.9, 19536, 21914, 24794, 30584], ["10/21", 19790, 20050, 19420, 19730, 23.5, 19432, 21750, 24705, 30366], ["10/22", 19890, 20150, 19050, 19290, 28.7, 19594, 21542, 24588, 30151], ["10/23", 18800, 19050, 18470, 18940, 26.1, 19516, 21320, 24510, 29928], ["10/26", 18910, 19490, 18640, 18940, 26.8, 19308, 21122, 24404, 29656], ["10/27", 19110, 19490, 18820, 18880, 30.1, 19156, 20913, 24328, 29396], ["10/28", 19140, 20350, 19130, 20050, 52.3, 19220, 20790, 24294, 29156], ["10/29", 20000, 20050, 18640, 18800, 34.0, 19122, 20613, 24267, 28919], ["10/30", 18120, 18490, 17800, 17980, 35.4, 18930, 20400, 24180, 28668], ["11/02", 17580, 18680, 17580, 18520, 16.0, 18846, 20160, 24063, 28429], ["11/03", 18210, 18340, 17470, 17560, 23.2, 18582, 19851, 23907, 28193], ["11/04", 18020, 18340, 17060, 17970, 37.0, 18166, 19544, 23733, 27948], ["11/05", 18060, 18420, 17010, 17110, 30.8, 17828, 19250, 23494, 27691], ["11/06", 15380, 17340, 15380, 16760, 42.4, 17584, 18953, 23244, 27455], ["11/09", 16560, 16890, 15890, 16130, 26.0, 17106, 18727, 22969, 27224], ["11/10", 16750, 17100, 16270, 16620, 23.1, 16918, 18548, 22728, 27002], ["11/11", 16770, 17420, 16770, 17260, 33.1, 16776, 18398, 22528, 26792], ["11/12", 17170, 17450, 16630, 16930, 22.5, 16740, 18321, 22331, 26586], ["11/13", 17200, 18190, 17020, 17090, 36.2, 16806, 18209, 22071, 26407], ["11/16", 17490, 17830, 16280, 16350, 19.1, 16850, 18028, 21831, 26234], ["11/17", 15880, 16050, 15280, 15310, 24.4, 16588, 17811, 21572, 26031], ["11/18", 15420, 16710, 15420, 16620, 36.7, 16460, 17656, 21358, 25837], ["11/19", 16700, 17590, 16120, 17590, 26.5, 16592, 17570, 21198, 25638], ["11/20", 17000, 17140, 16010, 16170, 19.7, 16408, 17432, 21021, 25449], ["11/23", 15670, 16720, 15580, 15960, 43.0, 16330, 17283, 20824, 25252], ["11/24", 16380, 19630, 16380, 18700, 154.6, 17008, 17274, 20684, 25061], ["11/25", 18100, 18450, 17330, 18240, 52.0, 17332, 17184, 20544, 24858], ["11/26", 18600, 19180, 18020, 18210, 59.2, 17456, 17154, 20421, 24636], ["11/27", 19860, 23650, 19830, 23650, 681.2, 18952, 17438, 20393, 24466], ["11/30", 27300, 27450, 25000, 25250, 344.5, 20810, 17774, 20392, 24336], ["12/01", 24800, 25600, 24500, 25050, 170.5, 22080, 18148, 20416, 24248], ["12/02", 26200, 26600, 24300, 24900, 176.1, 23412, 18495, 20454, 24170], ["12/03", 24900, 25800, 24750, 25750, 125.3, 24920, 18927, 20472, 24119], ["12/04", 25350, 25350, 22850, 23000, 173.8, 24790, 19239, 20452, 24026], ["12/07", 23550, 24650, 22650, 22750, 94.1, 24290, 19570, 20438, 23928], ["12/08", 23000, 24650, 22650, 24150, 116.7, 24110, 19946, 20450, 23830], ["12/09", 26300, 26750, 25550, 25700, 376.3, 24270, 20368, 20472, 23754], ["12/10", 26400, 27500, 24600, 25700, 320.0, 24260, 20807, 20505, 23675], ["12/11", 24850, 26150, 24500, 25050, 136.8, 24670, 21205, 20547, 23603], ["12/14", 26750, 28400, 25350, 25650, 261.7, 25250, 21670, 20591, 23552], ["12/15", 26700, 27150, 25200, 26400, 177.6, 25700, 22224, 20650, 23511], ["12/16", 26650, 26750, 24450, 25300, 155.1, 25620, 22658, 20688, 23482], ["12/17", 25000, 25750, 24800, 25500, 87.1, 25580, 23054, 20722, 23432], ["12/18", 26000, 26150, 24600, 24700, 102.0, 25510, 23480, 20744, 23395], ["12/21", 24900, 25950, 24900, 25700, 115.0, 25520, 23968, 20791, 23383], ["12/22", 25850, 25950, 25200, 25500, 74.8, 25340, 24308, 20832, 23342], ["12/23", 25250, 25300, 23900, 24250, 79.8, 25130, 24608, 20861, 23296], ["12/24", 24600, 24950, 24200, 24450, 46.7, 24920, 24920, 20896, 23256], ["12/28", 25350, 26200, 24900, 25350, 145.9, 25050, 25005, 20947, 23239], ["12/29", 25100, 29800, 25000, 28700, 609.5, 25650, 25178, 21037, 23246], ["12/30", 28700, 29500, 27700, 28800, 271.5, 26310, 25365, 21122, 23261]];
 var s=document.getElementById("c1"),L=58,R=880,n=K.length,step=(R-L)/n,top=16,ph=292,vb=424,vh=70;
-var pmin=Infinity,pmax=-Infinity;K.forEach(function(r){pmin=Math.min(pmin,r[3],r[6],r[7],r[8],r[9]);pmax=Math.max(pmax,r[2],r[6],r[7],r[8],r[9])});
+var pmin=Infinity,pmax=-Infinity;K.forEach(function(r){pmin=Math.min(pmin,r[3]);pmax=Math.max(pmax,r[2]);for(var m=6;m<10;m++)if(r[m]!=null){pmin=Math.min(pmin,r[m]);pmax=Math.max(pmax,r[m])}});
 var gs=Math.pow(10,Math.floor(Math.log10((pmax-pmin)/6))),gst=[1,2,2.5,5,10].map(function(m){return m*gs}).filter(function(x){return (pmax-pmin)/x<=8})[0];
 pmin=Math.floor(pmin/gst)*gst;pmax=Math.ceil(pmax/gst)*gst;
 function py(p){return top+(pmax-p)/(pmax-pmin)*ph}
 function px(i){return L+(i+.5)*step}
 var vmax=Math.max.apply(null,K.map(function(r){return r[5]}));
 for(var g=pmin;g<=pmax+1;g+=gst){s.appendChild(S("line",{x1:L,x2:R,y1:py(g),y2:py(g),stroke:C.rule,"stroke-dasharray":"3 4"}));s.appendChild(S("text",{x:L-8,y:py(g)+4,"text-anchor":"end","font-size":11},fmt(g)))}
-var bi0=K.findIndex(function(r){return r[0]==="11/17"}),bi1=K.findIndex(function(r){return r[0]==="12/28"});
-if(bi0>-1&&bi1>-1){s.appendChild(S("rect",{x:px(bi0)-step/2,y:py(28400),width:(bi1-bi0+1)*step,height:py(22650)-py(28400),fill:C.yellow,opacity:.3,style:"mix-blend-mode:var(--blend)"}));
- s.appendChild(S("text",{x:px(bi0)-step/2+4,y:py(28400)-6,"font-size":11},"6주 박스 22,650~28,400"))}
+s.appendChild(S("rect",{x:L,y:py(30240),width:R-L,height:py(29760)-py(30240),fill:C.yellow,opacity:.4,style:"mix-blend-mode:var(--blend)"}));s.appendChild(S("text",{x:L+4,y:py(30240)-5,"font-size":11},"라운드피겨 3만원"));
 var MC=[["5일",C.ink,1.6],["20일","#e8a400",1.8],["60일","#9b5de5",1.8],["120일","#12a38a",2.2]];
 K.forEach(function(r,i){var up=r[4]>=r[1],col=up?C.pink:C.blue,x=px(i),bw=Math.max(step*.62,3);
  s.appendChild(S("line",{x1:x,x2:x,y1:py(r[2]),y2:py(r[3]),stroke:C.ink,"stroke-width":1.3}));
@@ -529,33 +352,33 @@ K.forEach(function(r,i){var up=r[4]>=r[1],col=up?C.pink:C.blue,x=px(i),bw=Math.m
  s.appendChild(S("rect",{x:x-bw/2,y:vb-h,width:bw,height:Math.max(h,1.2),fill:col,opacity:.75,stroke:C.ink,"stroke-width":.8}));
  if(i%10===0||i===n-1)s.appendChild(S("text",{x:x,y:vb+18,"text-anchor":"middle","font-size":11},r[0]));
 });
-for(var m=0;m<4;m++){var pts=K.map(function(r,i){return px(i)+","+py(r[6+m])}).join(" ");
- s.appendChild(S("polyline",{points:pts,fill:"none",stroke:MC[m][1],"stroke-width":MC[m][2],"stroke-linejoin":"round","stroke-linecap":"round"}))}
+for(var m=0;m<4;m++){var seg=[];K.forEach(function(r,i){if(r[6+m]!=null)seg.push(px(i)+","+py(r[6+m]))});
+ if(seg.length>1)s.appendChild(S("polyline",{points:seg.join(" "),fill:"none",stroke:MC[m][1],"stroke-width":MC[m][2],"stroke-linejoin":"round","stroke-linecap":"round"}))}
 s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
 var last=K[n-1],hiI=K.reduce(function(a,r,i){return r[2]>K[a][2]?i:a},0);
-s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500"},fmt(last[4])+" ("+last[0]+")"));
-if(hiI!==n-1)s.appendChild(S("text",{x:px(hiI),y:py(K[hiI][2])-6,"text-anchor":"middle","font-size":11},"고가 "+fmt(K[hiI][2])));
+s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500","paint-order":"stroke",stroke:C.panel||"var(--panel)","stroke-width":3},fmt(last[4])+" ("+last[0]+")"));
+if(hiI!==n-1)s.appendChild(S("text",{x:Math.min(px(hiI),R-40),y:Math.min(py(K[hiI][2])-6,hiI>n-16?py(last[2])-20:1e9),"text-anchor":"middle","paint-order":"stroke",stroke:C.panel||"var(--panel)","stroke-width":3,"font-size":11},"고가 "+fmt(K[hiI][2])));
 s.appendChild(S("text",{x:px(n-1)-8,y:vb-last[5]/vmax*vh-6,"text-anchor":"end","font-size":11,"font-weight":"500"},fmt(last[5])+"억"));
 s.appendChild(S("text",{x:L,y:vb+34,"font-size":11},"아래 막대는 거래대금(억원)"));
 
-/* ---------- Chart 2: investor flows (log-compressed) ---------- */
-var f=[["12/15",14.0,-18.2,3.5],["12/16",51.6,-49.2,0.6],["12/17",-14.9,17.1,-1.9],["12/18",7.4,-10.1,2.2],["12/21",-34.0,27.3,7.9],["12/22",5.9,-0.9,-4.8],["12/23",7.4,-7.5,0.6],["12/24",-1.3,2.1,-0.8],["12/28",-8.7,3.4,6.0],["12/29",-48.4,39.8,10.2]];
-var t=document.getElementById("c2"),x0=40,x1=890,gw=(x1-x0)/f.length,zy=152,sc=118/Math.log10(61);
+var f=[["12/17", -14.9, 17.1, -1.9], ["12/18", 7.4, -10.1, 2.2], ["12/21", -34.0, 27.3, 7.9], ["12/22", 5.9, -0.9, -4.8], ["12/23", 7.4, -7.5, 0.6], ["12/24", -1.3, 2.1, -0.8], ["12/28", -8.7, 3.4, 6.0], ["12/29", -48.4, 39.8, 10.2], ["12/30", -13.6, 2.5, 6.2]];
+var t=document.getElementById("c2"),x0=40,x1=890,gw=(x1-x0)/f.length,zy=152,fm=0;
+f.forEach(function(r){for(var k=1;k<4;k++)fm=Math.max(fm,Math.abs(r[k]))});
+var sc=106/Math.log10(1+fm);
 function ly(v){return (v<0?-1:1)*Math.log10(1+Math.abs(v))*sc}
 t.appendChild(S("line",{x1:x0,x2:x1,y1:zy,y2:zy,stroke:C.ink,"stroke-width":2}));
 t.appendChild(S("text",{x:x0-6,y:zy+4,"text-anchor":"end","font-size":11},"0"));
 var cols=[C.yellow,C.blue,C.pink],bw=Math.min(24,gw/4);
-f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=false;
+f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=i===f.length-1;
  for(var k=0;k<3;k++){var v=r[k+1],h=ly(v),x=gx+(k-1)*(bw+3)-bw/2,y=h>=0?zy-h:zy;
-  t.appendChild(S("rect",{x:x,y:y,width:bw,height:Math.max(Math.abs(h),1.5),fill:cols[k],stroke:C.ink,"stroke-width":1.5,"stroke-dasharray":prov?"3 2":"0",opacity:prov?.5:1,style:"mix-blend-mode:var(--blend)"}));
-  if(Math.abs(v)>=15)t.appendChild(S("text",{x:x+bw/2,y:h>=0?y-5:y+Math.abs(h)+14,"text-anchor":"middle","font-size":11,"font-weight":"500"},(v>0?"+":"")+v.toFixed(1)));
+  t.appendChild(S("rect",{x:x,y:y,width:bw,height:Math.max(Math.abs(h),1.5),fill:cols[k],stroke:C.ink,"stroke-width":1.5,"stroke-dasharray":prov?"3 2":"0",opacity:prov?.6:1,style:"mix-blend-mode:var(--blend)"}));
+  if(Math.abs(v)>=4)t.appendChild(S("text",{x:x+bw/2,y:h>=0?y-5:y+Math.abs(h)+14,"text-anchor":"middle","font-size":11,"font-weight":"500"},(v>0?"+":"")+Math.round(v)));
  }
  t.appendChild(S("text",{x:gx,y:290,"text-anchor":"middle","font-size":11},r[0]+(prov?" 잠정":"")));
 });
 
-/* ---------- Peers ---------- */
-var peers=[["클로봇",17.36,1],["퍼스텍",6.7],["휴림로봇",5.4],["두산로보틱스",4.7],["스맥",4.3],["로보스타",3.7],["유진로봇",3.0],["미래컴퍼니",1.9],["로보티즈",1.4],["레인보우로보틱스",0.6],["삼성에스디에스",-2.64]];
-var pe=document.getElementById("peers"),maxp=18;
+var peers=[["에스비비테크", 4.16, 0], ["레인보우로보틱스", 3.71, 0], ["유진로봇", 3.3, 0], ["뉴로메카", 2.95, 0], ["로보스타", 2.75, 0], ["두산로보틱스", 2.01, 0], ["현대무벡스", 0.94, 0], ["클로봇", 0.35, 1], ["로보티즈", 0.35, 0], ["씨메스로보틱스", -2.66, 0]];
+var pe=document.getElementById("peers"),maxp=4.4;
 peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
  var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;
  row.innerHTML='<span class="nm">'+p[0]+'</span><span class="tr"><span class="bar'+(up?"":" dn")+'" style="width:'+Math.max(w,.8)+'%"></span></span><span class="val">'+(p[1]>0?"+":"")+p[1].toFixed(2)+"%</span>";
@@ -572,6 +395,49 @@ document.getElementById("themeBtn").addEventListener("click",function(){
 addEventListener("message",function(e){var d=e.data;if(d&&(d.saTheme==="light"||d.saTheme==="dark"))set(d.saTheme,false)});
 addEventListener("storage",function(e){if(e.key==="sa-theme"&&(e.newValue==="light"||e.newValue==="dark"))set(e.newValue,false)});
 })();
+</script>
+<script>
+(function(){var d=[].slice.call(document.querySelectorAll("details.sec")),b=document.getElementById("allTg");
+function s(){b.textContent=d.every(function(x){return x.open})?"모두 접기":"모두 펼치기"}
+b.addEventListener("click",function(){var o=!d.every(function(x){return x.open});d.forEach(function(x){x.open=o})});
+d.forEach(function(x){x.addEventListener("toggle",s)});
+function h(){var x=location.hash&&document.getElementById(location.hash.slice(1));if(x&&x.tagName==="DETAILS")x.open=true}
+addEventListener("hashchange",h);h();document.querySelectorAll(".jc").forEach(function(x){x.addEventListener("toggle",function(){var e=x.querySelector(".cs.end");if(e)e.scrollLeft=e.scrollWidth})});document.querySelectorAll(".tgs button").forEach(function(b){b.addEventListener("click",function(){var g=b.parentNode,j=g.parentNode,k=b.dataset.k;if(g.hasAttribute("data-v")){j.classList.toggle("q",k==="Q");g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}else b.setAttribute("aria-pressed",!j.classList.toggle("h"+k))})});addEventListener("beforeprint",function(){d.forEach(function(x){x.open=true})})})();
+</script>
+<style>
+.sbar{position:fixed;top:0;left:0;right:0;z-index:55;height:46px;background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-102%);visibility:hidden;transition:transform .16s,visibility .16s}
+.sbar.on{transform:none;visibility:visible}
+.sbar>div{max-width:1080px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px}
+.sbar button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.sbar .sn{font-family:var(--display);font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex-shrink:1}
+.sbar .sp{font-family:var(--mono);font-size:14px;font-weight:500;white-space:nowrap}.sbar .sp small{font-size:12px;color:var(--mute);margin-right:5px}
+.sbar nav{margin-left:auto;display:flex;gap:4px;flex:none}
+.sbar nav button{height:32px;padding:0 9px;font-size:13px;font-weight:500;white-space:nowrap;border:1.5px solid transparent}
+.sbar nav button i{font-style:normal;font-family:var(--mono);font-size:12px;margin-right:4px;color:var(--mute)}
+.sbar nav button[aria-current]{background:var(--blue);color:var(--paper);border-color:var(--ink);font-weight:700}.sbar nav button[aria-current] i{color:inherit}
+.sbar button:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+details.sec{scroll-margin-top:54px}
+.themebtn{transition:top .16s}.hasbar .themebtn{top:3px;width:38px;height:38px;box-shadow:none}
+@media (max-width:1210px){.sbar>div{padding-right:62px}}
+@media (max-width:960px){.sbar .c{display:none}}
+@media (max-width:760px){.sbar .p{display:none}.sbar>div{padding-left:14px;gap:9px}.sbar .sn{font-size:18px}.sbar nav{gap:2px}.sbar nav button{width:28px;padding:0;text-align:center}.sbar nav button i{margin:0;font-size:14px;color:inherit}.sbar nav button span{display:none}}
+@media (prefers-reduced-motion:reduce){.sbar,.themebtn{transition:none}}
+@media print{.sbar{display:none}}
+</style>
+<div class="sbar" id="sbar" role="navigation" aria-label="종목과 목차 바로가기"><div></div></div>
+<script>
+(function(){var q=function(s){return document.querySelector(s)},h1=q(".mast h1"),bar=q("#sbar"),box=bar.firstChild,S=[["now","왜 지금"],["why","왜 주목"],["report","리포트"],["tech","기술적"],["fund","기본적"]];
+var t=function(s){var e=q(s);return e?e.textContent.trim():""},el=function(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;return e};
+var n=el("button","sn",h1.textContent.trim());n.type="button";n.title="맨 위로";n.onclick=function(){scrollTo({top:0,behavior:"auto"})};box.appendChild(n);
+var m=(t(".pricecard .chg").match(/[+−-]?\d+(\.\d+)?%/)||[""])[0];
+box.appendChild(el("span","sp p",t(".pricecard .px")+"원"));
+box.appendChild(el("span","sp "+(m[0]==="+"?"pu":/^[−-]/.test(m)?"pd":""),m));
+if(t(".mcap b")){var c=el("span","sp c");c.appendChild(el("small","","시총"));c.appendChild(document.createTextNode(t(".mcap b")));box.appendChild(c)}
+var nav=el("nav"),B=S.map(function(s,i){var d=document.getElementById(s[0]),b=el("button");b.type="button";b.appendChild(el("i","",String(i+1)));b.appendChild(el("span","",s[1]));
+b.title=d.querySelector("h2").textContent;b.setAttribute("aria-label",b.title);b.onclick=function(){d.open=true;d.scrollIntoView({behavior:"auto",block:"start"})};nav.appendChild(b);return{b:b,d:d}});box.appendChild(nav);
+var w=0;function u(){w=0;var on=h1.getBoundingClientRect().bottom<0,k=-1;bar.classList.toggle("on",on);document.documentElement.classList.toggle("hasbar",on);
+B.forEach(function(x,i){if(x.d.getBoundingClientRect().top<=90)k=i});B.forEach(function(x,i){if(i===k)x.b.setAttribute("aria-current","true");else x.b.removeAttribute("aria-current")})}
+function r(){if(!w)w=requestAnimationFrame(u)}addEventListener("scroll",r,{passive:true});addEventListener("resize",r);document.addEventListener("toggle",r,true);u()})();
 </script>
 </body>
 </html>
