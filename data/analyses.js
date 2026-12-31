@@ -19,19 +19,7 @@ window.ANALYSES = [
   { id:"053800", name:"안랩", en:"AhnLab", code:"053800", market:"KOSDAQ", date:"2026-12-30", close:383000, change:0.92, summary:"국내 보안주 시총 1위. 12/29 사상 최고가 뒤 외국인·기관이 1,104억원을 팔았고 투자경고 첫 해제 판단은 1/12. 올해 컨센서스 수정 PER 125배, 내년으로도 91배. 미국 보안주 배수까지 받아야 지금보다 14% 높다.", tags:["정보보안", "양자내성암호", "로봇보안", "세력주", "투자경고"], file:"analysis/2026-12-31-ahnlab.html" },
   { id:"450080", name:"에코프로머티", en:"Ecopro Materials", code:"450080", market:"KOSPI", date:"2026-12-30", close:39800, change:18.28, summary:"중국 배터리 생산능력 조절 기대와 반도체에서 2차전지로의 순환매로 이틀간 +34.7%, 6개월 박스 상단에 닿음. 3분기 누적 영업적자라 PER은 산출 불가.", tags:["2차전지","전구체","ESS","수직계열화","박스권 상단"], file:"analysis/2026-12-30-ecopro-materials.html" },
   { id:"466100", name:"클로봇", en:"Clobot", code:"466100", market:"KOSDAQ", date:"2026-12-29", close:29750, change:17.4, summary:"삼성SDS의 이종 로봇 통합관리 플랫폼 CES 공개 소식에 같은 영역 종목으로 수급이 쏠림. 영업적자라 PER은 산출 불가.", tags:["로봇","물류자동화","DLS","CES 2027"], file:"analysis/2026-12-29-clobot.html" },
-  {
-    id: "178320",
-    name: "서진시스템",
-    en: "Seojin System",
-    code: "178320",
-    market: "KOSDAQ",
-    date: "2026-12-29",
-    close: 35150,
-    change: 29.94,
-    summary: "SK증권이 2027년 영업이익 전망을 올린 날 상한가. 올해 누적은 적자라 가격은 2027년 이익에 기대고 있다.",
-    tags: ["ESS", "반도체 장비", "PBR 밴드", "PER 밴드"],
-    file: "analysis/2026-12-29-seojin-system.html"
-  },
+  { id:"178320", name:"서진시스템", en:"Seojin System", code:"178320", market:"KOSDAQ", date:"2026-12-30", close:37950, change:7.97, summary:"ESS·반도체 장비·연료전지 부품 위탁생산. SK증권 전망 상향으로 이틀간 40% 상승. 올해 수정 PER 50.8배지만 2027년 증권사 중간값으로는 10.9배. 3분기 순손실과 순차입금 1.26조원이 부담.", tags:["ESS", "반도체 장비", "연료전지", "흑자전환", "세력주"], file:"analysis/2026-12-29-seojin-system.html" },
   {
     id: "060720",
     name: "KH바텍",
