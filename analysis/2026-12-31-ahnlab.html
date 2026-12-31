@@ -356,8 +356,8 @@ for(var m=0;m<4;m++){var seg=[];K.forEach(function(r,i){if(r[6+m]!=null)seg.push
  if(seg.length>1)s.appendChild(S("polyline",{points:seg.join(" "),fill:"none",stroke:MC[m][1],"stroke-width":MC[m][2],"stroke-linejoin":"round","stroke-linecap":"round"}))}
 s.appendChild(S("line",{x1:L,x2:R,y1:vb,y2:vb,stroke:C.ink,"stroke-width":2}));
 var last=K[n-1],hiI=K.reduce(function(a,r,i){return r[2]>K[a][2]?i:a},0);
-s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500"},fmt(last[4])+" ("+last[0]+")"));
-if(hiI!==n-1)s.appendChild(S("text",{x:Math.min(px(hiI),R-40),y:py(K[hiI][2])-6,"text-anchor":"middle","font-size":11},"고가 "+fmt(K[hiI][2])));
+s.appendChild(S("text",{x:px(n-1)-10,y:py(last[2])-6,"text-anchor":"end","font-size":12,"font-weight":"500","paint-order":"stroke",stroke:C.panel||"var(--panel)","stroke-width":3},fmt(last[4])+" ("+last[0]+")"));
+if(hiI!==n-1)s.appendChild(S("text",{x:Math.min(px(hiI),R-40),y:Math.min(py(K[hiI][2])-6,hiI>n-16?py(last[2])-20:1e9),"text-anchor":"middle","paint-order":"stroke",stroke:C.panel||"var(--panel)","stroke-width":3,"font-size":11},"고가 "+fmt(K[hiI][2])));
 s.appendChild(S("text",{x:px(n-1)-8,y:vb-last[5]/vmax*vh-6,"text-anchor":"end","font-size":11,"font-weight":"500"},fmt(last[5])+"억"));
 s.appendChild(S("text",{x:L,y:vb+34,"font-size":11},"아래 막대는 거래대금(억원)"));
 
