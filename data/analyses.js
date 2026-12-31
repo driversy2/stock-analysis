@@ -20,17 +20,5 @@ window.ANALYSES = [
   { id:"450080", name:"에코프로머티", en:"Ecopro Materials", code:"450080", market:"KOSPI", date:"2026-12-30", close:39800, change:18.28, summary:"중국 배터리 생산능력 조절 기대와 반도체에서 2차전지로의 순환매로 이틀간 +34.7%, 6개월 박스 상단에 닿음. 3분기 누적 영업적자라 PER은 산출 불가.", tags:["2차전지","전구체","ESS","수직계열화","박스권 상단"], file:"analysis/2026-12-30-ecopro-materials.html" },
   { id:"466100", name:"클로봇", en:"Clobot", code:"466100", market:"KOSDAQ", date:"2026-12-29", close:29750, change:17.4, summary:"삼성SDS의 이종 로봇 통합관리 플랫폼 CES 공개 소식에 같은 영역 종목으로 수급이 쏠림. 영업적자라 PER은 산출 불가.", tags:["로봇","물류자동화","DLS","CES 2027"], file:"analysis/2026-12-29-clobot.html" },
   { id:"178320", name:"서진시스템", en:"Seojin System", code:"178320", market:"KOSDAQ", date:"2026-12-30", close:37950, change:7.97, summary:"ESS·반도체 장비·연료전지 부품 위탁생산. SK증권 전망 상향으로 이틀간 40% 상승. 올해 수정 PER 50.8배지만 2027년 증권사 중간값으로는 10.9배. 3분기 순손실과 순차입금 1.26조원이 부담.", tags:["ESS", "반도체 장비", "연료전지", "흑자전환", "세력주"], file:"analysis/2026-12-29-seojin-system.html" },
-  {
-    id: "060720",
-    name: "KH바텍",
-    en: "KH Vatec",
-    code: "060720",
-    market: "KOSDAQ",
-    date: "2026-12-29",
-    close: 20950,
-    change: 11.85,
-    summary: "삼성 휴머노이드 기대로 이틀간 +29.5%. 종가가 증권사 목표가를 모두 웃돌고, 3년 평균 PER의 두 배 수준.",
-    tags: ["로봇", "폴더블 힌지", "전장"],
-    file: "analysis/2026-12-29-kh-vatech.html"
-  }
+  { id:"060720", name:"KH바텍", en:"KH Vatec", code:"060720", market:"KOSDAQ", date:"2026-12-30", close:20950, change:0.96, summary:"폴더블폰 힌지 업체. 1/6 CES 삼성 휴머노이드 기대로 사흘간 29% 상승, 공급 계약은 없고 주가는 모든 증권사 목표가 위. 올해 수정 PER 36.3배, 내년 중간값 19.6배로 과거 평균 15배보다 비싸다.", tags:["로봇", "폴더블 힌지", "AI서버", "CES 2027", "소형주"], file:"analysis/2026-12-29-kh-vatech.html" }
 ];
