@@ -208,7 +208,7 @@ html.embed .themebtn{display:none}
 .disc p{margin:0}
 @media (max-width:780px){.risk{grid-template-columns:1fr}}
 </style>
-<style>.rk{grid-template-columns:62px 1fr 72px}.rv{white-space:nowrap}.rl{white-space:nowrap}</style>
+<style>.rk{grid-template-columns:62px 1fr 72px}.rv{white-space:nowrap}.rl{white-space:nowrap}.btab.pos.rep td:nth-child(2){white-space:normal;overflow-wrap:anywhere}</style>
 <div class="wrap">
 <header class="mast">
   <div>
@@ -404,7 +404,7 @@ html.embed .themebtn{display:none}
   </div>
   <div class="card" style="margin-bottom:22px">
     <h3>최근 증권가 리포트</h3>
-    <table class="btab pos"><tr><th>시점·곳</th><th>내용</th></tr>
+    <table class="btab pos rep"><tr><th>시점·곳</th><th>내용</th></tr>
     <tr><td>11/23<br>다인자산운용 IPO 보고서</td><td>인력 한계를 자동화로 넘은 구조적 수혜를 예상. OFFen RED·SkyGuardian과 해외 매출이 주관사 추정에 빠져 있어 추정치 상향 요인이라고 봤습니다. 1인당 생산성 향상에 따른 영업이익률 상승 여력에 주목하라는 결론입니다.</td></tr>
     <tr><td>상장 전<br>유진투자증권 박종선</td><td>2023~2025년 연평균 매출 성장률 59.4%, 2026~2029년 연평균 53.1% 증가 기대. 민간 매출 비중 확대에 따른 수익성 개선을 긍정적으로 봤습니다.</td></tr>
     <tr><td>상장 전<br>한국투자증권 윤철환</td><td>OFFen 매출 비중이 2024년 5.3%에서 2026년 53.1%로 오르며 영업이익률이 15.3%에서 23.4%로 오를 것으로 전망.</td></tr></table>
@@ -521,7 +521,7 @@ f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=i===f.length-1;
  t.appendChild(S("text",{x:gx,y:290,"text-anchor":"middle","font-size":11},r[0]+(prov?" 잠정":"")));
 });
 
-var peers=[["지니언스", 21.68, 0], ["이니텍", 13.43, 0], ["휴네시온", 12.78, 0], ["파수AI", 10.19, 0], ["라온시큐어", 8.86, 0], ["드림시큐리티", 8.19, 0], ["샌즈랩", 8.17, 0], ["한국정보인증", 6.67, 0], ["엔키화이트햇", 5.3, 1], ["이스트소프트", 3.4, 0], ["아톤", 3.26, 0], ["윈스", 1.6, 0], ["안랩", 0.92, 0]];
+var peers=[["지니언스", 21.68, 0], ["이니텍", 13.43, 0], ["휴네시온", 12.78, 0], ["파수AI", 10.19, 0], ["라온시큐어", 8.86, 0], ["드림시큐리티", 8.19, 0], ["샌즈랩", 8.17, 0], ["한국정보인증", 6.67, 0], ["엔키화이트햇", 5.3, 1], ["이스트소프트", 3.4, 0], ["아톤", 3.26, 0], ["윈스테크넷", 1.6, 0], ["안랩", 0.92, 0]];
 var pe=document.getElementById("peers"),maxp=24;
 peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
  var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;

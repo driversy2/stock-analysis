@@ -208,7 +208,7 @@ html.embed .themebtn{display:none}
 .disc p{margin:0}
 @media (max-width:780px){.risk{grid-template-columns:1fr}}
 </style>
-<style>.rk{grid-template-columns:62px 1fr 72px}.rv{white-space:nowrap}.rl{white-space:nowrap}</style>
+<style>.rk{grid-template-columns:62px 1fr 72px}.rv{white-space:nowrap}.rl{white-space:nowrap}.btab.pos.rep td:nth-child(2){white-space:normal;overflow-wrap:anywhere}</style>
 <div class="wrap">
 <header class="mast">
   <div>
@@ -402,7 +402,7 @@ html.embed .themebtn{display:none}
   </div>
   <div class="card" style="margin-bottom:22px">
     <h3>최근 증권가 리포트</h3>
-    <table class="btab pos"><tr><th>시점·곳</th><th>내용</th></tr>
+    <table class="btab pos rep"><tr><th>시점·곳</th><th>내용</th></tr>
     <tr><td>안랩 단독</td><td>사실상 없음. 한경 컨센서스는 Not Rated·목표주가 없음(12/29), 인베스팅닷컴도 정기 커버 애널리스트가 없다고 했습니다. 대한경제 12/29 기사는 증권사 리포트가 1건뿐이라고 했으나 내용은 확인하지 못했습니다.</td></tr>
     <tr><td>12/10<br>신한투자증권</td><td>보안 52종목 점검. 흑자 35곳 PER 중앙값 17.6배, 안랩 54.5배(당시 주가). 주가가 실적보다 빨리 올랐다는 진단.</td></tr>
     <tr><td>업종<br>KB증권 김동원</td><td>AI 해킹 고도화와 암호 취약점으로 보안 인프라 재편 수요 확대. 미국 NSA의 양자내성암호 전환 권고가 투자를 앞당기고, 내년 AI 기반 사이버보안 지출이 올해보다 45% 늘 것으로 전망.</td></tr>
@@ -520,7 +520,7 @@ f.forEach(function(r,i){var gx=x0+i*gw+gw/2,prov=i===f.length-1;
  t.appendChild(S("text",{x:gx,y:290,"text-anchor":"middle","font-size":11},r[0]+(prov?" 잠정":"")));
 });
 
-var peers=[["지니언스", 21.68, 0], ["이니텍", 13.43, 0], ["휴네시온", 12.78, 0], ["파수AI", 10.19, 0], ["라온시큐어", 8.86, 0], ["드림시큐리티", 8.19, 0], ["샌즈랩", 8.17, 0], ["한국정보인증", 6.67, 0], ["엔키화이트햇", 5.3, 0], ["이스트소프트", 3.4, 0], ["아톤", 3.26, 0], ["윈스", 1.6, 0], ["안랩", 0.92, 1]];
+var peers=[["지니언스", 21.68, 0], ["이니텍", 13.43, 0], ["휴네시온", 12.78, 0], ["파수AI", 10.19, 0], ["라온시큐어", 8.86, 0], ["드림시큐리티", 8.19, 0], ["샌즈랩", 8.17, 0], ["한국정보인증", 6.67, 0], ["엔키화이트햇", 5.3, 0], ["이스트소프트", 3.4, 0], ["아톤", 3.26, 0], ["윈스테크넷", 1.6, 0], ["안랩", 0.92, 1]];
 var pe=document.getElementById("peers"),maxp=24;
 peers.forEach(function(p){var row=document.createElement("div");row.className="brow"+(p[2]?" me":"");
  var w=Math.abs(p[1])/maxp*100,up=p[1]>=0;
