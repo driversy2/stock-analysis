@@ -11,6 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
+  { id:"136540", name:"윈스테크넷", en:"WINS Technet", code:"136540", market:"KOSDAQ", date:"2026-12-30", close:22250, change:1.6, summary:"국내 IPS 1위 네트워크 보안 업체. 12/17 상한가권 뒤 12/21 고점 대비 -18.6%, 20일선·2만원 지지 시험. PER 14.9배로 국내 보안 peer 중 최저, 투자경고 단계(지정일 미확인).", tags:["정보보안","IPS","네트워크보안","소형주","투자경고"], file:"analysis/2026-12-31-winstechnet.html" },
   { id:"0091L0", name:"엔키화이트햇", en:"NKWhitehat", code:"0091L0", market:"KOSDAQ", date:"2026-12-30", close:115300, change:5.3, summary:"12/11 상장한 오펜시브 보안 신규주, 공모가 대비 약 7배. 기관 4일째 순매도에 개인이 받치는 세력주로, 약 1/11 보호예수 해제가 변곡점. 올해 추정 PER 약 300배.", tags:["정보보안","신규상장","화이트해커","세력주","투자경고 예고"], file:"analysis/2026-12-31-nkwhitehat.html" },
   { id:"053800", name:"안랩", en:"AhnLab", code:"053800", market:"KOSDAQ", date:"2026-12-30", close:383000, change:0.92, summary:"12월 보안 랠리 대장. 12/29 사상 최고가(443,500원) 뒤 외인·기관 양매도 2일째, 고점 대비 -13.6%. PER 78.5배, 투자경고 중.", tags:["정보보안","양자내성암호","세력주","투자경고"], file:"analysis/2026-12-31-ahnlab.html" },
   { id:"450080", name:"에코프로머티", en:"Ecopro Materials", code:"450080", market:"KOSPI", date:"2026-12-30", close:39800, change:18.28, summary:"중국 배터리 생산능력 조절 기대와 반도체에서 2차전지로의 순환매로 이틀간 +34.7%, 6개월 박스 상단에 닿음. 3분기 누적 영업적자라 PER은 산출 불가.", tags:["2차전지","전구체","ESS","수직계열화","박스권 상단"], file:"analysis/2026-12-30-ecopro-materials.html" },
