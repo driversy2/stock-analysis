@@ -11,6 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
+  { id:"009830", name:"한화솔루션", en:"Hanwha Solutions", code:"009830", market:"KOSPI", date:"2026-12-30", close:27200, change:0, summary:"미국 주택용 태양광 모듈 1위. 중국 생산능력 구조조정 기대로 전날 +19.8%, 기관 사흘째 순매수. 영업이익은 올해 흑자전환했지만 미국 보조금을 빼면 아직 적자. 수정 PER 13.2배, 이자까지 내면 28.9배.", tags:["태양광","석유화학","흑자전환","AMPC","세력주"], file:"analysis/2026-12-31-hanwha-solutions.html" },
   { id:"263860", name:"지니언스", en:"Genians", code:"263860", market:"KOSDAQ", date:"2026-12-30", close:94300, change:21.68, summary:"국내 NAC·공공 EDR 1위. 구글 해킹 소식과 투자경고 해제가 겹친 날 상장 이후 최대 거래대금으로 최고가. 올해 컨센서스 수정 PER 87.7배로, 가장 좋은 확신 시나리오로도 현재 시총의 절반 수준.", tags:["정보보안","EDR","NAC","양자내성암호","세력주","투자경고 해제"], file:"analysis/2026-12-31-genians.html" },
   { id:"136540", name:"윈스테크넷", en:"WINS Technet", code:"136540", market:"KOSDAQ", date:"2026-12-30", close:22250, change:1.6, summary:"국내 IPS 1위 네트워크 보안 업체. 12/17 상한가권 뒤 12/21 고점 대비 -18.6%, 20일선·2만원 지지 시험. PER 14.9배로 국내 보안 peer 중 최저, 투자경고 단계(지정일 미확인).", tags:["정보보안","IPS","네트워크보안","소형주","투자경고"], file:"analysis/2026-12-31-winstechnet.html" },
   { id:"0091L0", name:"엔키화이트햇", en:"NKWhitehat", code:"0091L0", market:"KOSDAQ", date:"2026-12-30", close:115300, change:5.3, summary:"12/11 상장한 오펜시브 보안 신규주, 공모가 대비 약 7배. 기관 4일째 순매도에 개인이 받치는 세력주로, 약 1/11 보호예수 해제가 변곡점. 올해 추정 PER 약 300배.", tags:["정보보안","신규상장","화이트해커","세력주","투자경고 예고"], file:"analysis/2026-12-31-nkwhitehat.html" },
