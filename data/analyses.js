@@ -11,7 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
-  { id:"263860", name:"지니언스", en:"Genians", code:"263860", market:"KOSDAQ", date:"2026-12-30", close:94300, change:21.68, summary:"국내 NAC·공공 EDR 1위. 구글 해킹 소식과 투자경고 해제가 겹친 날 상장 이후 최대 거래대금으로 최고가. 올해 컨센서스 수정 PER 87.7배로 확신 시나리오 값까지 반영.", tags:["정보보안","EDR","NAC","양자내성암호","세력주","투자경고 해제"], file:"analysis/2026-12-31-genians.html" },
+  { id:"263860", name:"지니언스", en:"Genians", code:"263860", market:"KOSDAQ", date:"2026-12-30", close:94300, change:21.68, summary:"국내 NAC·공공 EDR 1위. 구글 해킹 소식과 투자경고 해제가 겹친 날 상장 이후 최대 거래대금으로 최고가. 올해 컨센서스 수정 PER 87.7배로, 가장 좋은 확신 시나리오로도 현재 시총의 절반 수준.", tags:["정보보안","EDR","NAC","양자내성암호","세력주","투자경고 해제"], file:"analysis/2026-12-31-genians.html" },
   { id:"136540", name:"윈스테크넷", en:"WINS Technet", code:"136540", market:"KOSDAQ", date:"2026-12-30", close:22250, change:1.6, summary:"국내 IPS 1위 네트워크 보안 업체. 12/17 상한가권 뒤 12/21 고점 대비 -18.6%, 20일선·2만원 지지 시험. PER 14.9배로 국내 보안 peer 중 최저, 투자경고 단계(지정일 미확인).", tags:["정보보안","IPS","네트워크보안","소형주","투자경고"], file:"analysis/2026-12-31-winstechnet.html" },
   { id:"0091L0", name:"엔키화이트햇", en:"NKWhitehat", code:"0091L0", market:"KOSDAQ", date:"2026-12-30", close:115300, change:5.3, summary:"12/11 상장한 오펜시브 보안 신규주, 공모가 대비 약 7배. 기관 4일째 순매도에 개인이 받치는 세력주로, 약 1/11 보호예수 해제가 변곡점. 올해 추정 PER 약 300배.", tags:["정보보안","신규상장","화이트해커","세력주","투자경고 예고"], file:"analysis/2026-12-31-nkwhitehat.html" },
   { id:"053800", name:"안랩", en:"AhnLab", code:"053800", market:"KOSDAQ", date:"2026-12-30", close:383000, change:0.92, summary:"12월 보안 랠리 대장. 12/29 사상 최고가(443,500원) 뒤 외인·기관 양매도 2일째, 고점 대비 -13.6%. PER 78.5배, 투자경고 중.", tags:["정보보안","양자내성암호","세력주","투자경고"], file:"analysis/2026-12-31-ahnlab.html" },
