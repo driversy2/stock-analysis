@@ -11,6 +11,7 @@
    tags    검색과 표시에 쓰는 태그
    file    분석 페이지 경로 */
 window.ANALYSES = [
+  { id:"229640", name:"LS에코에너지", en:"LS Eco Energy", code:"229640", market:"KOSPI", date:"2026-12-30", close:58500, change:2.27, summary:"베트남 전력케이블 업체이자 비중국 희토류 금속 후보. 미국 방산용 자석의 중국산 제한 확대와 1월 사마륨 시험 생산 기대로 5거래일 만에 48% 상승. 올해 수정 PER 25.5배, 희토류 매출은 아직 없음.", tags:["희토류", "사마륨", "전선", "버스덕트", "울트라커패시터", "AI 데이터센터", "베트남", "세력주"], file:"analysis/2026-12-31-ls-eco-energy.html" },
   { id:"086040", name:"바이오톡스텍", en:"Biotoxtech", code:"086040", market:"KOSDAQ", date:"2026-12-30", close:6000, change:29.87, summary:"국내 비임상시험 대행(CRO) 선두. 4년 만의 분기 흑자와 JP모건 콘퍼런스 기대로 7거래일 만에 2.6배. 투자경고 중이며 1/4 종가 6,470원 이상이면 1/5 거래정지. 3분기 이익을 1년으로 늘려도 수정 PER 51.6배.", tags:["바이오", "CRO", "비임상", "영장류 시험", "흑자전환", "소형주", "투자경고"], file:"analysis/2026-12-31-biotoxtech.html" },
   { id:"058970", name:"엠로", en:"Emro", code:"058970", market:"KOSDAQ", date:"2026-12-30", close:20650, change:23.65, summary:"국내 1위 구매·공급망관리(SRM) 소프트웨어, 삼성SDS 자회사. AI 에이전트 기대와 소프트웨어주 동반 급등으로 6개월 박스 돌파. 올해는 적자, 4분기 흑자전환 예상. 역대 최대 이익을 되찾아도 수정 PER 37배이고 외국인·기관은 순매도.", tags:["AI에이전트","소프트웨어","공급망관리","삼성SDS","흑자전환","소형주"], file:"analysis/2026-12-31-emro.html" },
   { id:"009830", name:"한화솔루션", en:"Hanwha Solutions", code:"009830", market:"KOSPI", date:"2026-12-30", close:27200, change:0, summary:"미국 주택용 태양광 모듈 1위. 중국 생산능력 구조조정 기대로 전날 +19.8%, 기관 사흘째 순매수. 영업이익은 올해 흑자전환했지만 미국 보조금을 빼면 아직 적자. 수정 PER 13.2배, 이자까지 내면 28.9배.", tags:["태양광","석유화학","흑자전환","AMPC","세력주"], file:"analysis/2026-12-31-hanwha-solutions.html" },
